@@ -222,7 +222,7 @@ const TH = {
   id: {top: 'GALI LUBANG\nTEMBUS BUMI? 🕳️🌍', mid: 'MUNCULNYA DI MANA?', bot: ''},
   en: {top: 'GALI LUBANG\nTEMBUS BUMI? 🕳️🌍', mid: 'MUNCULNYA DI MANA?', bot: ''},
 };
-const THUMB = (EVt) => ({t: EVt.padat + 0.5, loc: 'bumi', pos: [0, 0, 6], look: [0, -1, -14]});
+const THUMB = (EVt) => ({t: EVt.jenius + 0.2, loc: 'halaman', pos: [0.5, 1.4, 0.0], look: [0.5, 1.5, -2.6]});
 const fit = (txt, size) => { const n = Math.max(...txt.split('\n').map((l) => [...l].length)); return n > 15 ? Math.round(size * 15.5 / n) : size; };
 export const Thumb = ({lang}) => {
   const {width, height} = useVideoConfig();

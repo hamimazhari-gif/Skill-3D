@@ -318,3 +318,9 @@ Available primitives (all frame-driven and seeded; add `obj` to the location gro
 - **A big eye model:** `P.eyeModel({s})` (`setLid(u)`: −0.6 rad open → closed) with a lid muscle and a nerve that sparks; the lid covers the pupil when half closed, so avoid it for close thumbnails.
 - **A week counter:** calendar signs 'MINGGU 1…4' popping one after another.
 - **Script check:** fast quoted lines in the audio can be under a second each; keep their signs short and accept the aligner when the pauses say so.
+
+## Notes from "Gali lubang tembus Bumi" (science what-if, 95 s)
+- **A cut-away planet:** `P.earthCut(R)` (rings facing +z: crust, a swirling mantle, a flowing outer core, a glowing inner core; `update(t)`). Never put a ground plane (`under()`) in that location — a floor at y 0 slices the lower half of the disc to black; use a dark back wall instead. A shaft is a thin dark box that grows down; a small character (scale ~0.9) climbs/falls along it.
+- **A prop beside a big disc can vanish behind the half-sphere behind it:** keep comparison props (the Sun) in front of the disc's radius, toward the camera.
+- **Undressing in the heat:** swap three copies of the character (hoodie → tee → bare torso with the tee colour = skin) and throw a box "jacket"/"shirt" off on a curve.
+- **Thumbnails:** a big diagram at a distance renders dark and empty at the bottom; a bright character moment (the hero with his shovel) reads better.
