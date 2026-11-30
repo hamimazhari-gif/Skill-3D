@@ -10,43 +10,49 @@ const LIFT = headLift(CHAR_DESIGN) - 0.03;
 const ly = (p, k) => (p.lift !== false && k.look[1] > 0.9 ? LIFT : 0);
 
 export const SHOT_PLAN = [
-  // Calm camera: close-ups on the twitch, medium office shots.
-  {shot: 1, loc: 'kantor', lift: false, move: 'close: the eyelid twitches', keys: [
-    {at: 'start', pos: [-0.15, 1.75, -1.7], look: [-0.2, 1.75, -3.1]},
-    {at: 'end', pos: [-0.15, 1.75, -1.85], look: [-0.2, 1.75, -3.1]}]},
-  {shot: 2, loc: 'kantor', lift: false, move: 'everyone is a fortune teller', keys: [
-    {at: 'start', pos: [0.2, 1.75, 1.0], look: [0.2, 1.6, -3.3]},
-    {at: 'end', pos: [0.2, 1.75, 0.7], look: [0.2, 1.6, -3.3]}]},
-  {shot: 3, loc: 'kantor', lift: false, move: 'but what does science say', keys: [
-    {at: 'start', pos: [-2.0, 1.6, -0.6], look: [-2.3, 1.4, -3.8]},
-    {at: 'end', pos: [-2.0, 1.6, -0.85], look: [-2.3, 1.4, -3.8]}]},
-  {shot: 4, loc: 'lab', lift: false, move: 'the eyelid muscle and the nerve', keys: [
-    {at: 'start', pos: [0.0, 1.55, -0.2], look: [0.0, 1.55, -3.6]},
-    {at: 'end', pos: [0.0, 1.55, -0.45], look: [0.0, 1.55, -3.6]}]},
-  {shot: 5, loc: 'kantor', lift: false, move: 'the causes are close to home', keys: [
-    {at: 'start', pos: [0.1, 1.65, -0.5], look: [0.1, 1.55, -3.2]},
-    {at: 'end', pos: [0.1, 1.65, -0.75], look: [0.1, 1.55, -3.2]}]},
-  {shot: 6, loc: 'kantor', lift: false, move: 'stress, sleep, coffee, screens', keys: [
-    {at: 'start', pos: [0.0, 1.75, 0.4], look: [0.0, 1.65, -3.3]},
-    {at: 'end', pos: [0.0, 1.75, 0.15], look: [0.0, 1.65, -3.3]}]},
-  {shot: 7, loc: 'kantor', lift: false, move: 'usually harmless', keys: [
-    {at: 'start', pos: [0.2, 1.75, 0.4], look: [0.2, 1.65, -3.2]},
-    {at: 'end', pos: [0.2, 1.75, 0.15], look: [0.2, 1.65, -3.2]}]},
-  {shot: 8, loc: 'klinik', lift: false, move: 'when to see a doctor', keys: [
-    {at: 'start', pos: [-0.2, 1.7, 0.3], look: [-0.2, 1.6, -3.3]},
-    {at: 'end', pos: [-0.2, 1.7, 0.05], look: [-0.2, 1.6, -3.3]}]},
-  {shot: 9, loc: 'kantor', lift: false, move: 'waiting for luck', keys: [
-    {at: 'start', pos: [-0.15, 1.7, -1.4], look: [-0.2, 1.65, -3.1]},
-    {at: 'end', pos: [-0.15, 1.7, -1.55], look: [-0.2, 1.65, -3.1]}]},
-  {shot: 10, loc: 'kantor', lift: false, move: 'the boss brings extra work', keys: [
-    {at: 'start', pos: [0.5, 1.7, -0.1], look: [0.5, 1.6, -3.2]},
-    {at: 'end', pos: [0.5, 1.7, -0.35], look: [0.5, 1.6, -3.2]}]},
-  {shot: 11, loc: 'kantor', lift: false, move: 'close: overtime', keys: [
-    {at: 'start', pos: [-0.15, 1.7, -1.4], look: [-0.2, 1.7, -3.1]},
-    {at: 'end', pos: [-0.15, 1.7, -1.55], look: [-0.2, 1.7, -3.1]}]},
-  {shot: 12, loc: 'kantor', lift: false, move: 'the question', keys: [
-    {at: 'start', pos: [-0.2, 1.75, 0.3], look: [-0.2, 1.7, -3.0]},
-    {at: 'end', pos: [-0.2, 1.75, 0.1], look: [-0.2, 1.7, -3.0]}]},
+  // Calm camera: the cut-away Earth framed by depth, close-ups for the jokes.
+  {shot: 1, loc: 'halaman', lift: false, move: 'in the yard with a shovel', keys: [
+    {at: 'start', pos: [-0.3, 1.8, 1.4], look: [-0.5, 1.8, -3.6]},
+    {at: 'end', pos: [-0.3, 1.8, 1.1], look: [-0.5, 1.8, -3.6]}]},
+  {shot: 2, loc: 'halaman', lift: false, move: 'a genius idea', keys: [
+    {at: 'start', pos: [0.4, 1.6, -0.4], look: [0.4, 1.5, -2.6]},
+    {at: 'end', pos: [0.4, 1.6, -0.6], look: [0.4, 1.5, -2.6]}]},
+  {shot: 2, from: 'bawah', loc: 'bumi', lift: false, move: 'what is down there', keys: [
+    {at: 'start', pos: [0, 0, 6], look: [0, 0, -14]},
+    {at: 'end', pos: [0, 0, 4], look: [0, 0, -14]}]},
+  {shot: 3, loc: 'bumi', lift: false, move: 'the crust', keys: [
+    {at: 'start', pos: [0, 10.8, -8], look: [0, 10.6, -14]},
+    {at: 'end', pos: [0, 10.4, -8.5], look: [0, 10.2, -14]}]},
+  {shot: 4, loc: 'bumi', lift: false, move: 'the deepest hole: 12 km', keys: [
+    {at: 'start', pos: [1.0, 10.9, -6], look: [1.0, 10.9, -14]},
+    {at: 'end', pos: [1.0, 10.9, -6.5], look: [1.0, 10.9, -14]}]},
+  {shot: 4, from: 'dihentikan', loc: 'terowongan', lift: false, move: 'too hot to keep going', keys: [
+    {at: 'start', pos: [0.4, 1.6, -0.2], look: [0.4, 1.4, -3.3]},
+    {at: 'end', pos: [0.4, 1.6, -0.45], look: [0.4, 1.4, -3.3]}]},
+  {shot: 5, loc: 'terowongan', lift: false, move: 'close: like an oven', keys: [
+    {at: 'start', pos: [-0.25, 1.65, -1.5], look: [-0.3, 1.6, -3.0]},
+    {at: 'end', pos: [-0.25, 1.65, -1.65], look: [-0.3, 1.6, -3.0]}]},
+  {shot: 6, loc: 'bumi', lift: false, move: 'the mantle', keys: [
+    {at: 'start', pos: [0, 8.2, -7], look: [0, 8.2, -14]},
+    {at: 'end', pos: [0, 7.4, -7.5], look: [0, 7.4, -14]}]},
+  {shot: 7, loc: 'bumi', lift: false, move: 'the core and the sun', keys: [
+    {at: 'start', pos: [3.0, 0.8, 6], look: [3.0, 0.6, -14]},
+    {at: 'end', pos: [3.0, 0.6, 5], look: [3.0, 0.4, -14]}]},
+  {shot: 8, loc: 'bumi', lift: false, move: 'the fall through the Earth', keys: [
+    {at: 'start', pos: [0, 0, 5], look: [0, 0, -14]},
+    {at: 'end', pos: [0, 0, 4.5], look: [0, 0, -14]}]},
+  {shot: 9, loc: 'bumi', lift: false, move: 'faster than to the airport', keys: [
+    {at: 'start', pos: [0.2, 2.2, -2], look: [0.2, 2.3, -10]},
+    {at: 'end', pos: [0.2, 2.2, -2.5], look: [0.2, 2.3, -10]}]},
+  {shot: 10, loc: 'bumi', lift: false, move: 'Indonesia to Colombia', keys: [
+    {at: 'start', pos: [30, 0.5, -2], look: [30, 0.5, -14]},
+    {at: 'end', pos: [30, 0.5, -3], look: [30, 0.5, -14]}]},
+  {shot: 11, loc: 'hutan', lift: false, move: 'out in a Colombian jungle', keys: [
+    {at: 'start', pos: [0, 1.7, 0.6], look: [0, 1.4, -3.0]},
+    {at: 'end', pos: [0, 1.7, 0.3], look: [0, 1.4, -3.0]}]},
+  {shot: 12, loc: 'hutan', lift: false, move: 'the question', keys: [
+    {at: 'start', pos: [0, 1.75, 0.2], look: [0, 1.7, -3.0]},
+    {at: 'end', pos: [0, 1.75, 0.0], look: [0, 1.7, -3.0]}]},
 ];
 
 export function warpU(T, t) {

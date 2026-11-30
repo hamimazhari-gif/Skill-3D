@@ -103,11 +103,11 @@ function Scene({lang, thumb}) {
 }
 
 // SFX cue sheet: [file, time, volume, trimSeconds?]
-const DIPS = [4, 5, 8, 9];
+const DIPS = [5, 6, 10, 11];
 
 // Storyboard screen text: [time (EV name or 'cutN'), text]; each stays until the next one ('' hides it).
-const TITLES = [['cut1', 'MATA KEDUTAN, | PERTANDA APA? 👁️'], ['cut2', '"MAU DAPAT REZEKI!" | "MAU KETEMU ORANG!" 🔮'], ['cut3', 'MENUNGGU REZEKI | DATANG… 💰⏳'], ['cut4', 'OTOT KELOPAK MATA | "KORSLETING" KECIL ⚡'],
-  ['cut6', 'STRES 😩 | KURANG TIDUR 😴 | KAFEIN ☕ | MATA LELAH 📱'], ['cut8', 'LEBIH DARI BEBERAPA | MINGGU? KE DOKTER 🩺'], ['cut10', 'TERNYATA YANG DATANG… | LEMBURAN 😭']];
+const TITLES = [['cut1', 'GALI LUBANG | TEMBUS BUMI? 🕳️🌍'], ['cut3', 'KERAK BUMI: LUBANG TERDALAM | MANUSIA CUMA ±12 KM ⛏️'], ['dihentikan', 'MAKIN DALAM, | MAKIN PANAS 🥵'], ['cut6', 'MANTEL BUMI: | TEBAL ±2.900 KM 🔥'],
+  ['cut7', 'INTI BUMI: ±5.000–6.000°C, | SEPANAS PERMUKAAN MATAHARI ☀️'], ['cut8', 'JATUH DARI UJUNG KE | UJUNG: ±42 MENIT ⏱️'], ['cut10', 'TEMBUSNYA DI | AMERIKA SELATAN 😂🇨🇴']];
 const Titles = ({T, E, t}) => {
   const at = (k) => (/^cut\d+$/.test(k) ? T.CUTS[+k.slice(3) - 1] : E[k]);
   let cur = null; for (const [k, txt] of TITLES) { const t0 = at(k) + (k === 'cut1' ? 0.2 : 0.05); if (t >= t0) cur = {txt, t0}; }
@@ -147,18 +147,13 @@ function cues(T, EVt) {
   const W = ['07-smooth-transition-whoosh.mp3', '05-airy-whoosh.mp3', sy('swish'), '08-heavy-whoosh.wav'];
   return [
     ...DIPS.map((k, i) => [W[i % W.length], C[k - 1] - 0.25, 0.16]),
-    [sy('thud'), 3.35, 0.16], [sy('thud'), 3.52, 0.16], [sy('thud'), 3.68, 0.16],
-    [sy('sparkle'), E.peramal, 0.14], [sy('ka_ching'), E.rezeki, 0.12], [sy('tada'), E.jauh, 0.08], [sy('uh_oh'), E.sedih, 0.1],
-    [sy('page_flips'), E.kepercayaan, 0.1, 1.2], ['04-soft-ui-pop.mp3', E.ilmu, 0.16],
-    [sy('chip_error'), E.korsleting, 0.12], ['06-digital-glitch-tech-blip.mp3', E.korsleting + 0.1, 0.12],
-    ...['stres', 'kurang', 'kopi', 'layar'].map((k) => ['04-soft-ui-pop.mp3', E[k] - 0.05, 0.16]),
-    ['08-soft-success-chime.mp3', E.berbahaya, 0.14], ...['tidur2', 'kurangi', 'istirahatkan'].map((k) => [sy('sparkle'), E[k], 0.1]),
-    ...['minggu', 'tertutup', 'menjalar'].map((k) => ['04-soft-ui-pop.mp3', E[k] - 0.05, 0.14]),
-    [sy('sparkle'), E.menunggu, 0.14], [sy('footsteps_walk'), C[9] + 0.1, 0.12, 1.2], [sy('thud'), E.malam, 0.16],
-    ['06-deep-cinematic-boom.wav', E.lemburan, 0.14], [sy('crowd_angry'), E.lemburan + 0.1, 0.04, 0.8],
-    ['pop-bubble-sound-effect.mp3', E.kalau - 0.15, 0.2],
-    [sy('boing'), E.komentar, 0.14],
-    ['08-soft-success-chime.mp3', E.komentar + 0.05, 0.3],
+    [sy('birds'), 0, 0.08, 4.0], [sy('thud'), E.gali, 0.16], [sy('thud'), E.tiket - 0.2, 0.16], [sy('sparkle'), E.jenius, 0.12],
+    ['05-airy-whoosh.mp3', E.bawah, 0.14], [sy('rumble'), C[2] + 0.1, 0.1, 5.0], ...Array.from({length: 5}, (_, i) => [sy('thud'), C[2] + 0.5 + i * 0.9, 0.08]),
+    ['04-soft-ui-pop.mp3', E.duaBelas, 0.16], [sy('alarm_bell'), E.dihentikan, 0.06, 0.8], [sy('frying'), E.panas, 0.06, 3.5], [sy('boing'), E.oven, 0.14],
+    [sy('rumble'), C[5] + 0.1, 0.08, 5.0], [sy('frying'), E.cair, 0.06, 2.5], ['06-deep-cinematic-boom.wav', E.padat, 0.14], [sy('sparkle'), E.matahari, 0.14],
+    [sy('slide_whistle_down'), E.melompat, 0.16], ['05-airy-whoosh.mp3', E.melompat + 0.4, 0.14], [sy('clock_tick'), E.meluncur, 0.12, 6.0], [sy('tada'), E.bandara, 0.12],
+    ['04-soft-ui-pop.mp3', E.kolombia, 0.16], [sy('puff'), C[10] + 0.1, 0.18], [sy('crowd_cheer'), E.hola, 0.06, 1.2], [sy('uh_oh'), E.lho, 0.12],
+    ['pop-bubble-sound-effect.mp3', E.kalau - 0.15, 0.2], ['08-soft-success-chime.mp3', E.negara, 0.3],
   ];
 }
 
@@ -224,10 +219,10 @@ export const Story = ({lang, captions = true}) => {
 };
 
 const TH = {
-  id: {top: 'MATA KEDUTAN\nTANDA REZEKI? 👁️', mid: 'INI KATA SAINS!', bot: ''},
-  en: {top: 'MATA KEDUTAN\nTANDA REZEKI? 👁️', mid: 'INI KATA SAINS!', bot: ''},
+  id: {top: 'GALI LUBANG\nTEMBUS BUMI? 🕳️🌍', mid: 'MUNCULNYA DI MANA?', bot: ''},
+  en: {top: 'GALI LUBANG\nTEMBUS BUMI? 🕳️🌍', mid: 'MUNCULNYA DI MANA?', bot: ''},
 };
-const THUMB = (EVt) => ({t: EVt.kiri + 0.3, loc: 'kantor', pos: [0.2, 1.7, 0.3], look: [0.2, 1.75, -3.3]});
+const THUMB = (EVt) => ({t: EVt.padat + 0.5, loc: 'bumi', pos: [0, 0, 6], look: [0, -1, -14]});
 const fit = (txt, size) => { const n = Math.max(...txt.split('\n').map((l) => [...l].length)); return n > 15 ? Math.round(size * 15.5 / n) : size; };
 export const Thumb = ({lang}) => {
   const {width, height} = useVideoConfig();

@@ -1,4 +1,4 @@
-// All locations in one scene at different x offsets. Story: "Mata kedutan" (eyelid twitching: omens vs science, then overtime).
+// All locations in one scene at different x offsets. Story: "Gali lubang tembus Bumi" (crust, mantle, core, a 42-minute fall, Colombia).
 import * as THREE from 'three';
 import {toon, box, cyl, ball, cone, at, sign, paintTex, pop, smooth, canvas, texFrom, INK} from './kit';
 import {makeChar, setCharDesign} from './char';
@@ -6,36 +6,38 @@ import * as P from './props';
 import * as FX from './vfx';
 import {LOOK_PRESETS, MOODS} from './lighting';
 
-export const LOC = {kantor: 0, lab: 40, klinik: 80};
+export const LOC = {halaman: 0, bumi: 40, terowongan: 100, hutan: 140};
 
 export {LOOK_PRESETS, MOODS} from './lighting';
 
-// Cast. Design: 'steady' (new for this video; round no-sleep face, fringe hair, thick brows).
-export const CHAR_DESIGN = 'steady';
+// Cast. Design: 'bright' (new for this video; round no-sleep face, side hair, thick brows).
+export const CHAR_DESIGN = 'bright';
+const DIKA = {outfit: 'hoodie', jacket: '#3f8ad8', hood: '#2f6ab8', lower: '#3a3a48', tie: '#3f8ad8', hair: '#2b2326', hairStyle: 'side', hat: 'none'};
 const CAST = {
-  raka: {outfit: 'shirt', jacket: '#bfd8e8', tie: '#2f4f8a', lower: '#3a3a48', pocket: '#a8c4d8', hair: '#2b2326', hairStyle: 'fringe', hat: 'none', lanyard: '#2f4f8a'},
-  t1: {outfit: 'batik', jacket: '#8a4a2a', print: '#e8c35a', print2: '#3a2420', lower: '#2a2a33', tie: '#8a4a2a', hair: '#2b2326', hat: 'peci', hatColor: '#1f1d24', mustache: 'thick'},
-  t2: {hairStyle: 'hijab', hijab: '#9a9aa2', brooch: '#e8c35a', hat: 'none', hair: '#e8e4dc', outfit: 'batik', jacket: '#7a5aa8', print: '#f2d24a', print2: '#3a2a4a', lower: '#5a4a6a', tie: '#7a5aa8', round: true, glasses: true},
-  t3: {outfit: 'shirt', jacket: '#e8c35a', tie: '#3a5a3a', lower: '#3a3a48', pocket: '#d8b34a', hair: '#2b2326', hairStyle: 'tuft', hat: 'none', lanyard: '#2f4f8a'},
-  dokter: {outfit: 'shirt', jacket: '#fbfbf8', tie: '#4f8fc8', lower: '#3a4a6a', pocket: '#e8eef4', hair: '#2b2326', hairStyle: 'side', hat: 'none', glasses: true},
-  bos: {outfit: 'suit', jacket: '#3a3a48', lapel: '#26262f', tie: '#d8413a', lower: '#2a2a33', hair: '#2b2326', hairStyle: 'side', hat: 'none', mustache: 'thick'},
+  dika: DIKA,
+  dikaT: {...DIKA, outfit: 'tshirt', jacket: '#f2d24a', print: '#d8413a', print2: '#fff3df', tie: '#f2d24a'},
+  dikaB: {...DIKA, outfit: 'tshirt', jacket: '#f3d4b8', print: null, tie: '#f3d4b8'},
+  dikaS: {...DIKA, outfit: 'hoodie', jacket: '#c9ccd0', hood: '#b0b4b8', lower: '#c9ccd0', tie: '#c9ccd0', hat: 'cap', hatColor: '#c9ccd0', hatColor2: '#9aa0a8'},
+  emak: {hairStyle: 'hijab', hijab: '#e0809a', brooch: '#e8c35a', hat: 'none', hair: '#3a2a26', outfit: 'batik', jacket: '#4f8a6a', print: '#f2d24a', print2: '#2a4a3a', lower: '#4f8a6a', tie: '#4f8a6a', round: true},
+  lokal: {outfit: 'hawaii', jacket: '#f2d24a', lower: '#3f5f8a', tie: '#f2d24a', pocket: '#f2d24a', hair: '#2b2326', hairStyle: 'side', hat: 'bowler', hatColor: '#c9a06a', mustache: 'thick'},
+  lokal2: {outfit: 'tshirt', jacket: '#d8413a', print: '#f2d24a', print2: '#3f5f8a', lower: '#3a3a48', tie: '#d8413a', hair: '#2b2326', hairStyle: 'bun', hat: 'none'},
 };
 
-const office = {...LOOK_PRESETS.interiorCool, keyI: 2.3, hemiI: 1.2};
-const studio = {...LOOK_PRESETS.interiorCool, keyI: 1.9, hemiI: 0.95, fog: '#141824', grade: {sat: 1.05, contrast: 1.08, tintAmt: 0, vignette: 0.5}};
+const studio = {...LOOK_PRESETS.interiorCool, keyI: 1.9, hemiI: 0.95, fog: '#0c0f18', grade: {sat: 1.08, contrast: 1.08, tintAmt: 0, vignette: 0.5}};
 export const LOOK = {
-  kantor: {keys: [{at: 0, ...office}, {at: 'peramal', ...office, ...MOODS.mystery}, {at: 'kepercayaan', ...office}, {at: 'cut10', ...office, ...MOODS.tense}, {at: 'cut12', ...office}]},
-  lab: {...studio},
-  klinik: {...LOOK_PRESETS.interiorCool, keyI: 2.4, hemiI: 1.3},
+  halaman: {...LOOK_PRESETS.day},
+  bumi: {...studio},
+  terowongan: {keys: [{at: 0, ...LOOK_PRESETS.underground, keyI: 2.2, hemiI: 1.1}, {at: 'oven', ...LOOK_PRESETS.underground, keyI: 2.2, hemiI: 1.1, ...MOODS.danger}]},
+  hutan: {...LOOK_PRESETS.day, ...MOODS.joyful, near: 20, far: 90},
 };
 
 const under = (g, color, size = 40) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), toon(paintTex(color, {seed: 3}))); m.rotation.x = -Math.PI / 2; m.position.y = -0.05; g.add(m); };
 
 export function storyFx(T, EVt) {
   return {
-    flashes: [{t: EVt.peramal, dur: 0.3, color: '#b8a0ff', strength: 0.3}, {t: EVt.korsleting, dur: 0.3, color: '#ffffff', strength: 0.35}, {t: EVt.dokter, dur: 0.3, color: '#bfe4ff', strength: 0.25},
-      {t: EVt.eh, dur: 0.3, color: '#ff8a7a', strength: 0.3}, {t: EVt.lemburan, dur: 0.35, color: '#ff8a7a', strength: 0.35}, {t: EVt.komentar, dur: 0.35, color: '#ffe9b0', strength: 0.4}],
-    shakes: [{t: EVt.dug, dur: 0.5, amp: 0.012}, {t: EVt.korsleting, dur: 0.3, amp: 0.015}, {t: EVt.lemburan, dur: 0.35, amp: 0.02}],
+    flashes: [{t: EVt.tiket, dur: 0.3, color: '#ffe9b0', strength: 0.25}, {t: EVt.duaBelas, dur: 0.3, color: '#ffffff', strength: 0.25}, {t: EVt.oven, dur: 0.35, color: '#ff8a5a', strength: 0.4},
+      {t: EVt.padat, dur: 0.35, color: '#fff4d6', strength: 0.45}, {t: EVt.melompat, dur: 0.3, color: '#ffffff', strength: 0.3}, {t: EVt.hola, dur: 0.35, color: '#ffe9b0', strength: 0.35}],
+    shakes: [{t: EVt.gali, dur: 0.3, amp: 0.012}, {t: EVt.oven, dur: 0.35, amp: 0.015}, {t: EVt.hola - 0.6, dur: 0.4, amp: 0.02}],
   };
 }
 
@@ -79,90 +81,105 @@ export function buildWorld(lang, T, EVt, L) {
 
 
   const label = (g, txt, x, y, z, t0, t1, o = {}) => popSign(g, sign(txt, o.w || 1.3, o.h || 0.32, {bg: o.bg || '#fff3df', fg: o.fg || '#351f22', frame: o.frame || '#351f22', ...(o.sub ? {sub: o.sub} : {})}), x, y, z, t0, t1, o.vis);
-  const twitch = (a, b, step = 0.14) => { const out = []; for (let t = a; t < b; t += step) out.push({t, expr: Math.round((t - a) / step) % 2 ? 'neutral' : 'sleep'}); return out; };
 
-  // ---------- the office: the twitch (1), the fortune tellers (2-3), causes (5-7), waiting for luck (9), overtime (10-11), the question (12) ----------
+  // ---------- the yard: "I'll dig through the Earth!" (1-2) ----------
   {
-    const g = addLoc('kantor');
-    under(g, '#2a2228');
-    g.add(P.room(8, 3, 6, {wall: '#dfe6ea', floor: '#9aa4ac', wain: '#5a7a8a', tiles: true}));
-    const desk = P.desk({color: '#b08454'}); at(desk, 0.3, 0, -3.8); g.add(desk);
-    const mon = P.monitor('#8fd0e0'); at(mon.group || mon, 0.3, 0.77, -4.0); g.add(mon.group || mon);
-    const mug = P.mug('#fbf6ea'); at(mug, 0.85, 0.77, -3.7); g.add(mug);
-    const clk = P.wallClock(0.3); clk.set(17, 0); at(clk.group, 2.4, 2.2, -4.85); g.add(clk.group); updaters.push((t) => clk.set(t > E('lemburan') ? 23 : 17, t > E('lemburan') ? 30 : 0));
-    const raka = ch('raka', {seed: 1}, g, -0.2, -3.1, 0.1); showWhen(raka.group, (t) => !inShots(t, 3));
-    raka.act([{t: 0, pose: 'idle', expr: 'neutral'}, ...twitch(0.4, 3.8), {t: 3.9, pose: 'chin', expr: 'confused'},
-      {t: E('wah'), pose: 'idle', expr: 'surprised'}, {t: E('bukan') + 0.1, pose: 'shrug', expr: 'confused'}, {t: E('sedih'), pose: 'idle', expr: 'worried'},
-      {t: E('tapi'), pose: 'pointUp', expr: 'thinking'},
-      {t: cut(5), pose: 'chin', expr: 'thinking'}, {t: E('stres') - 0.1, pose: 'headHold', expr: 'tired'}, {t: E('kurang') - 0.1, pose: 'idle', expr: 'drowsy'}, {t: E('kopi') - 0.1, pose: 'drink', expr: 'paranoid'}, {t: E('layar') - 0.1, pose: 'tap', expr: 'tired'},
-      {t: cut(7), pose: 'idle', expr: 'happy'}, {t: E('tidur2') - 0.1, pose: 'idle', expr: 'sleep'}, {t: E('kurangi') - 0.1, pose: 'stop', expr: 'determined'}, {t: E('istirahatkan') - 0.1, pose: 'cheer', expr: 'happy'},
-      {t: cut(9), pose: 'beg', expr: 'cheesy'}, ...twitch(cut(9) + 0.3, E('datang') + 0.3, 0.16), {t: E('datang') + 0.4, pose: 'beg', expr: 'excited'},
-      {t: E('eh') + 0.1, pose: 'idle', expr: 'surprised'}, ...twitch(E('kerjaan'), E('malam') + 0.6, 0.09), {t: E('malam') + 0.7, pose: 'headHold', expr: 'cry'},
-      {t: E('lemburan'), pose: 'headHold', expr: 'scream'}, {t: cut(12), pose: 'shrug', expr: 'nervous'}, {t: E('komentar') - 0.15, pose: 'point', expr: 'cheesy'}]);
-    raka.act([{t: E('lemburan'), action: 'tremble', dur: 1.5}]);
-    label(g, 'DUG!', -0.6, 2.0, -3.0, 3.3, 3.95, {w: 0.32, h: 0.16}); label(g, 'DUG!', 0.2, 2.1, -3.0, 3.5, 4.1, {w: 0.32, h: 0.16}); label(g, 'DUG!', -0.2, 2.25, -3.0, 3.68, 4.3, {w: 0.32, h: 0.16});
-    // the fortune tellers
-    const tellers = [['t1', -1.3, -3.4, 0.4, 3, L.rezeki], ['t2', 0.85, -3.2, -0.3, 4, L.jauh], ['t3', 1.7, -3.7, -0.4, 5, L.sedih]].map(([k, x, z, y, si, lb], i) => {
-      const c = ch(k, {seed: 10 + i}, g, x, z, y); showWhen(c.group, (t) => inShots(t, 2));
-      c.act([{t: 0, pose: 'idle', expr: 'neutral'}, {t: E('peramal') + i * 0.1, pose: 'chin', expr: 'scheming'}]);
-      speak(c, si, [[0, ['excited', 'smug', 'sad'][i], ['pointUp', 'point', 'chin'][i]]]);
-      const bub = new THREE.Group(); const cb = P.cloud(0.25, 3 + i); bub.add(cb); for (const [dx, dy, r] of [[-0.25, -0.42, 0.06], [-0.32, -0.55, 0.035]]) { const d = ball(r, '#fbfbf8', {hull: 0.004}); at(d, dx, dy, 0); bub.add(d); }
-      const icon = i === 0 ? P.coinPile(6, 3) : i === 1 ? P.tinyPerson('#4f8fc8', 0.25) : P.droplet(0.6); if (icon.group) icon.group.scale.setScalar(1); const ic = icon.group || icon; ic.scale.multiplyScalar(i === 0 ? 1.4 : 1); at(ic, 0, -0.05, 0.25); bub.add(ic);
-      g.add(bub); updaters.push((t) => { const t0 = T.S[si].start - 0.05; bub.visible = inShots(t, 2) && t > t0; bub.scale.setScalar(pop(t, t0, 0.35)); at(bub, [-0.75, 0.55, 1.3][i], 2.35 + Math.sin(t * 2 + i) * 0.03, z + 0.4); }); return c; });
-    const orb = ball(0.16, new THREE.MeshBasicMaterial({color: '#c8b8ff', transparent: true, opacity: 0.85}), {hull: 0.008}); g.add(orb); const og = P.glowSprite('#b8a0ff', 0.9); g.add(og);
-    updaters.push((t) => { const on = inShots(t, 2) && t > E('peramal'); orb.visible = og.visible = on; at(orb, -1.0, 1.2, -3.1); at(og, -1.0, 1.2, -3.1); });
-    const door = box(1.0, 2.1, 0.06, toon('#7a4a32', {paint: {planks: 3, seed: 1111}})); at(door, -2.6, 0, -4.88); g.add(door);
-    const sk = P.sack(''); sk.scale.setScalar(0.7); g.add(sk);
-    const waiter = ch('raka', {seed: 2}, g, -2.3, -3.6, 0.3); showWhen(waiter.group, (t) => inShots(t, 3)); held(waiter, sk, {y: -0.1, z: 0.1});
-    waiter.act([{t: 0, pose: 'carry', expr: 'cheesy'}, {t: E('tapi'), pose: 'carry', expr: 'excited'}]);
-    fx(g, FX.glints([-2.3, 2.0, -3.4], E('kepercayaan'), {n: 20}), (t) => inShots(t, 3));
-    // causes (6): stress cloud, a pillow, coffee cups, the laptop glare
-    const cl = P.cloud(0.22, 7, '#5a6070'); g.add(cl); updaters.push((t) => { cl.visible = inShots(t, 6) && t > E('stres') - 0.1; cl.scale.setScalar(pop(t, E('stres') - 0.1, 0.35)); at(cl, -0.2, 2.15, -3.1); });
-    fx(g, FX.lightning([-0.1, 2.15, -3.1], [-0.15, 1.95, -3.1], E('stres'), {dur: 0.4, seed: 4}), (t) => inShots(t, 6));
-    const eb = P.bed({noBlanket: true}); eb.scale.setScalar(0.28); g.add(eb); updaters.push((t) => { eb.visible = inShots(t, 6) && t > E('kurang') - 0.1; at(eb, -0.95, 1.85, -3.0, 0.4); eb.scale.setScalar(0.28 * pop(t, E('kurang') - 0.1, 0.3)); });
-    const xs = sign('✕', 0.22, 0.22, {bg: '#d8312a', fg: '#fff3df', frame: '#8a1a1a'}); popSign(g, xs, -0.7, 2.15, -2.95, E('kurang') + 0.1, cut(7));
-    const cups = [0].map((i) => { const m = P.mug('#fbf6ea'); m.scale.setScalar(4); g.add(m); updaters.push((t) => { m.visible = inShots(t, 6) && t > E('kopi') - 0.1 + i * 0.08; at(m, 0.9, 1.75, -3.0); }); return m; });
-    const glare = P.glowSprite('#bfe4ff', 1.0); g.add(glare); const bp = P.phone(); bp.scale.setScalar(3.2); g.add(bp); updaters.push((t) => { const on = inShots(t, 6) && t > E('layar') - 0.1; glare.visible = bp.visible = on; at(bp, 0.95, 2.45, -3.0); at(glare, 0.95, 2.45, -2.9); });
-        // fixes (7)
-    label(g, L.safe, -0.2, 2.6, -3.0, E('berbahaya') - 0.1, E('caranya'), {w: 1.5, bg: '#3fb06a', fg: '#fff3df', frame: '#1f6a3a'});
-    [[L.fix1, 'tidur2'], [L.fix2, 'kurangi'], [L.fix3, 'istirahatkan']].forEach(([tx, k], i) => label(g, '✓ ' + tx, 0.8, 2.6 - i * 0.36, -3.0, E(k) - 0.1, cut(8), {w: 1.5, bg: '#fbfbf8', fg: '#1f6a3a'}));
-    // waiting for luck (9), the boss (10), overtime (11)
-    fx(g, FX.glints([-0.2, 2.0, -3.0], E('menunggu'), {n: 24}), (t) => inShots(t, 9));
-    const bos = ch('bos', {seed: 20}, g, 2.6, -3.0, -0.4); showWhen(bos.group, (t) => t > cut(10) - 0.1 && t < cut(12));
-    walkPath(bos, [[cut(10), 2.6, -3.0], [E('eh') + 0.4, 0.9, -2.9]]);
-    const files = P.fileStack(10); held(bos, files, {y: 0.02, z: 0.1}); showWhen(files, (t) => t < E('malam'));
-    const files2 = P.fileStack(14); at(files2, 0.0, 0.77, -3.6); g.add(files2); showWhen(files2, (t) => t > E('malam'));
-    bos.act([{t: 0, pose: 'carry', expr: 'smug'}, {t: E('eh'), pose: 'carry', expr: 'scheming'}, {t: E('malam'), pose: 'point', expr: 'smug'}]);
-    speak(bos, 19, [[0, 'scheming', 'carry'], [0.6, 'smug', 'point']]);
-    label(g, L.lembur, -0.2, 2.45, -2.9, E('lemburan') - 0.05, cut(12), {w: 1.2, h: 0.4, bg: '#d8312a', fg: '#fff3df', frame: '#8a1a1a'});
-    label(g, L.question, -0.2, 2.6, -2.9, E('kalau') - 0.1, 1e9, {w: 2.0, h: 0.38, fg: '#8a2a36', frame: '#8a2a36', vis: (t) => inShots(t, 12)});
-    label(g, L.comment, -0.2, 2.18, -2.85, E('komentar') - 0.1, 1e9, {w: 1.7, h: 0.32, bg: '#e0626e', fg: '#fff3df', frame: '#8a2a36', vis: (t) => inShots(t, 12)});
-    fx(g, FX.confetti([-0.2, 2.9, -2.6], E('komentar') + 0.05, {seed: 21}), (t) => inShots(t, 12));
+    const g = addLoc('halaman');
+    under(g, '#8fae6a', 120);
+    const grass = box(40, 0.03, 30, toon('#8fae6a', {paint: {seed: 1211, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -8); g.add(grass);
+    const hs = P.house(5, 2.8, 4, {color: '#e8dcc0', roof: '#b5543c', windows: 2, doorX: 1.2, seed: 12}); at(hs, -0.6, 0, -5.4); g.add(hs);
+    const emak = ch('emak', {seed: 2, scale: 0.8}, g, -1.85, -5.0, 0.1, 0.55);
+    emak.act([{t: 0, pose: 'hips', expr: 'confused'}, {t: E('tiket') + 0.2, pose: 'facepalm', expr: 'tired'}]);
+    label(g, L.ask, -1.85, 2.75, -4.9, -1, E('gali'), {w: 1.2, h: 0.3});
+    const dika = ch('dika', {seed: 1}, g, 0.4, -2.6, -0.1);
+    const sh = P.shovel(); held(dika, sh, {y: -0.4, z: 0.1, rz: 0.2});
+    dika.act([{t: 0, pose: 'hold', expr: 'excited'}, {t: E('gali'), pose: 'hammerUp', expr: 'determined'}, {t: E('tiket') - 0.2, pose: 'hammerDown', expr: 'cheesy'}, {t: E('jenius'), pose: 'hips', expr: 'proud'}, {t: E('bawah'), pose: 'hold', expr: 'thinking'}]);
+    speak(dika, 0, [[0, 'excited', 'hold'], [0.4, 'cheesy', 'hammerDown']]);
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.6, 24), new THREE.MeshBasicMaterial({color: '#2b1e16'})); hole.rotation.x = -Math.PI / 2; g.add(hole);
+    updaters.push((t) => { const u = smooth((t - E('gali')) / 2.5); hole.visible = u > 0.01; hole.scale.setScalar(u); at(hole, 1.2, 0.01, -2.4); });
+    fx(g, FX.dust([1.2, 0.1, -2.4], E('tiket'), {n: 12}));
   }
 
-  // ---------- the lab: the eyelid muscle and a little short circuit (4) ----------
+  // ---------- the cut-away Earth: crust (3-4), mantle (6), core (7), the fall (8-9), Indonesia to Colombia (10) ----------
   {
-    const g = addLoc('lab');
-    under(g, '#14161c');
-    const fl0 = box(30, 0.04, 14, toon('#262a36', {paint: {seed: 1101}}), {edges: false}); at(fl0, 0, -0.03, -3); g.add(fl0);
-    const wall = box(30, 9, 0.2, toon('#1e2840', {paint: {seed: 1102}}), {edges: false}); at(wall, 0, 0, -6.2); g.add(wall);
-    const em = P.eyeModel({s: 4}); at(em.group, -0.3, 1.5, -3.6); g.add(em.group);
-    updaters.push((t) => { const tw = t > E('otot') && t < cut(5) ? 0.2 + 0.28 * Math.abs(Math.sin(t * 22)) : 0.2; em.setLid(tw); });
-    fx(g, FX.sparks([0.9, 1.75, -3.8], E('korsleting'), {n: 40, color: '#f2d24a'}));
-    fx(g, FX.lightning([0.7, 1.6, -3.8], [1.3, 1.9, -3.9], E('korsleting') + 0.05, {dur: 0.5, seed: 9, color: '#f2d24a'}));
-          }
+    const g = addLoc('bumi');
+    const bgw = box(120, 80, 0.2, toon('#0c0f18', {wear: false}), {edges: false}); at(bgw, 0, -40, -32); g.add(bgw);
+    const st = P.stars(); at(st, 0, 0, -30); g.add(st);
+    const R = 12; const ec = P.earthCut(R); at(ec.group, 0, 0, -14); g.add(ec.group); updaters.push((t) => ec.update(t));
+    const shaft = box(0.7, R * 2, 0.02, new THREE.MeshBasicMaterial({color: '#1a120e'}), {hull: 0}); at(shaft, 0, -R, -13.92); g.add(shaft);
+    updaters.push((t) => { const u = smooth((t - cut(3)) / (cut(8) - cut(3) + 3)); shaft.scale.y = Math.max(0.01, t > E('andaikan') ? 1 : u); shaft.position.y = R - shaft.scale.y * R * 2; });
+    // the digger: small, going down the shaft
+    const dg = ch('dika', {seed: 3, scale: 0.9}, g, 0, -13.5, 0); const dgS = ch('dikaS', {seed: 4, scale: 0.9}, g, 0, -13.5, 0);
+    const dsh = P.shovel(); held(dg, dsh, {y: -0.3, z: 0.1});
+    const dy = (t) => { if (t < cut(6)) return R - 0.4 - (R * 0.12) * smooth((t - cut(3)) / (cut(5) - cut(3))); if (t < cut(7)) return R * 0.85 - R * 0.25 * smooth((t - cut(6)) / (cut(7) - cut(6))); return R * 0.6 - R * 0.3 * smooth((t - cut(7)) / (cut(8) - cut(7))); };
+    updaters.push((t) => { const fall = t > E('melompat') - 0.1 && t < cut(10); const y = fall ? R - 2 * R * smooth((t - E('melompat')) / (E('bandara') - E('melompat'))) : dy(t);
+      for (const c of [dg, dgS]) { c.group.position.y = y - 0.6; c.group.rotation.z = fall ? t * 3 : 0; } dg.group.visible = (inShots(t, 2) || inShots(t, 3) || inShots(t, 4)) && !fall; dgS.group.visible = (inShots(t, 6) || inShots(t, 7) || fall); });
+    dg.act([{t: 0, pose: 'hammerUp', expr: 'determined'}]); dg.act([{t: cut(3), action: 'tremble', dur: 8}]);
+    dgS.act([{t: 0, pose: 'hold', expr: 'worried'}, {t: E('inti'), pose: 'headHold', expr: 'shocked'}, {t: E('melompat'), pose: 'armsUp', expr: 'scream'}, {t: E('bandara'), pose: 'cheer', expr: 'cheesy'}]);
+    label(g, L.crust, -7, 9.5, -13.8, E('kerak') - 0.1, cut(8), {w: 1.6, h: 0.5, bg: '#c9a06a'});
+    label(g, L.mantle, -6, 4.5, -13.8, E('mantel') - 0.1, cut(8), {w: 1.6, h: 0.5, bg: '#ff9a3a'});
+    label(g, L.outer, 3.8, -1.5, -13.8, E('cair') - 0.1, cut(8), {w: 1.8, h: 0.5, bg: '#ffe08a'});
+    label(g, L.inner, 0, -3.3, -13.8, E('padat') - 0.1, cut(8), {w: 1.8, h: 0.5, bg: '#fff6c8'});
+    label(g, L.km5, 3.2, 12.4, -13.8, E('lima') - 0.1, cut(4), {w: 1.9, h: 0.4, bg: '#7fc4e8'});
+    label(g, L.km40, 3.2, 11.8, -13.8, E('pegunungan') - 0.1, cut(4), {w: 2.2, h: 0.4, bg: '#bfd8b0'});
+    const arr = P.arrow(1.4, '#d8312a', 0.1); g.add(arr); updaters.push((t) => { arr.visible = inShots(t, 4) && t > E('duaBelas') - 0.1; at(arr, 0.9, R - 0.1, -13.8, 0, 0, Math.PI); });
+    label(g, L.record, 2.9, R - 1.0, -13.8, E('duaBelas') - 0.1, E('dihentikan'), {w: 2.6, h: 0.45, bg: '#f2d24a'});
+    const sun = P.sunRays(1.0); g.add(sun); updaters.push((t) => { sun.visible = inShots(t, 7) && t > E('limaRibu') - 0.2; sun.scale.setScalar(pop(t, E('limaRibu') - 0.2, 0.4)); at(sun, 5.6, 3.4, -1.0); });
+    label(g, L.c6000, 0, 1.4, -13.7, E('limaRibu') - 0.1, cut(8), {w: 1.6, h: 0.45, bg: '#d8312a', fg: '#fff3df', frame: '#8a1a1a'});
+    // the fall timer
+    const steps = ['00:00', '07:00', '14:00', '21:00', '28:00', '35:00', '42:00'];
+    steps.forEach((s, i) => { const b = P.digitalBoard(s, 2.2, 0.7, {color: '#5aff8a'}); g.add(b); const span = (E('bandara') - E('melompat')) / steps.length; const t0 = E('melompat') + i * span;
+      updaters.push((t) => { b.visible = (inShots(t, 8) || inShots(t, 9)) && t >= t0 && (i === steps.length - 1 || t < t0 + span); const cam = 0; at(b, 1.6, 3.2, -8.5); }); });
+    label(g, L.fall, -1.2, 2.2, -8.5, E('bandara') - 0.3, cut(10), {w: 3.0, h: 0.6, bg: '#5aff8a'});
+    label(g, L.airport, -1.2, 1.4, -8.5, E('bandara') - 0.1, cut(10), {w: 3.0, h: 0.6, bg: '#fbfbf8'});
+    // Indonesia to Colombia (10): a globe with a straight line through the middle
+    const GX = 30;
+    const gl = P.globe(4); at(gl.group, GX, 0, -14); g.add(gl.group); updaters.push((t) => { gl.group.rotation.y = 0.2; });
+    const line = cyl(0.06, 0.06, 9.6, new THREE.MeshBasicMaterial({color: '#d8312a'}), {center: true, hull: 0}); line.rotation.z = 0.35; g.add(line); updaters.push((t) => { const u = smooth((t - E('indonesia')) / 1.5); line.scale.y = Math.max(0.01, u); at(line, GX, 0, -9.8, 0, 0, 0.35); line.visible = inShots(t, 10); });
+    label(g, L.indo, GX + 2.0, 4.0, -9.6, E('indonesia') - 0.1, cut(11), {w: 3.0, h: 0.8, bg: '#fbfbf8', fg: '#d8312a'});
+    label(g, '✕ ' + L.usa, GX - 1.8, 5.2, -9.6, E('serikat') - 0.1, cut(11), {w: 3.8, h: 0.8, bg: '#fbfbf8', fg: '#8a8a90'});
+    label(g, L.col, GX - 2.0, -4.0, -9.6, E('kolombia') - 0.1, cut(11), {w: 3.0, h: 0.8, bg: '#f2d24a'});
+  }
 
-  // ---------- the clinic: when to see a doctor (8) ----------
+  // ---------- the hot tunnel (4-5): the jacket comes off, then the shirt ----------
   {
-    const g = addLoc('klinik');
-    under(g, '#2a2228');
-    g.add(P.room(7, 3, 6, {wall: '#e8f0f4', floor: '#bfc8cc', wain: '#7fb0c8', tiles: true}));
-    const crs = sign('+', 0.5, 0.5, {bg: '#fbfbf8', fg: '#d8312a', frame: '#d8312a'}); at(crs, -1.8, 2.2, -4.85); g.add(crs);
-    const dok = ch('dokter', {seed: 30}, g, -0.9, -3.2, 0.3);
-    ['MINGGU 1', 'MINGGU 2', 'MINGGU 3', 'MINGGU 4'].forEach((w, i) => { const span = (E('dokter') - 0.3 - cut(8)) / 4; const t0 = cut(8) + i * span; label(g, w, 0.55, 2.4, -3.2, t0, i === 3 ? cut(9) : t0 + span, {w: 1.0, h: 0.75, bg: '#fbfbf8', fg: '#d8312a', frame: '#d8312a'}); });
-    [[L.w2, 'tertutup'], [L.w3, 'menjalar']].forEach(([tx, k], i) => label(g, '⚠ ' + tx, 0.55, 1.75 - i * 0.34, -3.1, E(k) - 0.1, cut(9), {w: 1.5, bg: '#f2d24a'}));
-    const steth = sign('🩺', 0.45, 0.45, {bg: '#4f8fc8', fg: '#fff3df', frame: '#2f5a8a'}); popSign(g, steth, -0.9, 2.45, -3.0, E('dokter') - 0.2, cut(9));
-    dok.act([{t: 0, pose: 'present', expr: 'thinking'}, {t: E('minggu'), pose: 'pointUp', expr: 'determined'}, {t: E('dokter') - 0.1, pose: 'present', expr: 'happy'}]);
+    const g = addLoc('terowongan');
+    under(g, '#2a1a12');
+    g.add(P.room(7, 3, 6, {wall: '#6a4a32', floor: '#5a3a26', wain: '#8a5a3a', floorPaint: {planks: 0}}));
+    for (let i = 0; i < 8; i++) { const r = ball(0.3 + (i % 3) * 0.1, toon('#7a5a42', {paint: {seed: 1221 + i}}), {sy: 0.7, hull: 0.01}); at(r, -3 + i * 0.9, 0, -4.6 + (i % 2) * 0.4); g.add(r); }
+    const lava = P.glowSprite('#ff7a2a', 3); at(lava, 0, 0.6, -4.6); g.add(lava);
+    const th = P.thermometer(1.8); at(th.group, 1.3, 0, -3.3); g.add(th.group);
+    updaters.push((t) => th.set(-40 + 80 * smooth((t - E('panas') + 0.3) / (E('oven') + 0.3 - E('panas')))));
+    label(g, L.c180, 1.3, 2.25, -3.2, E('seratus') - 0.1, cut(6), {w: 0.9, h: 0.36, bg: '#d8312a', fg: '#fff3df', frame: '#8a1a1a'});
+    const O1 = E('seratus') - 0.4, O2 = E('baru') + 0.2;
+    const d1 = ch('dika', {seed: 5}, g, -0.3, -3.0, 0.15), d2 = ch('dikaT', {seed: 6}, g, -0.3, -3.0, 0.15), d3 = ch('dikaB', {seed: 7}, g, -0.3, -3.0, 0.15);
+    showWhen(d1.group, (t) => t < O1); showWhen(d2.group, (t) => t >= O1 && t < O2); showWhen(d3.group, (t) => t >= O2);
+    d1.act([{t: 0, pose: 'hammerUp', expr: 'determined'}, {t: E('dihentikan'), pose: 'idle', expr: 'nervous'}]); d2.act([{t: 0, pose: 'presentBoth', expr: 'grimace'}]); d3.act([{t: 0, pose: 'headHold', expr: 'scream'}]);
+    for (const d of [d1, d2, d3]) d.act([{t: E('panas'), action: 'tremble', dur: 6}]);
+    speak(d3, 7, [[0, 'scream', 'headHold']]);
+    const jk = box(0.5, 0.55, 0.15, toon('#3f8ad8', {wear: false}), {hull: 0.01}); g.add(jk); updaters.push((t) => { const u = smooth((t - O1) / 0.6); jk.visible = t > O1; at(jk, -0.3 - u * 1.1, 1.2 - u * 1.15, -2.9, 0, 0, u * 1.8); });
+    const ts = box(0.45, 0.45, 0.12, toon('#f2d24a', {wear: false}), {hull: 0.01}); g.add(ts); updaters.push((t) => { const u = smooth((t - O2) / 0.6); ts.visible = t > O2; at(ts, -0.3 + u * 1.0, 1.2 - u * 1.12, -2.9, 0, 0, -u * 1.8); });
+    fx(g, FX.smoke([-0.3, 1.9, -3.0], E('panas'), {n: 30, every: 0.15, life: 1.2, size: 0.2, grow: 2, rise: 0.6, color: '#fff2d0', opacity: 0.35}));
+  }
+
+  // ---------- the Colombian jungle (11-12) ----------
+  {
+    const g = addLoc('hutan');
+    under(g, '#5a8a4a', 120);
+    const grass = box(40, 0.03, 30, toon('#5a8a4a', {paint: {seed: 1231, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -8); g.add(grass);
+    for (let i = 0; i < 12; i++) { const tr = i % 3 ? P.tree({seed: 1240 + i, h: 3 + (i % 3)}) : P.coconutPalm({seed: 1240 + i}).group; at(tr, -6 + i * 1.1, 0, -4.5 - (i % 3) * 1.3); g.add(tr); }
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.7, 24), new THREE.MeshBasicMaterial({color: '#1a120e'})); hole.rotation.x = -Math.PI / 2; at(hole, 0, 0.01, -2.8); g.add(hole);
+    fx(g, FX.dust([0, 0.1, -2.8], cut(11) + 0.1, {n: 14}));
+    const pop1 = ch('dikaS', {seed: 8}, g, 0, -2.8, 0);
+    updaters.push((t) => { pop1.group.position.y = -1.6 + 1.6 * smooth((t - cut(11)) / 0.6); });
+    pop1.act([{t: 0, pose: 'armsUp', expr: 'excited'}, {t: E('hola') + 0.3, pose: 'idle', expr: 'surprised'}, {t: E('lho'), pose: 'shrug', expr: 'confused'}, {t: cut(12), pose: 'point', expr: 'cheesy'}]);
+    speak(pop1, 21, [[0, 'confused', 'shrug']]);
+    const lk = ch('lokal', {seed: 9}, g, -1.3, -3.0, 0.4), lk2 = ch('lokal2', {seed: 10}, g, 1.3, -3.3, -0.4);
+    lk.act([{t: 0, pose: 'wave', expr: 'happy'}, {t: E('lho') + 0.2, pose: 'shrug', expr: 'confused'}]); speak(lk, 20, [[0, 'cheesy', 'wave']]);
+    lk2.act([{t: 0, pose: 'wave', expr: 'laugh'}]);
+    label(g, '"¡HOLA, AMIGO!"', -0.7, 2.4, -2.9, E('hola') - 0.05, cut(12), {w: 1.6, h: 0.34, bg: '#f2d24a'});
+    label(g, L.question, 0, 2.6, -2.9, E('kalau') - 0.1, 1e9, {w: 2.1, h: 0.38, fg: '#8a2a36', frame: '#8a2a36', vis: (t) => inShots(t, 12)});
+    fx(g, FX.confetti([0, 2.9, -2.6], E('negara'), {seed: 21}), (t) => inShots(t, 12));
   }
 
   return {world, chars, locGroups, update(t, camPos) {

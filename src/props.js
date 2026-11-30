@@ -2472,3 +2472,23 @@ export function eyeModel(o = {}) {
 }
 // A stack of paper files.
 export function fileStack(n = 8) { const g = new THREE.Group(); for (let i = 0; i < n; i++) { const p = box(0.34, 0.05, 0.25, i % 3 ? '#fbf6ea' : '#f2d24a', {hull: 0.004}); at(p, (i % 2) * 0.02, i * 0.052, 0, (i % 3 - 1) * 0.08); g.add(p); } return g; }
+
+// ---------- "Gali lubang tembus Bumi" ----------
+// A cut-away Earth facing +z: crust, mantle (swirling like dodol), outer core (flowing), inner core (glowing); update(t) turns the swirls.
+function swirlTex(c1, c2, seed) { const c = canvas(512, 512), x = c.getContext('2d'); x.fillStyle = c1; x.fillRect(0, 0, 512, 512); const r = rng(seed);
+  for (let i = 0; i < 40; i++) { x.strokeStyle = c2; x.globalAlpha = 0.35; x.lineWidth = 6 + r() * 10; x.beginPath(); const a0 = r() * 6.28, rad = 60 + r() * 190; x.arc(256, 256, rad, a0, a0 + 0.6 + r()); x.stroke(); } x.globalAlpha = 1; return texFrom(c); }
+export function earthCut(R = 12) {
+  const g = new THREE.Group();
+  const layer = (r0, r1, mat, z) => { const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 96), mat); m.position.z = z; g.add(m); return m; };
+  const crust = layer(R * 0.9, R, toon(paintTex('#8a6a4a', {seed: 1201, stains: 30}), {}), 0.03);
+  const grassRing = new THREE.Mesh(new THREE.RingGeometry(R * 0.985, R * 1.01, 96), toon('#6abf4f', {wear: false})); grassRing.position.z = 0.04; g.add(grassRing);
+  const mantle = layer(R * 0.55, R * 0.9, new THREE.MeshBasicMaterial({map: swirlTex('#d8602a', '#ff9a3a', 7)}), 0.02);
+  const outer = layer(R * 0.2, R * 0.55, new THREE.MeshBasicMaterial({map: swirlTex('#f2a93a', '#ffe08a', 9)}), 0.01);
+  const inner = new THREE.Mesh(new THREE.CircleGeometry(R * 0.2, 64), new THREE.MeshBasicMaterial({color: '#fff6c8'})); g.add(inner);
+  const glow = glowSprite('#ffe08a', R * 0.9); glow.position.z = 0.05; g.add(glow);
+  const rim = new THREE.Mesh(new THREE.RingGeometry(R, R * 1.025, 96), new THREE.MeshBasicMaterial({color: INK})); rim.position.z = 0.045; g.add(rim);
+  for (const r of [R * 0.9, R * 0.55, R * 0.2]) { const l = new THREE.Mesh(new THREE.RingGeometry(r - 0.03, r + 0.03, 96), new THREE.MeshBasicMaterial({color: INK})); l.position.z = 0.05; g.add(l); }
+  const back = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 24, Math.PI, Math.PI), toon('#3f8ac8', {wear: false})); g.add(back);
+  return {group: g, update(t) { mantle.rotation.z = t * 0.05; outer.rotation.z = -t * 0.2; glow.material.opacity = 0.8 + 0.2 * Math.sin(t * 3); }};
+}
+export function shovel() { const g = new THREE.Group(); const st = cyl(0.025, 0.025, 1.1, '#a8784a', {hull: 0.004}); g.add(st); const bl = box(0.22, 0.28, 0.03, '#9aa8b4', {hull: 0.006}); bl.position.y = -0.1; g.add(bl); const hd = box(0.18, 0.04, 0.04, '#2b2b33', {hull: 0}); hd.position.y = 1.1; g.add(hd); return g; }
