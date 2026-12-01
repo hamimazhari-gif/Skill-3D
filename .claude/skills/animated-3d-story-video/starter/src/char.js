@@ -35,10 +35,11 @@ export const DESIGNS = {
   steady: {head: 'round', hair: 'fringe', skin: '#f4d8c2', brows: 'thick', limb: [9, 6], legExtra: 0.05, torsoExtra: 0.14, cheeks: false, shading: true, shadows: true},
   bright: {head: 'round', hair: 'side', skin: '#f3d4b8', brows: 'thick', limb: [9, 5], legExtra: 0.06, torsoExtra: 0.12, cheeks: false, shading: true, shadows: true},
   warm: {head: 'round', hair: 'fringe', skin: '#f2d2b6', brows: 'thin', limb: [9, 5], legExtra: 0.05, torsoExtra: 0.13, cheeks: false, shading: true, shadows: true},
+  breeze: {head: 'round', hair: 'tuft', skin: '#f4d6be', brows: 'thick', limb: [9, 5], legExtra: 0.04, torsoExtra: 0.14, cheeks: false, shading: true, shadows: true},
   brisk: {head: 'round', hair: 'side', skin: '#f5dcc6', brows: 'thick', limb: [9, 6], legExtra: 0.03, torsoExtra: 0.12, cheeks: false, shading: true, shadows: true},
 };
 // Designs already used, newest last (pick one that is NOT the last entry for the next video).
-export const DESIGN_HISTORY = ['classic', 'egg', 'pill', 'bean', 'lanky', 'stout', 'tidy', 'brisk', 'gamer', 'dapper', 'cozy', 'spry', 'breezy', 'sturdy', 'nimble', 'cheery', 'perky', 'jolly', 'gentle', 'calm', 'sunny', 'steady', 'bright', 'warm'];
+export const DESIGN_HISTORY = ['classic', 'egg', 'pill', 'bean', 'lanky', 'stout', 'tidy', 'brisk', 'gamer', 'dapper', 'cozy', 'spry', 'breezy', 'sturdy', 'nimble', 'cheery', 'perky', 'jolly', 'gentle', 'calm', 'sunny', 'steady', 'bright', 'warm', 'breeze'];
 let D = DESIGNS.classic;
 let SKIN = D.skin;
 export function setCharDesign(name) { D = DESIGNS[name] || DESIGNS.classic; SKIN = D.skin; }

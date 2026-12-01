@@ -331,3 +331,10 @@ Available primitives (all frame-driven and seeded; add `obj` to the location gro
 - **Wires and birds:** two wires 4 m up between two poles; birds (`P.bird`, scale ~0.45) sit at the wire height; a talking bird bobs, a sleeping one gets a "Zzz", one holds a phone like a selfie; at the end the birds shake their heads (rotation.y wobble).
 - **Electricity as characters:** yellow-recoloured `P.droplet` sparks that sleep until a word, then flow along a glass pipe or race down a striped "toll road".
 - **A shocked bird:** wings (flattened balls) spread across two wires, lightning + sparks + smoke, the body puffs up and a ring of spikes (cones) shows standing feathers.
+
+## Notes from "Kenapa pesawat bisa terbang" (science explainer, 85 s)
+- **No sitting pose yet:** never raise a character onto a seat (y > 0) — it reads as standing on the chair. Stand them on the floor in front of the seat (y 0) instead.
+- **Props:** `airliner()` (~10 m, nose at +x), `airfoil(chord)` (curved-top wing section), `bigScale(w)` (+ a coloured platform box so it shows from afar), `elephant(s)`.
+- **Four forces:** short vertical arrows (≤1.7 m) so the down arrow stays above the ground; horizontal arrows 3 m; wobble each a little like a tug of war; raise the plane (~2.6 m) for that shot.
+- **Airflow over a wing:** rows of small balls moving left to right, faster and arched above the airfoil, slower below, turning down behind it.
+- **Portrait framing:** horizontal view ≈ 50° at fov 80 — a 10 m object needs the camera ~15 m away.
