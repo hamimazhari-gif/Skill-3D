@@ -88,7 +88,7 @@ export function buildWorld(lang, T, EVt, L) {
     under(g, '#8fae6a', 120);
     const grass = box(40, 0.03, 30, toon('#8fae6a', {paint: {seed: 1211, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -8); g.add(grass);
     const hs = P.house(5, 2.8, 4, {color: '#e8dcc0', roof: '#b5543c', windows: 2, doorX: 1.2, seed: 12}); at(hs, -0.6, 0, -5.4); g.add(hs);
-    const emak = ch('emak', {seed: 2, scale: 0.8}, g, -1.85, -5.0, 0.1, 0.55);
+    const emak = ch('emak', {seed: 2, scale: 0.85}, g, -1.85, -5.55, 0, 0.1);
     emak.act([{t: 0, pose: 'hips', expr: 'confused'}, {t: E('tiket') + 0.2, pose: 'facepalm', expr: 'tired'}]);
     label(g, L.ask, -1.85, 2.75, -4.9, -1, E('gali'), {w: 1.2, h: 0.3});
     const dika = ch('dika', {seed: 1}, g, 0.4, -2.6, -0.1);
