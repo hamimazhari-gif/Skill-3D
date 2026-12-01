@@ -325,3 +325,9 @@ Available primitives (all frame-driven and seeded; add `obj` to the location gro
 - **Undressing in the heat:** swap three copies of the character (hoodie → tee → bare torso with the tee colour = skin) and throw a box "jacket"/"shirt" off on a curve.
 - **Thumbnails:** a big diagram at a distance renders dark and empty at the bottom; a bright character moment (the hero with his shovel) reads better.
 - **A character looking out of a house window (user feedback: "mengambang di jendela"):** never stand them in front of the facade with a raised y — the legs float. Put them inside the wall opening: z between the facade front and its back (house z − 0.15), y ≈ 0.1, scale ~0.85, so only the head and shoulders show through the window and the wall hides the rest. Deeper than the facade they vanish inside the house body.
+
+## Notes from "Kenapa burung nggak kesetrum" (science explainer, 104 s)
+- **`at()` overwrites rotation:** `at(obj, x, y, z, ry, rx, rz)` sets the rotation too, so a horizontal wire made with `w.rotation.z = π/2` and then `at(w, …)` stands vertical. Pass the rotation to `at()` instead (`at(w, 0, y, z, 0, 0, Math.PI / 2)`).
+- **Wires and birds:** two wires 4 m up between two poles; birds (`P.bird`, scale ~0.45) sit at the wire height; a talking bird bobs, a sleeping one gets a "Zzz", one holds a phone like a selfie; at the end the birds shake their heads (rotation.y wobble).
+- **Electricity as characters:** yellow-recoloured `P.droplet` sparks that sleep until a word, then flow along a glass pipe or race down a striped "toll road".
+- **A shocked bird:** wings (flattened balls) spread across two wires, lightning + sparks + smoke, the body puffs up and a ring of spikes (cones) shows standing feathers.

@@ -223,7 +223,7 @@ const TH = {
   id: {top: 'KOK BURUNG\nNGGAK KESETRUM? ⚡🐦', mid: 'INI RAHASIANYA!', bot: ''},
   en: {top: 'KOK BURUNG\nNGGAK KESETRUM? ⚡🐦', mid: 'INI RAHASIANYA!', bot: ''},
 };
-const THUMB = (EVt) => ({t: EVt.kok + 0.3, loc: 'jalan', pos: [0.2, 2.0, 1.2], look: [0.2, 2.8, -4.0]});
+const THUMB = (EVt) => ({t: EVt.zzzt + 0.08, loc: 'jalan', pos: [0.8, 3.7, -1.6], look: [0.8, 3.7, -4.0]});
 const fit = (txt, size) => { const n = Math.max(...txt.split('\n').map((l) => [...l].length)); return n > 15 ? Math.round(size * 15.5 / n) : size; };
 export const Thumb = ({lang}) => {
   const {width, height} = useVideoConfig();
