@@ -88,7 +88,7 @@ export function buildWorld(lang, T, EVt, L) {
     const cl = [0, 1, 2].map((i) => { const c = P.cloud(0.08, 3 + i); at(c, -0.2 + i * 0.2, -0.25, 0.05); win.add(c); return c; });
     updaters.push((t) => { const up = t > cut(10); rw.visible = !up; rw.position.y = -0.3 - smooth(t / 3.5) * 0.4; cl.forEach((c, i) => { c.visible = up; c.position.x = -0.25 + ((t * 0.08 + i * 0.25) % 0.55); }); });
     for (const x of [-0.9, 0.2]) { const seat = box(0.8, 0.5, 0.7, toon('#3f5f8a', {paint: {seed: 1411}})); at(seat, x, 0, -3.1); g.add(seat); const back = box(0.8, 1.1, 0.18, toon('#3f5f8a', {paint: {seed: 1412}})); at(back, x, 0.4, -3.5); g.add(back); }
-    const emak = ch('emak', {seed: 1}, g, 0.2, -3.1, 0.15, 0.2);
+    const emak = ch('emak', {seed: 1}, g, 0.25, -2.55, 0.15, 0);
     emak.act([{t: 0, pose: 'beg', expr: 'scream'}, {t: E('besi'), pose: 'beg', expr: 'grimace'}, {t: E('terbang0'), pose: 'beg', expr: 'cry'},
       {t: cut(10), pose: 'beg', expr: 'worried'}, {t: E('sepuluh'), pose: 'hold', expr: 'sleep'}, {t: E('pulas'), pose: 'hold', expr: 'sleep'}, {t: cut(11), pose: 'hold', expr: 'sleep'}]);
     emak.act([{t: 0, action: 'tremble', dur: 3.8}, {t: cut(10), action: 'tremble', dur: 1.2}]);
