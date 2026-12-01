@@ -1,470 +1,466 @@
 {
- "duration": 94.67,
+ "duration": 103.35,
  "sentences": [
   {
    "shot": 1,
-   "text": "\"Ma, aku mau gali lubang tembus Bumi. Biar ke luar negeri nggak usah beli tiket pesawat!\"",
+   "text": "Kabel listrik di atas kepala kita bisa membawa tegangan yang sangat tinggi.",
    "start": 0.0,
-   "end": 4.38,
-   "pred": 5.24,
+   "end": 4.16,
+   "pred": 4.39,
    "voiced": [
     [
      0.0,
-     0.24
+     1.78
     ],
     [
-     0.68,
-     0.78
+     1.86,
+     4.14
+    ]
+   ]
+  },
+  {
+   "shot": 1,
+   "text": "Tapi lihat burung-burung ini... mereka duduk santai, ngobrol, bahkan tidur di atasnya.",
+   "start": 4.78,
+   "end": 10.92,
+   "pred": 5.57,
+   "voiced": [
+    [
+     4.78,
+     4.96
     ],
     [
-     0.86,
-     2.18
+     5.08,
+     5.32
     ],
     [
-     2.5,
-     4.38
+     5.54,
+     6.56
+    ],
+    [
+     7.08,
+     8.28
+    ],
+    [
+     8.64,
+     9.34
+    ],
+    [
+     9.62,
+     10.9
+    ]
+   ]
+  },
+  {
+   "shot": 1,
+   "text": "Kok nggak kesetrum?",
+   "start": 11.76,
+   "end": 12.4,
+   "pred": 1.11,
+   "voiced": [
+    [
+     11.76,
+     12.4
     ]
    ]
   },
   {
    "shot": 2,
-   "text": "Kedengarannya ide jenius.",
-   "start": 5.18,
-   "end": 6.3,
-   "pred": 1.54,
+   "text": "Rahasianya ada pada cara listrik bergerak.",
+   "start": 13.34,
+   "end": 15.82,
+   "pred": 2.51,
    "voiced": [
     [
-     5.18,
-     6.3
-    ]
-   ]
-  },
-  {
-   "shot": 2,
-   "text": "Tapi... apa yang sebenarnya akan kamu temui di bawah sana?",
-   "start": 6.66,
-   "end": 9.28,
-   "pred": 3.14,
-   "voiced": [
-    [
-     6.66,
-     7.02
-    ],
-    [
-     7.22,
-     7.38
-    ],
-    [
-     7.46,
-     7.58
-    ],
-    [
-     7.68,
-     9.26
-    ]
-   ]
-  },
-  {
-   "shot": 3,
-   "text": "Lapisan pertama adalah kerak Bumi, lapisan tempat kita tinggal.",
-   "start": 10.32,
-   "end": 13.36,
-   "pred": 4.12,
-   "voiced": [
-    [
-     10.32,
-     11.68
-    ],
-    [
-     12.2,
-     12.82
-    ],
-    [
-     12.9,
-     13.36
-    ]
-   ]
-  },
-  {
-   "shot": 3,
-   "text": "Tebalnya beda-beda, mulai dari sekitar lima kilometer di bawah laut, sampai puluhan kilometer di bawah pegunungan.",
-   "start": 14.08,
-   "end": 20.06,
-   "pred": 7.47,
-   "voiced": [
-    [
-     14.08,
-     15.12
+     13.34,
+     15.24
     ],
     [
      15.36,
-     17.48
+     15.82
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Listrik itu sebenarnya \"pemalas.\"",
+   "start": 17.54,
+   "end": 19.52,
+   "pred": 1.88,
+   "voiced": [
+    [
+     17.54,
+     19.52
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Ia hanya mau mengalir kalau ada perbedaan tegangan, seperti air yang cuma mengalir dari tempat tinggi ke tempat rendah.",
+   "start": 19.84,
+   "end": 25.36,
+   "pred": 7.31,
+   "voiced": [
+    [
+     19.84,
+     22.14
     ],
     [
-     17.8,
-     18.26
+     22.46,
+     24.68
     ],
     [
-     18.34,
-     20.06
+     24.76,
+     25.36
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Nah, saat burung hinggap, kedua kakinya berada di kabel yang sama.",
+   "start": 26.14,
+   "end": 30.0,
+   "pred": 4.53,
+   "voiced": [
+    [
+     26.14,
+     26.42
+    ],
+    [
+     26.72,
+     27.62
+    ],
+    [
+     27.9,
+     29.98
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Jadi tegangan di kaki kiri dan kaki kanannya... sama persis.",
+   "start": 30.34,
+   "end": 33.44,
+   "pred": 3.27,
+   "voiced": [
+    [
+     30.34,
+     32.68
+    ],
+    [
+     32.82,
+     33.44
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Nggak ada perbedaan, nggak ada \"turunan.\"",
+   "start": 33.78,
+   "end": 35.72,
+   "pred": 2.65,
+   "voiced": [
+    [
+     33.78,
+     34.7
+    ],
+    [
+     34.94,
+     35.7
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Listrik pun nggak punya alasan untuk mengalir lewat tubuh burung.",
+   "start": 36.08,
+   "end": 39.04,
+   "pred": 3.83,
+   "voiced": [
+    [
+     36.08,
+     39.0
     ]
    ]
   },
   {
    "shot": 4,
-   "text": "Faktanya, lubang terdalam yang pernah dibuat manusia cuma sedalam sekitar dua belas kilometer.",
-   "start": 20.82,
-   "end": 25.72,
-   "pred": 6.0,
+   "text": "Selain itu, kabel logam adalah jalan yang sangat mudah dilewati listrik.",
+   "start": 40.02,
+   "end": 43.68,
+   "pred": 4.6,
    "voiced": [
     [
-     20.82,
-     20.98
+     40.02,
+     40.38
     ],
     [
-     21.08,
-     21.46
+     40.48,
+     40.68
     ],
     [
-     21.72,
-     21.78
-    ],
-    [
-     21.9,
-     23.58
-    ],
-    [
-     23.74,
-     25.72
+     40.98,
+     43.68
     ]
    ]
   },
   {
    "shot": 4,
-   "text": "Proyek itu dihentikan, karena di dalam sana sudah terlalu panas, sekitar seratus delapan puluh derajat Celsius.",
-   "start": 26.44,
-   "end": 32.2,
-   "pred": 7.33,
+   "text": "Ibaratnya, kabel itu jalan tol yang lebar dan mulus.",
+   "start": 44.16,
+   "end": 47.02,
+   "pred": 3.34,
    "voiced": [
     [
-     26.44,
-     27.38
-    ],
+     44.16,
+     47.0
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Sedangkan tubuh burung seperti jalan kampung yang berbatu.",
+   "start": 47.4,
+   "end": 49.74,
+   "pred": 3.48,
+   "voiced": [
     [
-     27.6,
-     29.24
-    ],
+     47.4,
+     49.74
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Ya jelas, listrik pilih jalan tol.",
+   "start": 50.08,
+   "end": 51.72,
+   "pred": 2.3,
+   "voiced": [
     [
-     29.62,
-     32.2
+     50.1,
+     51.72
     ]
    ]
   },
   {
    "shot": 5,
-   "text": "\"Baru dua belas kilometer, udah kayak di dalam oven!\"",
-   "start": 32.76,
-   "end": 35.4,
-   "pred": 3.28,
+   "text": "\"Permisi, Mbak Burung. Saya lewat jalur biasa aja.\"",
+   "start": 52.52,
+   "end": 54.76,
+   "pred": 3.13,
    "voiced": [
     [
-     32.76,
-     33.86
+     52.52,
+     53.46
     ],
     [
-     33.98,
-     34.1
-    ],
-    [
-     34.4,
-     35.4
+     53.62,
+     54.76
     ]
    ]
   },
   {
    "shot": 6,
-   "text": "Lewat kerak, kamu masuk ke mantel Bumi.",
-   "start": 36.32,
-   "end": 38.38,
-   "pred": 2.58,
+   "text": "Tapi burung juga bisa kesetrum.",
+   "start": 56.04,
+   "end": 57.96,
+   "pred": 1.81,
    "voiced": [
     [
-     36.32,
-     36.8
+     56.04,
+     56.22
     ],
     [
-     37.24,
-     37.64
-    ],
-    [
-     37.72,
-     38.38
+     56.36,
+     57.94
     ]
    ]
   },
   {
    "shot": 6,
-   "text": "Tebalnya sekitar dua ribu sembilan ratus kilometer.",
-   "start": 39.1,
-   "end": 41.48,
-   "pred": 3.07,
+   "text": "Kalau burung besar membentangkan sayap dan menyentuh dua kabel sekaligus, atau menyentuh kabel dan tiang listrik bersamaan... tiba-tiba ada perbedaan tegangan, dan listrik langsung mengalir lewat tubuhnya.",
+   "start": 58.52,
+   "end": 68.74,
+   "pred": 12.81,
    "voiced": [
     [
-     39.1,
-     41.48
+     58.52,
+     61.92
+    ],
+    [
+     62.28,
+     64.4
+    ],
+    [
+     64.74,
+     66.46
+    ],
+    [
+     66.76,
+     68.72
     ]
    ]
   },
   {
    "shot": 6,
-   "text": "Isinya batuan super panas yang bergerak sangat pelan, seperti dodol raksasa yang terus diaduk selama jutaan tahun.",
-   "start": 42.1,
-   "end": 48.48,
-   "pred": 7.12,
+   "text": "Zzzt!",
+   "start": 69.12,
+   "end": 69.72,
+   "pred": 0.28,
    "voiced": [
     [
-     42.12,
-     43.22
-    ],
-    [
-     43.32,
-     44.82
-    ],
-    [
-     44.92,
-     45.14
-    ],
-    [
-     45.62,
-     48.48
+     69.12,
+     69.72
     ]
    ]
   },
   {
    "shot": 7,
-   "text": "Lalu kamu sampai di inti Bumi.",
-   "start": 49.4,
-   "end": 51.06,
-   "pred": 1.68,
+   "text": "Dan inilah kenapa manusia jauh lebih berbahaya.",
+   "start": 70.98,
+   "end": 73.42,
+   "pred": 2.79,
    "voiced": [
     [
-     49.4,
-     51.06
+     70.98,
+     73.42
     ]
    ]
   },
   {
    "shot": 7,
-   "text": "Inti luarnya berupa logam cair yang mengalir.",
-   "start": 51.76,
-   "end": 53.7,
-   "pred": 2.65,
+   "text": "Saat kita berdiri di tanah, memegang tangga, atau menarik layangan yang tersangkut di kabel, tubuh kita jadi jalan bagi listrik untuk mengalir ke tanah.",
+   "start": 73.9,
+   "end": 81.46,
+   "pred": 9.96,
    "voiced": [
     [
-     51.76,
-     53.7
+     73.9,
+     75.14
+    ],
+    [
+     75.3,
+     76.16
+    ],
+    [
+     76.42,
+     78.28
+    ],
+    [
+     78.62,
+     81.44
     ]
    ]
   },
   {
    "shot": 7,
-   "text": "Dan inti dalamnya... bola logam padat dengan suhu sekitar lima ribu sampai enam ribu derajat Celsius.",
-   "start": 54.14,
-   "end": 60.66,
-   "pred": 5.72,
+   "text": "Akibatnya bisa sangat fatal.",
+   "start": 81.78,
+   "end": 83.56,
+   "pred": 1.67,
    "voiced": [
     [
-     54.14,
-     55.04
+     81.78,
+     81.86
     ],
     [
-     55.3,
-     56.44
-    ],
-    [
-     56.58,
-     57.52
-    ],
-    [
-     57.62,
-     58.96
-    ],
-    [
-     59.04,
-     60.64
-    ]
-   ]
-  },
-  {
-   "shot": 7,
-   "text": "Kira-kira sepanas permukaan Matahari!",
-   "start": 61.32,
-   "end": 63.2,
-   "pred": 2.23,
-   "voiced": [
-    [
-     61.32,
-     62.0
-    ],
-    [
-     62.1,
-     63.2
+     81.94,
+     83.54
     ]
    ]
   },
   {
    "shot": 8,
-   "text": "Tapi andaikan lubangnya berhasil dibuat, dan kamu melompat masuk.",
-   "start": 64.22,
-   "end": 67.2,
-   "pred": 4.26,
+   "text": "Jadi jangan pernah menyentuh kabel listrik, jangan ambil layangan yang tersangkut di kabel, dan menjauhlah dari kabel yang putus.",
+   "start": 84.58,
+   "end": 90.66,
+   "pred": 8.36,
    "voiced": [
     [
-     64.22,
-     65.84
+     84.58,
+     85.06
     ],
     [
-     66.26,
-     67.18
+     85.3,
+     86.6
+    ],
+    [
+     86.9,
+     88.88
+    ],
+    [
+     89.2,
+     90.66
     ]
    ]
   },
   {
    "shot": 8,
-   "text": "Menurut perhitungan ilmuwan, kalau tanpa hambatan udara, kamu akan meluncur dari satu sisi Bumi ke sisi lainnya... dalam waktu sekitar empat puluh dua menit.",
-   "start": 67.82,
-   "end": 76.56,
-   "pred": 9.77,
+   "text": "Segera laporkan ke petugas PLN.",
+   "start": 90.94,
+   "end": 92.82,
+   "pred": 1.81,
    "voiced": [
     [
-     67.82,
-     68.08
-    ],
-    [
-     68.18,
-     68.96
-    ],
-    [
-     69.36,
-     70.64
-    ],
-    [
-     71.02,
-     72.8
-    ],
-    [
-     73.0,
-     73.74
-    ],
-    [
-     74.34,
-     75.28
-    ],
-    [
-     75.38,
-     75.54
-    ],
-    [
-     75.64,
-     75.72
-    ],
-    [
-     75.9,
-     76.52
+     90.96,
+     92.8
     ]
    ]
   },
   {
    "shot": 9,
-   "text": "Lebih cepat dari perjalanan ke bandara!",
-   "start": 77.24,
-   "end": 78.74,
-   "pred": 2.3,
+   "text": "\"Kalau burung bisa, kenapa aku nggak bisa?\"",
+   "start": 93.86,
+   "end": 96.18,
+   "pred": 2.72,
    "voiced": [
     [
-     77.24,
-     78.72
+     93.86,
+     94.94
+    ],
+    [
+     95.2,
+     96.18
     ]
    ]
   },
   {
    "shot": 10,
-   "text": "Dan kalau kamu menggali lurus dari Indonesia... kamu nggak akan sampai di Amerika Serikat.",
-   "start": 79.78,
-   "end": 83.64,
-   "pred": 5.1,
+   "text": "Karena kamu bukan burung, Mas.",
+   "start": 97.0,
+   "end": 98.24,
+   "pred": 2.09,
    "voiced": [
     [
-     79.78,
-     81.54
-    ],
-    [
-     82.0,
-     83.42
-    ]
-   ]
-  },
-  {
-   "shot": 10,
-   "text": "Kamu akan muncul di Amerika Selatan, sekitar Kolombia.",
-   "start": 84.08,
-   "end": 86.84,
-   "pred": 3.56,
-   "voiced": [
-    [
-     84.08,
-     85.64
-    ],
-    [
-     86.14,
-     86.82
+     97.0,
+     98.24
     ]
    ]
   },
   {
    "shot": 11,
-   "text": "\"Hola, amigo!\"",
-   "start": 87.66,
-   "end": 89.22,
-   "pred": 1.05,
+   "text": "Fakta listrik apa yang dulu kamu kira benar, ternyata salah?",
+   "start": 99.3,
+   "end": 102.0,
+   "pred": 3.83,
    "voiced": [
     [
-     87.66,
-     88.22
-    ],
-    [
-     89.06,
-     89.2
-    ]
-   ]
-  },
-  {
-   "shot": 11,
-   "text": "\"Lho... kok bukan New York?\"",
-   "start": 89.82,
-   "end": 90.98,
-   "pred": 1.26,
-   "voiced": [
-    [
-     89.82,
-     90.68
+     99.34,
+     101.98
     ]
    ]
   },
   {
    "shot": 12,
-   "text": "Kalau bisa gali lubang tembus Bumi, kamu mau muncul di negara mana?",
-   "start": 91.64,
-   "end": 94.67,
-   "pred": 4.19,
+   "text": "Tulis di komentar!",
+   "start": 102.28,
+   "end": 103.06,
+   "pred": 1.04,
    "voiced": [
     [
-     91.64,
-     92.88
-    ],
-    [
-     93.46,
-     94.67
+     102.28,
+     103.06
     ]
    ]
   }

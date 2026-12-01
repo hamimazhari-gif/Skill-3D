@@ -1,0 +1,468 @@
+{
+ "duration": 103.35,
+ "sentences": [
+  {
+   "shot": 1,
+   "text": "Kabel listrik di atas kepala kita bisa membawa tegangan yang sangat tinggi.",
+   "start": 0.0,
+   "end": 4.16,
+   "pred": 4.39,
+   "voiced": [
+    [
+     0.0,
+     1.78
+    ],
+    [
+     1.86,
+     4.14
+    ]
+   ]
+  },
+  {
+   "shot": 1,
+   "text": "Tapi lihat burung-burung ini... mereka duduk santai, ngobrol, bahkan tidur di atasnya.",
+   "start": 4.78,
+   "end": 10.92,
+   "pred": 5.57,
+   "voiced": [
+    [
+     4.78,
+     4.96
+    ],
+    [
+     5.08,
+     5.32
+    ],
+    [
+     5.54,
+     6.56
+    ],
+    [
+     7.08,
+     8.28
+    ],
+    [
+     8.64,
+     9.34
+    ],
+    [
+     9.62,
+     10.9
+    ]
+   ]
+  },
+  {
+   "shot": 1,
+   "text": "Kok nggak kesetrum?",
+   "start": 11.76,
+   "end": 12.4,
+   "pred": 1.11,
+   "voiced": [
+    [
+     11.76,
+     12.4
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Rahasianya ada pada cara listrik bergerak.",
+   "start": 13.34,
+   "end": 15.82,
+   "pred": 2.51,
+   "voiced": [
+    [
+     13.34,
+     15.24
+    ],
+    [
+     15.36,
+     15.82
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Listrik itu sebenarnya \"pemalas.\"",
+   "start": 17.54,
+   "end": 19.52,
+   "pred": 1.88,
+   "voiced": [
+    [
+     17.54,
+     19.52
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Ia hanya mau mengalir kalau ada perbedaan tegangan, seperti air yang cuma mengalir dari tempat tinggi ke tempat rendah.",
+   "start": 19.84,
+   "end": 25.36,
+   "pred": 7.31,
+   "voiced": [
+    [
+     19.84,
+     22.14
+    ],
+    [
+     22.46,
+     24.68
+    ],
+    [
+     24.76,
+     25.36
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Nah, saat burung hinggap, kedua kakinya berada di kabel yang sama.",
+   "start": 26.14,
+   "end": 30.0,
+   "pred": 4.53,
+   "voiced": [
+    [
+     26.14,
+     26.42
+    ],
+    [
+     26.72,
+     27.62
+    ],
+    [
+     27.9,
+     29.98
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Jadi tegangan di kaki kiri dan kaki kanannya... sama persis.",
+   "start": 30.34,
+   "end": 33.44,
+   "pred": 3.27,
+   "voiced": [
+    [
+     30.34,
+     32.68
+    ],
+    [
+     32.82,
+     33.44
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Nggak ada perbedaan, nggak ada \"turunan.\"",
+   "start": 33.78,
+   "end": 35.72,
+   "pred": 2.65,
+   "voiced": [
+    [
+     33.78,
+     34.7
+    ],
+    [
+     34.94,
+     35.7
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Listrik pun nggak punya alasan untuk mengalir lewat tubuh burung.",
+   "start": 36.08,
+   "end": 39.04,
+   "pred": 3.83,
+   "voiced": [
+    [
+     36.08,
+     39.0
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Selain itu, kabel logam adalah jalan yang sangat mudah dilewati listrik.",
+   "start": 40.02,
+   "end": 43.68,
+   "pred": 4.6,
+   "voiced": [
+    [
+     40.02,
+     40.38
+    ],
+    [
+     40.48,
+     40.68
+    ],
+    [
+     40.98,
+     43.68
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Ibaratnya, kabel itu jalan tol yang lebar dan mulus.",
+   "start": 44.16,
+   "end": 47.02,
+   "pred": 3.34,
+   "voiced": [
+    [
+     44.16,
+     47.0
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Sedangkan tubuh burung seperti jalan kampung yang berbatu.",
+   "start": 47.4,
+   "end": 49.74,
+   "pred": 3.48,
+   "voiced": [
+    [
+     47.4,
+     49.74
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Ya jelas, listrik pilih jalan tol.",
+   "start": 50.08,
+   "end": 51.72,
+   "pred": 2.3,
+   "voiced": [
+    [
+     50.1,
+     51.72
+    ]
+   ]
+  },
+  {
+   "shot": 5,
+   "text": "\"Permisi, Mbak Burung. Saya lewat jalur biasa aja.\"",
+   "start": 52.52,
+   "end": 54.76,
+   "pred": 3.13,
+   "voiced": [
+    [
+     52.52,
+     53.46
+    ],
+    [
+     53.62,
+     54.76
+    ]
+   ]
+  },
+  {
+   "shot": 6,
+   "text": "Tapi burung juga bisa kesetrum.",
+   "start": 56.04,
+   "end": 57.96,
+   "pred": 1.81,
+   "voiced": [
+    [
+     56.04,
+     56.22
+    ],
+    [
+     56.36,
+     57.94
+    ]
+   ]
+  },
+  {
+   "shot": 6,
+   "text": "Kalau burung besar membentangkan sayap dan menyentuh dua kabel sekaligus, atau menyentuh kabel dan tiang listrik bersamaan... tiba-tiba ada perbedaan tegangan, dan listrik langsung mengalir lewat tubuhnya.",
+   "start": 58.52,
+   "end": 68.74,
+   "pred": 12.81,
+   "voiced": [
+    [
+     58.52,
+     61.92
+    ],
+    [
+     62.28,
+     64.4
+    ],
+    [
+     64.74,
+     66.46
+    ],
+    [
+     66.76,
+     68.72
+    ]
+   ]
+  },
+  {
+   "shot": 6,
+   "text": "Zzzt!",
+   "start": 69.12,
+   "end": 69.72,
+   "pred": 0.28,
+   "voiced": [
+    [
+     69.12,
+     69.72
+    ]
+   ]
+  },
+  {
+   "shot": 7,
+   "text": "Dan inilah kenapa manusia jauh lebih berbahaya.",
+   "start": 70.98,
+   "end": 73.42,
+   "pred": 2.79,
+   "voiced": [
+    [
+     70.98,
+     73.42
+    ]
+   ]
+  },
+  {
+   "shot": 7,
+   "text": "Saat kita berdiri di tanah, memegang tangga, atau menarik layangan yang tersangkut di kabel, tubuh kita jadi jalan bagi listrik untuk mengalir ke tanah.",
+   "start": 73.9,
+   "end": 81.46,
+   "pred": 9.96,
+   "voiced": [
+    [
+     73.9,
+     75.14
+    ],
+    [
+     75.3,
+     76.16
+    ],
+    [
+     76.42,
+     78.28
+    ],
+    [
+     78.62,
+     81.44
+    ]
+   ]
+  },
+  {
+   "shot": 7,
+   "text": "Akibatnya bisa sangat fatal.",
+   "start": 81.78,
+   "end": 83.56,
+   "pred": 1.67,
+   "voiced": [
+    [
+     81.78,
+     81.86
+    ],
+    [
+     81.94,
+     83.54
+    ]
+   ]
+  },
+  {
+   "shot": 8,
+   "text": "Jadi jangan pernah menyentuh kabel listrik, jangan ambil layangan yang tersangkut di kabel, dan menjauhlah dari kabel yang putus.",
+   "start": 84.58,
+   "end": 90.66,
+   "pred": 8.36,
+   "voiced": [
+    [
+     84.58,
+     85.06
+    ],
+    [
+     85.3,
+     86.6
+    ],
+    [
+     86.9,
+     88.88
+    ],
+    [
+     89.2,
+     90.66
+    ]
+   ]
+  },
+  {
+   "shot": 8,
+   "text": "Segera laporkan ke petugas PLN.",
+   "start": 90.94,
+   "end": 92.82,
+   "pred": 1.81,
+   "voiced": [
+    [
+     90.96,
+     92.8
+    ]
+   ]
+  },
+  {
+   "shot": 9,
+   "text": "\"Kalau burung bisa, kenapa aku nggak bisa?\"",
+   "start": 93.86,
+   "end": 96.18,
+   "pred": 2.72,
+   "voiced": [
+    [
+     93.86,
+     94.94
+    ],
+    [
+     95.2,
+     96.18
+    ]
+   ]
+  },
+  {
+   "shot": 10,
+   "text": "Karena kamu bukan burung, Mas.",
+   "start": 97.0,
+   "end": 98.24,
+   "pred": 2.09,
+   "voiced": [
+    [
+     97.0,
+     98.24
+    ]
+   ]
+  },
+  {
+   "shot": 11,
+   "text": "Fakta listrik apa yang dulu kamu kira benar, ternyata salah?",
+   "start": 99.3,
+   "end": 102.0,
+   "pred": 3.83,
+   "voiced": [
+    [
+     99.34,
+     101.98
+    ]
+   ]
+  },
+  {
+   "shot": 12,
+   "text": "Tulis di komentar!",
+   "start": 102.28,
+   "end": 103.06,
+   "pred": 1.04,
+   "voiced": [
+    [
+     102.28,
+     103.06
+    ]
+   ]
+  }
+ ]
+}

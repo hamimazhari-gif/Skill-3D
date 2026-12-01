@@ -64,20 +64,19 @@ export function makeTiming(lang) {
   return {S, total, CUTS, wt, shotOf, frames: Math.ceil(total * FPS)};
 }
 
-// Word events: [sentenceIndex, word, occurrence]. Story: "Gali lubang tembus Bumi" (Indonesian only; en mirrors id).
+// Word events: [sentenceIndex, word, occurrence]. Story: "Kenapa burung nggak kesetrum" (Indonesian only; en mirrors id).
 const EV_ID = {
-  ma: [0, 'ma'], gali: [0, 'gali'], tiket: [0, 'tiket'], jenius: [1, 'jenius'], bawah: [2, 'bawah'],
-  kerak: [3, 'kerak'], tinggal: [3, 'tinggal'], lima: [4, 'lima'], pegunungan: [4, 'pegunungan'],
-  terdalam: [5, 'terdalam'], duaBelas: [5, 'dua'], dihentikan: [6, 'dihentikan'], panas: [6, 'panas'], seratus: [6, 'seratus'],
-  baru: [7, 'baru'], oven: [7, 'oven'], mantel: [8, 'mantel'], tebalnya: [9, 'tebalnya'], duaRibu: [9, 'dua'], batuan: [10, 'batuan'], dodol: [10, 'dodol'], diaduk: [10, 'diaduk'],
-  inti: [11, 'inti'], cair: [12, 'cair'], dalamnya: [13, 'dalamnya'], padat: [13, 'padat'], limaRibu: [13, 'lima'], matahari: [14, 'matahari'],
-  andaikan: [15, 'andaikan'], melompat: [15, 'melompat'], meluncur: [16, 'meluncur'], empat: [16, 'empat'], bandara: [17, 'bandara'],
-  indonesia: [18, 'indonesia'], serikat: [18, 'serikat'], selatan: [19, 'selatan'], kolombia: [19, 'kolombia'], hola: [20, 'hola'], lho: [21, 'lho'], york: [21, 'york'],
-  kalau: [22, 'kalau'], negara: [22, 'negara'],
+  kabel: [0, 'kabel'], tinggi0: [0, 'tinggi'], lihat: [1, 'lihat'], ngobrol: [1, 'ngobrol'], tidur: [1, 'tidur'], kok: [2, 'kok'], kesetrum: [2, 'kesetrum'],
+  rahasia: [3, 'rahasianya'], pemalas: [4, 'pemalas'], perbedaan: [5, 'perbedaan'], air: [5, 'air'], rendah: [5, 'rendah'],
+  hinggap: [6, 'hinggap'], kaki: [6, 'kakinya'], sama: [6, 'sama'], kiri: [7, 'kiri'], kanan: [7, 'kanannya'], persis: [7, 'persis'], turunan: [8, 'turunan'], alasan: [9, 'alasan'],
+  logam: [10, 'logam'], tol: [11, 'tol'], kampung: [12, 'kampung'], berbatu: [12, 'berbatu'], pilih: [13, 'pilih'], permisi: [14, 'permisi'],
+  tapi: [15, 'tapi'], bisa: [15, 'bisa'], sayap: [16, 'sayap'], dua: [16, 'dua'], tiang: [16, 'tiang'], mengalir: [16, 'mengalir'], zzzt: [17, 'zzzt'],
+  manusia: [18, 'manusia'], tanah: [19, 'tanah'], tangga: [19, 'tangga'], layangan: [19, 'layangan'], fatal: [20, 'fatal'],
+  jangan: [21, 'jangan'], putus: [21, 'putus'], pln: [22, 'pln'], kalau: [23, 'kalau'], karena: [24, 'karena'], mas: [24, 'mas'],
+  fakta: [25, 'fakta'], komentar: [26, 'komentar'],
 };
 export const EV = Object.fromEntries(Object.entries(EV_ID).map(([k, v]) => [k, {id: v, en: v}]));
 
-const L_ID = {ask: '"MAU NGAPAIN?"', crust: 'KERAK', mantle: 'MANTEL', outer: 'INTI LUAR', inner: 'INTI DALAM', record: 'REKOR MANUSIA: ±12 KM', km5: '±5 KM (LAUT)', km40: 'PULUHAN KM (GUNUNG)',
-  c180: '180°C', c6000: '±6.000°C', sun: 'PERMUKAAN MATAHARI ±5.500°C', airport: 'KE BANDARA: 1 JAM+', fall: 'TEMBUS BUMI: 42 MENIT', indo: 'INDONESIA', col: 'KOLOMBIA', usa: 'AMERIKA SERIKAT',
-  question: 'MAU MUNCUL DI NEGARA MANA?'};
+const L_ID = {high: '20.000 VOLT', same: '=', v1: '20.000 V', v2: '20.000 V', zzzt: 'ZZZT!', pln: 'LAPOR PLN 123', question: 'FAKTA LISTRIK YANG DULU KAMU KIRA BENAR?', comment: 'TULIS DI KOMENTAR!',
+  tol: 'JALAN TOL', kampung: 'JALAN KAMPUNG', permisi: '"PERMISI, MBAK BURUNG!"'};
 export const LABELS = {id: L_ID, en: L_ID};

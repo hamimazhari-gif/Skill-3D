@@ -1,4 +1,4 @@
-// All locations in one scene at different x offsets. Story: "Gali lubang tembus Bumi" (crust, mantle, core, a 42-minute fall, Colombia).
+// All locations in one scene at different x offsets. Story: "Kenapa burung nggak kesetrum" (voltage difference, the highway, people and kites).
 import * as THREE from 'three';
 import {toon, box, cyl, ball, cone, at, sign, paintTex, pop, smooth, canvas, texFrom, INK} from './kit';
 import {makeChar, setCharDesign} from './char';
@@ -6,38 +6,32 @@ import * as P from './props';
 import * as FX from './vfx';
 import {LOOK_PRESETS, MOODS} from './lighting';
 
-export const LOC = {halaman: 0, bumi: 40, terowongan: 100, hutan: 140};
+export const LOC = {jalan: 0, kabel: 40, tol: 80};
 
 export {LOOK_PRESETS, MOODS} from './lighting';
 
-// Cast. Design: 'bright' (new for this video; round no-sleep face, side hair, thick brows).
-export const CHAR_DESIGN = 'bright';
-const DIKA = {outfit: 'hoodie', jacket: '#3f8ad8', hood: '#2f6ab8', lower: '#3a3a48', tie: '#3f8ad8', hair: '#2b2326', hairStyle: 'side', hat: 'none'};
+// Cast. Design: 'warm' (new for this video; round no-sleep face, fringe hair, thin brows).
+export const CHAR_DESIGN = 'warm';
 const CAST = {
-  dika: DIKA,
-  dikaT: {...DIKA, outfit: 'tshirt', jacket: '#f2d24a', print: '#d8413a', print2: '#fff3df', tie: '#f2d24a'},
-  dikaB: {...DIKA, outfit: 'tshirt', jacket: '#f3d4b8', print: null, tie: '#f3d4b8'},
-  dikaS: {...DIKA, outfit: 'hoodie', jacket: '#c9ccd0', hood: '#b0b4b8', lower: '#c9ccd0', tie: '#c9ccd0', hat: 'cap', hatColor: '#c9ccd0', hatColor2: '#9aa0a8'},
-  emak: {hairStyle: 'hijab', hijab: '#e0809a', brooch: '#e8c35a', hat: 'none', hair: '#3a2a26', outfit: 'batik', jacket: '#4f8a6a', print: '#f2d24a', print2: '#2a4a3a', lower: '#4f8a6a', tie: '#4f8a6a', round: true},
-  lokal: {outfit: 'hawaii', jacket: '#f2d24a', lower: '#3f5f8a', tie: '#f2d24a', pocket: '#f2d24a', hair: '#2b2326', hairStyle: 'side', hat: 'bowler', hatColor: '#c9a06a', mustache: 'thick'},
-  lokal2: {outfit: 'tshirt', jacket: '#d8413a', print: '#f2d24a', print2: '#3f5f8a', lower: '#3a3a48', tie: '#d8413a', hair: '#2b2326', hairStyle: 'bun', hat: 'none'},
+  mas: {outfit: 'shirt', jacket: '#e8a83a', tie: '#3a5a8a', lower: '#3a4050', pocket: '#d8982a', hair: '#2b2326', hairStyle: 'fringe', hat: 'none'},
+  anak: {outfit: 'tshirt', jacket: '#3fb06a', print: '#fff3df', print2: '#f2d24a', lower: '#3a4050', tie: '#3fb06a', hair: '#2b2326', hairStyle: 'tuft', hat: 'none'},
+  pln: {outfit: 'shirt', jacket: '#3f7fc8', tie: '#f2d24a', lower: '#2a3448', pocket: '#2f6ab8', hair: '#2b2326', hairStyle: 'side', hat: 'cap', hatColor: '#f2d24a', hatColor2: '#d8a82a'},
 };
 
-const studio = {...LOOK_PRESETS.interiorCool, keyI: 1.9, hemiI: 0.95, fog: '#0c0f18', grade: {sat: 1.08, contrast: 1.08, tintAmt: 0, vignette: 0.5}};
+const studio = {...LOOK_PRESETS.interiorCool, keyI: 1.9, hemiI: 0.95, fog: '#141824', grade: {sat: 1.05, contrast: 1.08, tintAmt: 0, vignette: 0.5}};
 export const LOOK = {
-  halaman: {...LOOK_PRESETS.day},
-  bumi: {...studio},
-  terowongan: {keys: [{at: 0, ...LOOK_PRESETS.underground, keyI: 2.2, hemiI: 1.1}, {at: 'oven', ...LOOK_PRESETS.underground, keyI: 2.2, hemiI: 1.1, ...MOODS.danger}]},
-  hutan: {...LOOK_PRESETS.day, ...MOODS.joyful, near: 20, far: 90},
+  jalan: {keys: [{at: 0, ...LOOK_PRESETS.day}, {at: 'sayap', ...LOOK_PRESETS.overcast}, {at: 'zzzt', ...LOOK_PRESETS.overcast, ...MOODS.danger}, {at: 'manusia', ...LOOK_PRESETS.day}, {at: 'fatal', ...LOOK_PRESETS.day, ...MOODS.danger}, {at: 'cut9', ...LOOK_PRESETS.day}]},
+  kabel: {...studio},
+  tol: {...LOOK_PRESETS.day, ...MOODS.joyful},
 };
 
 const under = (g, color, size = 40) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), toon(paintTex(color, {seed: 3}))); m.rotation.x = -Math.PI / 2; m.position.y = -0.05; g.add(m); };
 
 export function storyFx(T, EVt) {
   return {
-    flashes: [{t: EVt.tiket, dur: 0.3, color: '#ffe9b0', strength: 0.25}, {t: EVt.duaBelas, dur: 0.3, color: '#ffffff', strength: 0.25}, {t: EVt.oven, dur: 0.35, color: '#ff8a5a', strength: 0.4},
-      {t: EVt.padat, dur: 0.35, color: '#fff4d6', strength: 0.45}, {t: EVt.melompat, dur: 0.3, color: '#ffffff', strength: 0.3}, {t: EVt.hola, dur: 0.35, color: '#ffe9b0', strength: 0.35}],
-    shakes: [{t: EVt.gali, dur: 0.3, amp: 0.012}, {t: EVt.oven, dur: 0.35, amp: 0.015}, {t: EVt.hola - 0.6, dur: 0.4, amp: 0.02}],
+    flashes: [{t: EVt.kesetrum, dur: 0.3, color: '#bfe4ff', strength: 0.3}, {t: EVt.persis, dur: 0.3, color: '#ffe9b0', strength: 0.25}, {t: EVt.zzzt, dur: 0.4, color: '#ffffff', strength: 0.6},
+      {t: EVt.fatal, dur: 0.35, color: '#ff8a7a', strength: 0.35}, {t: EVt.mas, dur: 0.3, color: '#ffe9b0', strength: 0.3}],
+    shakes: [{t: EVt.zzzt, dur: 0.45, amp: 0.025}, {t: EVt.fatal, dur: 0.35, amp: 0.015}],
   };
 }
 
@@ -81,105 +75,91 @@ export function buildWorld(lang, T, EVt, L) {
 
 
   const label = (g, txt, x, y, z, t0, t1, o = {}) => popSign(g, sign(txt, o.w || 1.3, o.h || 0.32, {bg: o.bg || '#fff3df', fg: o.fg || '#351f22', frame: o.frame || '#351f22', ...(o.sub ? {sub: o.sub} : {})}), x, y, z, t0, t1, o.vis);
+  const WY = 4.0; // wire height
+  const spark = (s = 1) => { const d = P.droplet(s); d.traverse((m) => { if (m.material && m.material.color && m.material.color.getHexString() === '7fc4e8') { m.material = m.material.clone(); m.material.color.set('#f2d24a'); } }); return d; };
 
-  // ---------- the yard: "I'll dig through the Earth!" (1-2) ----------
+  // ---------- the street: birds on the wire (1), feet (3), the big bird (6), people and kites (7-8), the pole (9-10), the question (11-12) ----------
   {
-    const g = addLoc('halaman');
+    const g = addLoc('jalan');
     under(g, '#8fae6a', 120);
-    const grass = box(40, 0.03, 30, toon('#8fae6a', {paint: {seed: 1211, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -8); g.add(grass);
-    const hs = P.house(5, 2.8, 4, {color: '#e8dcc0', roof: '#b5543c', windows: 2, doorX: 1.2, seed: 12}); at(hs, -0.6, 0, -5.4); g.add(hs);
-    const emak = ch('emak', {seed: 2, scale: 0.85}, g, -1.85, -5.55, 0, 0.1);
-    emak.act([{t: 0, pose: 'hips', expr: 'confused'}, {t: E('tiket') + 0.2, pose: 'facepalm', expr: 'tired'}]);
-    label(g, L.ask, -1.85, 2.75, -4.9, -1, E('gali'), {w: 1.2, h: 0.3});
-    const dika = ch('dika', {seed: 1}, g, 0.4, -2.6, -0.1);
-    const sh = P.shovel(); held(dika, sh, {y: -0.4, z: 0.1, rz: 0.2});
-    dika.act([{t: 0, pose: 'hold', expr: 'excited'}, {t: E('gali'), pose: 'hammerUp', expr: 'determined'}, {t: E('tiket') - 0.2, pose: 'hammerDown', expr: 'cheesy'}, {t: E('jenius'), pose: 'hips', expr: 'proud'}, {t: E('bawah'), pose: 'hold', expr: 'thinking'}]);
-    speak(dika, 0, [[0, 'excited', 'hold'], [0.4, 'cheesy', 'hammerDown']]);
-    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.6, 24), new THREE.MeshBasicMaterial({color: '#2b1e16'})); hole.rotation.x = -Math.PI / 2; g.add(hole);
-    updaters.push((t) => { const u = smooth((t - E('gali')) / 2.5); hole.visible = u > 0.01; hole.scale.setScalar(u); at(hole, 1.2, 0.01, -2.4); });
-    fx(g, FX.dust([1.2, 0.1, -2.4], E('tiket'), {n: 12}));
+    const grass = box(40, 0.03, 30, toon('#8fae6a', {paint: {seed: 1301, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -8); g.add(grass);
+    const road = box(40, 0.02, 3, toon('#5a5a62', {paint: {seed: 1302}}), {edges: false}); at(road, 0, -0.01, -1.5); g.add(road);
+    for (let i = 0; i < 4; i++) { const h = P.house(3, 2.4, 3, {color: ['#e8c35a', '#7fc4e8', '#e0809a', '#f3efe6'][i], roof: '#b5543c', windows: 1, seed: 130 + i}); at(h, -6 + i * 4, 0, -8); g.add(h); }
+    const poles = [-4.5, 4.5].map((x) => { const p = cyl(0.12, 0.15, WY + 0.6, toon('#9aa0a8', {paint: {seed: 1303}}), {hull: 0.01}); at(p, x, 0, -4); g.add(p); const arm = box(1.6, 0.1, 0.1, '#9aa0a8', {hull: 0.006}); at(arm, x, WY + 0.3, -4); g.add(arm); return p; });
+    const wires = [-0.5, 0.5].map((dz, i) => { const w = cyl(0.025, 0.025, 9, '#2b2b33', {center: true, hull: 0}); at(w, 0, WY - i * 0.45, -4, 0, 0, Math.PI / 2); g.add(w); return w; });
+    const birds = [-2.2, -1.2, -0.3, 0.6, 1.6, 2.6].map((x, i) => { const b = P.bird(['#4f8fc8', '#e8737a', '#f2a93a', '#7a5aa8', '#3fb06a', '#c9a06a'][i]); b.scale.setScalar(0.45); at(b, x, WY + 0.02, -4, i % 2 ? -0.3 : 0.3); g.add(b);
+      updaters.push((t) => { const talk = (i === 1 || i === 2) && inShots(t, 1) ? Math.abs(Math.sin(t * 8)) * 0.06 : 0; b.position.y = WY + 0.02 + talk; const shake = (inShots(t, 10) || (inShots(t, 9) && t > E('kalau') + 0.8)) ? Math.sin(t * 14 + i) * 0.5 : 0; b.rotation.y = (i % 2 ? -0.3 : 0.3) + shake; b.visible = !(inShots(t, 6) && i === 3); }); return b; });
+    const zz = sign('Zzz', 0.3, 0.16, {bg: '#2b2b33', fg: '#fbf6ea', frame: '#fbf6ea'}); popSign(g, zz, 1.75, WY + 0.55, -4, E('tidur') - 0.1, cut(2));
+    const sp = P.phone(); sp.scale.setScalar(1.2); g.add(sp); updaters.push((t) => { sp.visible = inShots(t, 1); at(sp, 2.85, WY + 0.32, -3.9, 0, 0, 0.3); });
+    label(g, L.high, -3.2, WY + 0.9, -4, E('tinggi0') - 0.1, cut(2), {w: 1.4, h: 0.36, bg: '#f2d24a'});
+    const mas = ch('mas', {seed: 1}, g, 0.2, -2.2, 0);
+    mas.act([{t: 0, pose: 'idle', expr: 'neutral'}, {t: E('lihat'), pose: 'pointUp', expr: 'surprised'}, {t: E('kok'), pose: 'headHold', expr: 'shocked'},
+      {t: cut(6), pose: 'idle', expr: 'neutral'}, {t: cut(7), pose: 'give', expr: 'confused'}, {t: E('fatal') - 0.1, pose: 'idle', expr: 'grimace'},
+      {t: cut(9), pose: 'carryBoth', expr: 'determined'}, {t: E('kalau') + 0.05, pose: 'carryBoth', expr: 'smug'}, {t: E('karena') - 0.1, pose: 'idle', expr: 'surprised'}, {t: E('mas') + 0.1, pose: 'facepalm', expr: 'nervous'},
+      {t: cut(11), pose: 'shrug', expr: 'cheesy'}, {t: E('komentar') - 0.1, pose: 'point', expr: 'cheesy'}]);
+    speak(mas, 23, [[0, 'smug', 'carryBoth']]);
+    // the man climbs the pole (9) and stops (10)
+    walkPath(mas, [[0, 0.2, -2.2], [cut(7) - 0.02, 0.2, -2.2], [cut(7), -0.6, -2.6], [cut(9) - 0.02, -0.6, -2.6], [cut(9), -4.25, -3.9], [cut(11) - 0.02, -4.25, -3.9], [cut(11), 0.2, -2.2]]);
+    updaters.push((t) => { if (inShots(t, 9) || inShots(t, 10)) { const up = smooth((t - cut(9)) / 1.5) * (1 - smooth((t - E('mas') - 0.1) / 0.8)); mas.group.position.y = up * 1.4; } else mas.group.position.y = 0; });
+    // feet (3): two voltage tags and "="
+    label(g, L.v1, -0.65, WY + 0.5, -3.9, E('kiri') - 0.05, cut(4), {w: 0.6, h: 0.18, bg: '#f2d24a', vis: (t) => inShots(t, 3)});
+    label(g, L.v2, 0.1, WY + 0.5, -3.9, E('kanan') - 0.05, cut(4), {w: 0.6, h: 0.18, bg: '#f2d24a', vis: (t) => inShots(t, 3)});
+    label(g, L.same, -0.28, WY + 0.5, -3.88, E('persis') - 0.1, cut(4), {w: 0.35, h: 0.35, bg: '#3fb06a', fg: '#fff3df', frame: '#1f6a3a', vis: (t) => inShots(t, 3)});
+    // the big bird (6): wings across two wires, ZZZT
+    const BB = 0.6; const big = P.bird('#7a5aa8'); big.scale.setScalar(1.0); g.add(big);
+    const wingL = ball(0.3, '#6a4a98', {sx: 2.6, sy: 0.25, sz: 0.8, hull: 0.01}), wingR = ball(0.3, '#6a4a98', {sx: 2.6, sy: 0.25, sz: 0.8, hull: 0.01}); g.add(wingL, wingR);
+    updaters.push((t) => { const on = inShots(t, 6); big.visible = wingL.visible = wingR.visible = on; const spread = smooth((t - E('sayap')) / 0.6);
+      at(big, BB, WY - 0.45 + 0.02, -4); at(wingL, BB - 0.2, WY - 0.05 + spread * 0.1, -4, 0, 0, 0.3 + spread * 1.0); at(wingR, BB + 0.6, WY + 0.0, -4, 0, 0, -0.3 - spread * 0.5);
+      const fluff = t > E('zzzt') ? 1.15 + 0.1 * Math.sin(t * 40) : 1; big.scale.set(fluff, fluff, fluff); });
+    const spikes = Array.from({length: 10}, (_, i) => { const s = cone(0.03, 0.22, '#7a5aa8', {hull: 0.004}); g.add(s); updaters.push((t) => { s.visible = inShots(t, 6) && t > E('zzzt'); const a = -1.2 + i * 0.27; at(s, BB + 0.3 + Math.sin(a) * 0.35, WY - 0.05 + Math.cos(a) * 0.35, -4, 0, 0, -a); }); return s; });
+    fx(g, FX.lightning([BB - 0.4, WY + 0.1, -4], [BB + 0.4, WY - 0.45, -4], E('zzzt'), {seed: 6, dur: 0.5}));
+    fx(g, FX.sparks([BB + 0.2, WY - 0.2, -4], E('zzzt'), {n: 40}));
+    fx(g, FX.smoke([BB + 0.2, WY, -4], E('zzzt') + 0.1, {n: 10, every: 0.1, life: 1.2, size: 0.2, grow: 2, rise: 0.4, color: '#6a6a72', opacity: 0.5}));
+    label(g, L.zzzt, BB + 0.3, WY + 1.0, -3.9, E('zzzt') - 0.05, cut(7), {w: 0.9, h: 0.36, bg: '#f2d24a'});
+    // people (7-8): a man reaching up, a kite caught on the wire, a child pulling it
+    const kite = P.kite('#d8413a'); kite.scale.setScalar(0.7); at(kite, 1.5, WY - 0.2, -4, 0, 0, 0.3); g.add(kite); showWhen(kite, (t) => t > cut(7) - 0.1);
+    const str = cyl(0.006, 0.006, 3.4, '#fbfbf8', {center: true, hull: 0}); g.add(str); updaters.push((t) => { str.visible = (inShots(t, 7) || inShots(t, 8)) && t > E('layangan') - 0.1; at(str, 1.35, 2.2, -3.4, 0, -0.15, 0.08); });
+    const anak = ch('anak', {seed: 2, scale: 0.75}, g, 1.2, -2.8, -0.2); showWhen(anak.group, (t) => (inShots(t, 7) || inShots(t, 8)) && t > E('layangan') - 0.2);
+    anak.act([{t: 0, pose: 'pointUp', expr: 'determined'}, {t: E('fatal'), pose: 'idle', expr: 'shocked'}, {t: E('jangan'), pose: 'idle', expr: 'grimace'}]);
+    const X = new THREE.Group(); for (const r of [0.8, -0.8]) { const b = box(1.8, 0.2, 0.05, new THREE.MeshBasicMaterial({color: '#d8312a'}), {hull: 0}); b.rotation.z = r; X.add(b); } g.add(X);
+    updaters.push((t) => { X.visible = inShots(t, 7) && t > E('fatal') - 0.1; X.scale.setScalar(pop(t, E('fatal') - 0.1, 0.3)); at(X, -0.3, 2.0, -2.3); });
+    const pln = ch('pln', {seed: 3}, g, 2.4, -2.8, -0.3); showWhen(pln.group, (t) => inShots(t, 8) && t > E('pln') - 0.3); pln.act([{t: 0, pose: 'wave', expr: 'happy'}]);
+    label(g, L.pln, 2.4, 2.35, -2.7, E('pln') - 0.1, cut(9), {w: 1.4, h: 0.32, bg: '#3f7fc8', fg: '#fff3df', frame: '#1f4a8a'});
+    const broken = cyl(0.025, 0.025, 1.6, '#2b2b33', {center: true, hull: 0}); g.add(broken); updaters.push((t) => { broken.visible = inShots(t, 8) && t > E('putus') - 0.1; at(broken, -2.6, WY - 1.0, -4, 0, 0, 0.5 + Math.sin(t * 3) * 0.05); });
+    fx(g, FX.sparks([-2.2, WY - 1.7, -4], E('putus'), {n: 20}), (t) => inShots(t, 8));
+    label(g, L.question, 0.2, 2.65, -2.1, E('fakta') - 0.1, 1e9, {w: 2.4, h: 0.38, fg: '#8a2a36', frame: '#8a2a36', vis: (t) => t >= cut(11)});
+    label(g, L.comment, 0.2, 2.25, -2.05, E('komentar') - 0.1, 1e9, {w: 1.7, h: 0.32, bg: '#e0626e', fg: '#fff3df', frame: '#8a2a36', vis: (t) => t >= cut(11)});
+    fx(g, FX.confetti([0.2, 3.0, -2.0], E('komentar') + 0.05, {seed: 21}), (t) => t >= cut(12));
   }
 
-  // ---------- the cut-away Earth: crust (3-4), mantle (6), core (7), the fall (8-9), Indonesia to Colombia (10) ----------
+  // ---------- inside the wire: lazy electricity, water flows downhill (2) ----------
   {
-    const g = addLoc('bumi');
-    const bgw = box(120, 80, 0.2, toon('#0c0f18', {wear: false}), {edges: false}); at(bgw, 0, -40, -32); g.add(bgw);
-    const st = P.stars(); at(st, 0, 0, -30); g.add(st);
-    const R = 12; const ec = P.earthCut(R); at(ec.group, 0, 0, -14); g.add(ec.group); updaters.push((t) => ec.update(t));
-    const shaft = box(0.7, R * 2, 0.02, new THREE.MeshBasicMaterial({color: '#1a120e'}), {hull: 0}); at(shaft, 0, -R, -13.92); g.add(shaft);
-    updaters.push((t) => { const u = smooth((t - cut(3)) / (cut(8) - cut(3) + 3)); shaft.scale.y = Math.max(0.01, t > E('andaikan') ? 1 : u); shaft.position.y = R - shaft.scale.y * R * 2; });
-    // the digger: small, going down the shaft
-    const dg = ch('dika', {seed: 3, scale: 0.9}, g, 0, -13.5, 0); const dgS = ch('dikaS', {seed: 4, scale: 0.9}, g, 0, -13.5, 0);
-    const dsh = P.shovel(); held(dg, dsh, {y: -0.3, z: 0.1});
-    const dy = (t) => { if (t < cut(6)) return R - 0.4 - (R * 0.12) * smooth((t - cut(3)) / (cut(5) - cut(3))); if (t < cut(7)) return R * 0.85 - R * 0.25 * smooth((t - cut(6)) / (cut(7) - cut(6))); return R * 0.6 - R * 0.3 * smooth((t - cut(7)) / (cut(8) - cut(7))); };
-    updaters.push((t) => { const fall = t > E('melompat') - 0.1 && t < cut(10); const y = fall ? R - 2 * R * smooth((t - E('melompat')) / (E('bandara') - E('melompat'))) : dy(t);
-      for (const c of [dg, dgS]) { c.group.position.y = y - 0.6; c.group.rotation.z = fall ? t * 3 : 0; } dg.group.visible = (inShots(t, 2) || inShots(t, 3) || inShots(t, 4)) && !fall; dgS.group.visible = (inShots(t, 6) || inShots(t, 7) || fall); });
-    dg.act([{t: 0, pose: 'hammerUp', expr: 'determined'}]); dg.act([{t: cut(3), action: 'tremble', dur: 8}]);
-    dgS.act([{t: 0, pose: 'hold', expr: 'worried'}, {t: E('inti'), pose: 'headHold', expr: 'shocked'}, {t: E('melompat'), pose: 'armsUp', expr: 'scream'}, {t: E('bandara'), pose: 'cheer', expr: 'cheesy'}]);
-    label(g, L.crust, -7, 9.5, -13.8, E('kerak') - 0.1, cut(8), {w: 1.6, h: 0.5, bg: '#c9a06a'});
-    label(g, L.mantle, -6, 4.5, -13.8, E('mantel') - 0.1, cut(8), {w: 1.6, h: 0.5, bg: '#ff9a3a'});
-    label(g, L.outer, 3.8, -1.5, -13.8, E('cair') - 0.1, cut(8), {w: 1.8, h: 0.5, bg: '#ffe08a'});
-    label(g, L.inner, 0, -3.3, -13.8, E('padat') - 0.1, cut(8), {w: 1.8, h: 0.5, bg: '#fff6c8'});
-    label(g, L.km5, 3.2, 12.4, -13.8, E('lima') - 0.1, cut(4), {w: 1.9, h: 0.4, bg: '#7fc4e8'});
-    label(g, L.km40, 3.2, 11.8, -13.8, E('pegunungan') - 0.1, cut(4), {w: 2.2, h: 0.4, bg: '#bfd8b0'});
-    const arr = P.arrow(1.4, '#d8312a', 0.1); g.add(arr); updaters.push((t) => { arr.visible = inShots(t, 4) && t > E('duaBelas') - 0.1; at(arr, 0.9, R - 0.1, -13.8, 0, 0, Math.PI); });
-    label(g, L.record, 2.9, R - 1.0, -13.8, E('duaBelas') - 0.1, E('dihentikan'), {w: 2.6, h: 0.45, bg: '#f2d24a'});
-    const sun = P.sunRays(1.0); g.add(sun); updaters.push((t) => { sun.visible = inShots(t, 7) && t > E('limaRibu') - 0.2; sun.scale.setScalar(pop(t, E('limaRibu') - 0.2, 0.4)); at(sun, 5.6, 3.4, -1.0); });
-    label(g, L.c6000, 0, 1.4, -13.7, E('limaRibu') - 0.1, cut(8), {w: 1.6, h: 0.45, bg: '#d8312a', fg: '#fff3df', frame: '#8a1a1a'});
-    // the fall timer
-    const steps = ['00:00', '07:00', '14:00', '21:00', '28:00', '35:00', '42:00'];
-    steps.forEach((s, i) => { const b = P.digitalBoard(s, 2.2, 0.7, {color: '#5aff8a'}); g.add(b); const span = (E('bandara') - E('melompat')) / steps.length; const t0 = E('melompat') + i * span;
-      updaters.push((t) => { b.visible = (inShots(t, 8) || inShots(t, 9)) && t >= t0 && (i === steps.length - 1 || t < t0 + span); const cam = 0; at(b, 1.6, 3.2, -8.5); }); });
-    label(g, L.fall, -1.2, 2.2, -8.5, E('bandara') - 0.3, cut(10), {w: 3.0, h: 0.6, bg: '#5aff8a'});
-    label(g, L.airport, -1.2, 1.4, -8.5, E('bandara') - 0.1, cut(10), {w: 3.0, h: 0.6, bg: '#fbfbf8'});
-    // Indonesia to Colombia (10): a globe with a straight line through the middle
-    const GX = 30;
-    const gl = P.globe(4); at(gl.group, GX, 0, -14); g.add(gl.group); updaters.push((t) => { gl.group.rotation.y = 0.2; });
-    const line = cyl(0.06, 0.06, 9.6, new THREE.MeshBasicMaterial({color: '#d8312a'}), {center: true, hull: 0}); line.rotation.z = 0.35; g.add(line); updaters.push((t) => { const u = smooth((t - E('indonesia')) / 1.5); line.scale.y = Math.max(0.01, u); at(line, GX, 0, -9.8, 0, 0, 0.35); line.visible = inShots(t, 10); });
-    label(g, L.indo, GX + 2.0, 4.0, -9.6, E('indonesia') - 0.1, cut(11), {w: 3.0, h: 0.8, bg: '#fbfbf8', fg: '#d8312a'});
-    label(g, '✕ ' + L.usa, GX - 1.8, 5.2, -9.6, E('serikat') - 0.1, cut(11), {w: 3.8, h: 0.8, bg: '#fbfbf8', fg: '#8a8a90'});
-    label(g, L.col, GX - 2.0, -4.0, -9.6, E('kolombia') - 0.1, cut(11), {w: 3.0, h: 0.8, bg: '#f2d24a'});
+    const g = addLoc('kabel');
+    under(g, '#14161c');
+    const fl0 = box(30, 0.04, 14, toon('#262a36', {paint: {seed: 1311}}), {edges: false}); at(fl0, 0, -0.03, -3); g.add(fl0);
+    const wall = box(30, 9, 0.2, toon('#1e2840', {paint: {seed: 1312}}), {edges: false}); at(wall, 0, 0, -6.2); g.add(wall);
+    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 6, 24, 1, true), new THREE.MeshBasicMaterial({color: '#bfe4ff', transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false})); at(pipe, 0, 2.1, -3.6, 0, 0, Math.PI / 2); g.add(pipe);
+    const sparks = Array.from({length: 9}, (_, i) => { const s = spark(0.9); g.add(s); updaters.push((t) => { const moving = t > E('perbedaan'); const x = moving ? -3 + ((t * 1.2 + i * 0.66) % 6) : -2.6 + i * 0.65; at(s, x, 2.1 + (moving ? 0 : Math.abs(Math.sin(t * 2 + i)) * 0.05), -3.6, moving ? 0 : 0.4); s.rotation.z = moving ? 0 : Math.sin(t + i) * 0.3; }); return s; });
+    const zz = sign('Zzz', 0.5, 0.24, {bg: '#2b2b33', fg: '#fbf6ea', frame: '#fbf6ea'}); popSign(g, zz, -1.2, 3.2, -3.4, E('pemalas') - 0.1, E('perbedaan'));
+    // water analogy: a slope with water flowing down
+    const ramp = box(4, 0.15, 1.2, toon('#8a8a90', {paint: {seed: 1313}})); at(ramp, 0, 0.6, -3.6, 0, 0, -0.25); g.add(ramp);
+    const drops = Array.from({length: 6}, (_, i) => { const d = P.droplet(0.6); g.add(d); updaters.push((t) => { const u = ((t * 0.5 + i / 6) % 1); d.visible = t > E('air') - 0.2; at(d, -1.9 + u * 3.8, 1.18 - u * 0.95, -3.4); }); return d; });
   }
 
-  // ---------- the hot tunnel (4-5): the jacket comes off, then the shirt ----------
+  // ---------- the highway (4-5): the wire is a toll road, the bird a bumpy lane ----------
   {
-    const g = addLoc('terowongan');
-    under(g, '#2a1a12');
-    g.add(P.room(7, 3, 6, {wall: '#6a4a32', floor: '#5a3a26', wain: '#8a5a3a', floorPaint: {planks: 0}}));
-    for (let i = 0; i < 8; i++) { const r = ball(0.3 + (i % 3) * 0.1, toon('#7a5a42', {paint: {seed: 1221 + i}}), {sy: 0.7, hull: 0.01}); at(r, -3 + i * 0.9, 0, -4.6 + (i % 2) * 0.4); g.add(r); }
-    const lava = P.glowSprite('#ff7a2a', 3); at(lava, 0, 0.6, -4.6); g.add(lava);
-    const th = P.thermometer(1.8); at(th.group, 1.3, 0, -3.3); g.add(th.group);
-    updaters.push((t) => th.set(-40 + 80 * smooth((t - E('panas') + 0.3) / (E('oven') + 0.3 - E('panas')))));
-    label(g, L.c180, 1.3, 2.25, -3.2, E('seratus') - 0.1, cut(6), {w: 0.9, h: 0.36, bg: '#d8312a', fg: '#fff3df', frame: '#8a1a1a'});
-    const O1 = E('seratus') - 0.4, O2 = E('baru') + 0.2;
-    const d1 = ch('dika', {seed: 5}, g, -0.3, -3.0, 0.15), d2 = ch('dikaT', {seed: 6}, g, -0.3, -3.0, 0.15), d3 = ch('dikaB', {seed: 7}, g, -0.3, -3.0, 0.15);
-    showWhen(d1.group, (t) => t < O1); showWhen(d2.group, (t) => t >= O1 && t < O2); showWhen(d3.group, (t) => t >= O2);
-    d1.act([{t: 0, pose: 'hammerUp', expr: 'determined'}, {t: E('dihentikan'), pose: 'idle', expr: 'nervous'}]); d2.act([{t: 0, pose: 'presentBoth', expr: 'grimace'}]); d3.act([{t: 0, pose: 'headHold', expr: 'scream'}]);
-    for (const d of [d1, d2, d3]) d.act([{t: E('panas'), action: 'tremble', dur: 6}]);
-    speak(d3, 7, [[0, 'scream', 'headHold']]);
-    const jk = box(0.5, 0.55, 0.15, toon('#3f8ad8', {wear: false}), {hull: 0.01}); g.add(jk); updaters.push((t) => { const u = smooth((t - O1) / 0.6); jk.visible = t > O1; at(jk, -0.3 - u * 1.1, 1.2 - u * 1.15, -2.9, 0, 0, u * 1.8); });
-    const ts = box(0.45, 0.45, 0.12, toon('#f2d24a', {wear: false}), {hull: 0.01}); g.add(ts); updaters.push((t) => { const u = smooth((t - O2) / 0.6); ts.visible = t > O2; at(ts, -0.3 + u * 1.0, 1.2 - u * 1.12, -2.9, 0, 0, -u * 1.8); });
-    fx(g, FX.smoke([-0.3, 1.9, -3.0], E('panas'), {n: 30, every: 0.15, life: 1.2, size: 0.2, grow: 2, rise: 0.6, color: '#fff2d0', opacity: 0.35}));
-  }
-
-  // ---------- the Colombian jungle (11-12) ----------
-  {
-    const g = addLoc('hutan');
-    under(g, '#5a8a4a', 120);
-    const grass = box(40, 0.03, 30, toon('#5a8a4a', {paint: {seed: 1231, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -8); g.add(grass);
-    for (let i = 0; i < 12; i++) { const tr = i % 3 ? P.tree({seed: 1240 + i, h: 3 + (i % 3)}) : P.coconutPalm({seed: 1240 + i}).group; at(tr, -6 + i * 1.1, 0, -4.5 - (i % 3) * 1.3); g.add(tr); }
-    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.7, 24), new THREE.MeshBasicMaterial({color: '#1a120e'})); hole.rotation.x = -Math.PI / 2; at(hole, 0, 0.01, -2.8); g.add(hole);
-    fx(g, FX.dust([0, 0.1, -2.8], cut(11) + 0.1, {n: 14}));
-    const pop1 = ch('dikaS', {seed: 8}, g, 0, -2.8, 0);
-    updaters.push((t) => { pop1.group.position.y = -1.6 + 1.6 * smooth((t - cut(11)) / 0.6); });
-    pop1.act([{t: 0, pose: 'armsUp', expr: 'excited'}, {t: E('hola') + 0.3, pose: 'idle', expr: 'surprised'}, {t: E('lho'), pose: 'shrug', expr: 'confused'}, {t: cut(12), pose: 'point', expr: 'cheesy'}]);
-    speak(pop1, 21, [[0, 'confused', 'shrug']]);
-    const lk = ch('lokal', {seed: 9}, g, -1.3, -3.0, 0.4), lk2 = ch('lokal2', {seed: 10}, g, 1.3, -3.3, -0.4);
-    lk.act([{t: 0, pose: 'wave', expr: 'happy'}, {t: E('lho') + 0.2, pose: 'shrug', expr: 'confused'}]); speak(lk, 20, [[0, 'cheesy', 'wave']]);
-    lk2.act([{t: 0, pose: 'wave', expr: 'laugh'}]);
-    label(g, '"¡HOLA, AMIGO!"', -0.7, 2.4, -2.9, E('hola') - 0.05, cut(12), {w: 1.6, h: 0.34, bg: '#f2d24a'});
-    label(g, L.question, 0, 2.6, -2.9, E('kalau') - 0.1, 1e9, {w: 2.1, h: 0.38, fg: '#8a2a36', frame: '#8a2a36', vis: (t) => inShots(t, 12)});
-    fx(g, FX.confetti([0, 2.9, -2.6], E('negara'), {seed: 21}), (t) => inShots(t, 12));
+    const g = addLoc('tol');
+    under(g, '#8fae6a', 120);
+    const grass = box(40, 0.03, 30, toon('#8fae6a', {paint: {seed: 1321, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -8); g.add(grass);
+    const tolR = box(30, 0.04, 2.4, toon('#4a4a52', {paint: {seed: 1322, stripes: {n: 30, color: '#f3efe6'}}}), {edges: false}); at(tolR, 0, 0, -3.6); g.add(tolR);
+    const lane = box(1.0, 0.03, 6, toon('#a8906a', {paint: {seed: 1323, stains: 30}}), {edges: false}); at(lane, 1.2, 0.01, -8); g.add(lane);
+    for (let i = 0; i < 12; i++) { const r = ball(0.15 + (i % 3) * 0.05, '#8a8a90', {sy: 0.6, hull: 0.008}); at(r, 1.0 + (i % 3) * 0.2, 0.05, -5.5 - i * 0.4); g.add(r); }
+    const bb = P.bird('#e8737a'); bb.scale.setScalar(2.2); at(bb, 1.2, 0, -10); g.add(bb);
+    label(g, L.tol, -1.2, 1.5, -3.0, E('tol') - 0.1, cut(6), {w: 1.4, h: 0.4, bg: '#3fb06a', fg: '#fff3df', frame: '#1f6a3a'});
+    label(g, L.kampung, 2.0, 1.5, -5.4, E('kampung') - 0.1, cut(6), {w: 1.6, h: 0.4, bg: '#c9a06a'});
+    const runners = Array.from({length: 6}, (_, i) => { const s = spark(1.0); g.add(s); updaters.push((t) => { at(s, -4 + ((t * 2 + i * 1.3) % 8), 0.03, -3.6 + (i % 2) * 0.5, Math.PI / 2); }); return s; });
+    const lead = spark(1.6); g.add(lead); updaters.push((t) => { at(lead, 0.6, 0.05 + Math.abs(Math.sin(t * 6)) * 0.05, -3.2, -0.6); lead.visible = inShots(t, 5); });
+    label(g, L.permisi, 0.4, 1.1, -3.0, E('permisi') - 0.1, cut(6), {w: 2.0, h: 0.34, bg: '#fbfbf8', vis: (t) => inShots(t, 5)});
   }
 
   return {world, chars, locGroups, update(t, camPos) {

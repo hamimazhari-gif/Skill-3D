@@ -10,49 +10,46 @@ const LIFT = headLift(CHAR_DESIGN) - 0.03;
 const ly = (p, k) => (p.lift !== false && k.look[1] > 0.9 ? LIFT : 0);
 
 export const SHOT_PLAN = [
-  // Calm camera: the cut-away Earth framed by depth, close-ups for the jokes.
-  {shot: 1, loc: 'halaman', lift: false, move: 'in the yard with a shovel', keys: [
-    {at: 'start', pos: [-0.3, 1.8, 1.4], look: [-0.5, 1.8, -3.6]},
-    {at: 'end', pos: [-0.3, 1.8, 1.1], look: [-0.5, 1.8, -3.6]}]},
-  {shot: 2, loc: 'halaman', lift: false, move: 'a genius idea', keys: [
-    {at: 'start', pos: [0.4, 1.6, -0.4], look: [0.4, 1.5, -2.6]},
-    {at: 'end', pos: [0.4, 1.6, -0.6], look: [0.4, 1.5, -2.6]}]},
-  {shot: 2, from: 'bawah', loc: 'bumi', lift: false, move: 'what is down there', keys: [
-    {at: 'start', pos: [0, 0, 6], look: [0, 0, -14]},
-    {at: 'end', pos: [0, 0, 4], look: [0, 0, -14]}]},
-  {shot: 3, loc: 'bumi', lift: false, move: 'the crust', keys: [
-    {at: 'start', pos: [0, 10.8, -8], look: [0, 10.6, -14]},
-    {at: 'end', pos: [0, 10.4, -8.5], look: [0, 10.2, -14]}]},
-  {shot: 4, loc: 'bumi', lift: false, move: 'the deepest hole: 12 km', keys: [
-    {at: 'start', pos: [1.0, 10.9, -6], look: [1.0, 10.9, -14]},
-    {at: 'end', pos: [1.0, 10.9, -6.5], look: [1.0, 10.9, -14]}]},
-  {shot: 4, from: 'dihentikan', loc: 'terowongan', lift: false, move: 'too hot to keep going', keys: [
-    {at: 'start', pos: [0.4, 1.6, -0.2], look: [0.4, 1.4, -3.3]},
-    {at: 'end', pos: [0.4, 1.6, -0.45], look: [0.4, 1.4, -3.3]}]},
-  {shot: 5, loc: 'terowongan', lift: false, move: 'close: like an oven', keys: [
-    {at: 'start', pos: [-0.25, 1.65, -1.5], look: [-0.3, 1.6, -3.0]},
-    {at: 'end', pos: [-0.25, 1.65, -1.65], look: [-0.3, 1.6, -3.0]}]},
-  {shot: 6, loc: 'bumi', lift: false, move: 'the mantle', keys: [
-    {at: 'start', pos: [0, 8.2, -7], look: [0, 8.2, -14]},
-    {at: 'end', pos: [0, 7.4, -7.5], look: [0, 7.4, -14]}]},
-  {shot: 7, loc: 'bumi', lift: false, move: 'the core and the sun', keys: [
-    {at: 'start', pos: [3.0, 0.8, 6], look: [3.0, 0.6, -14]},
-    {at: 'end', pos: [3.0, 0.6, 5], look: [3.0, 0.4, -14]}]},
-  {shot: 8, loc: 'bumi', lift: false, move: 'the fall through the Earth', keys: [
-    {at: 'start', pos: [0, 0, 5], look: [0, 0, -14]},
-    {at: 'end', pos: [0, 0, 4.5], look: [0, 0, -14]}]},
-  {shot: 9, loc: 'bumi', lift: false, move: 'faster than to the airport', keys: [
-    {at: 'start', pos: [0.2, 2.2, -2], look: [0.2, 2.3, -10]},
-    {at: 'end', pos: [0.2, 2.2, -2.5], look: [0.2, 2.3, -10]}]},
-  {shot: 10, loc: 'bumi', lift: false, move: 'Indonesia to Colombia', keys: [
-    {at: 'start', pos: [30, 0.5, -2], look: [30, 0.5, -14]},
-    {at: 'end', pos: [30, 0.5, -3], look: [30, 0.5, -14]}]},
-  {shot: 11, loc: 'hutan', lift: false, move: 'out in a Colombian jungle', keys: [
-    {at: 'start', pos: [0, 1.7, 0.6], look: [0, 1.4, -3.0]},
-    {at: 'end', pos: [0, 1.7, 0.3], look: [0, 1.4, -3.0]}]},
-  {shot: 12, loc: 'hutan', lift: false, move: 'the question', keys: [
-    {at: 'start', pos: [0, 1.75, 0.2], look: [0, 1.7, -3.0]},
-    {at: 'end', pos: [0, 1.75, 0.0], look: [0, 1.7, -3.0]}]},
+  // Calm camera: looking up at the wire, close-ups on the feet and the big bird.
+  {shot: 1, loc: 'jalan', lift: false, move: 'birds relaxing on the wire', keys: [
+    {at: 'start', pos: [0.2, 3.6, -1.0], look: [0.2, 4.0, -4.0]},
+    {at: 'end', pos: [0.2, 3.6, -1.3], look: [0.2, 4.0, -4.0]}]},
+  {shot: 1, from: 'kok', loc: 'jalan', lift: false, move: 'the man below gapes', keys: [
+    {at: 'start', pos: [0.2, 2.0, 1.4], look: [0.2, 2.6, -4.0]},
+    {at: 'end', pos: [0.2, 2.0, 1.1], look: [0.2, 2.8, -4.0]}]},
+  {shot: 2, loc: 'kabel', lift: false, move: 'lazy electricity, water flows downhill', keys: [
+    {at: 'start', pos: [0, 1.9, 1.2], look: [0, 1.7, -3.6]},
+    {at: 'end', pos: [0, 1.9, 0.9], look: [0, 1.7, -3.6]}]},
+  {shot: 3, loc: 'jalan', lift: false, move: 'close: two feet on one wire', keys: [
+    {at: 'start', pos: [-0.3, 4.1, -1.9], look: [-0.3, 4.1, -4.0]},
+    {at: 'end', pos: [-0.3, 4.1, -2.05], look: [-0.3, 4.1, -4.0]}]},
+  {shot: 4, loc: 'tol', lift: false, move: 'the toll road and the bumpy lane', keys: [
+    {at: 'start', pos: [0, 1.8, 1.6], look: [0.4, 0.6, -6.0]},
+    {at: 'end', pos: [0, 1.7, 1.2], look: [0.4, 0.6, -6.0]}]},
+  {shot: 5, loc: 'tol', lift: false, move: '"excuse me, Ms Bird"', keys: [
+    {at: 'start', pos: [0.5, 0.8, -1.2], look: [0.5, 0.5, -3.4]},
+    {at: 'end', pos: [0.5, 0.8, -1.35], look: [0.5, 0.5, -3.4]}]},
+  {shot: 6, loc: 'jalan', lift: false, move: 'a big bird touches two wires', keys: [
+    {at: 'start', pos: [0.8, 3.7, -1.8], look: [0.8, 3.7, -4.0]},
+    {at: 'end', pos: [0.8, 3.7, -2.0], look: [0.8, 3.7, -4.0]}]},
+  {shot: 7, loc: 'jalan', lift: false, move: 'people are grounded', keys: [
+    {at: 'start', pos: [0.4, 2.2, 1.8], look: [0.4, 2.4, -4.0]},
+    {at: 'end', pos: [0.4, 2.2, 1.5], look: [0.4, 2.4, -4.0]}]},
+  {shot: 8, loc: 'jalan', lift: false, move: 'do not touch, call PLN', keys: [
+    {at: 'start', pos: [0.2, 2.2, 1.8], look: [0.2, 2.4, -4.0]},
+    {at: 'end', pos: [0.2, 2.2, 1.5], look: [0.2, 2.4, -4.0]}]},
+  {shot: 9, loc: 'jalan', lift: false, move: 'he wants to climb the pole', keys: [
+    {at: 'start', pos: [-3.4, 2.6, 0.8], look: [-4.0, 2.6, -4.0]},
+    {at: 'end', pos: [-3.4, 2.6, 0.5], look: [-4.0, 2.6, -4.0]}]},
+  {shot: 10, loc: 'jalan', lift: false, move: 'the birds shake their heads', keys: [
+    {at: 'start', pos: [-1.0, 3.6, -0.5], look: [-1.6, 3.6, -4.0]},
+    {at: 'end', pos: [-1.0, 3.6, -0.7], look: [-1.6, 3.6, -4.0]}]},
+  {shot: 11, loc: 'jalan', lift: false, move: 'the question', keys: [
+    {at: 'start', pos: [0.2, 2.1, 0.8], look: [0.2, 2.4, -3.0]},
+    {at: 'end', pos: [0.2, 2.1, 0.6], look: [0.2, 2.4, -3.0]}]},
+  {shot: 12, loc: 'jalan', lift: false, move: 'comments', keys: [
+    {at: 'start', pos: [0.2, 2.1, 0.6], look: [0.2, 2.4, -3.0]},
+    {at: 'end', pos: [0.2, 2.1, 0.5], look: [0.2, 2.4, -3.0]}]},
 ];
 
 export function warpU(T, t) {
