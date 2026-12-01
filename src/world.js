@@ -1,4 +1,4 @@
-// All locations in one scene at different x offsets. Story: "Kenapa burung nggak kesetrum" (voltage difference, the highway, people and kites).
+// All locations in one scene at different x offsets. Story: "Kenapa pesawat bisa terbang" (weight, four forces, the wing, the paper test, takeoff speed).
 import * as THREE from 'three';
 import {toon, box, cyl, ball, cone, at, sign, paintTex, pop, smooth, canvas, texFrom, INK} from './kit';
 import {makeChar, setCharDesign} from './char';
@@ -6,32 +6,33 @@ import * as P from './props';
 import * as FX from './vfx';
 import {LOOK_PRESETS, MOODS} from './lighting';
 
-export const LOC = {jalan: 0, kabel: 40, tol: 80};
+export const LOC = {kabin: 0, bandara: 40, lab: 100, rumah: 140};
 
 export {LOOK_PRESETS, MOODS} from './lighting';
 
-// Cast. Design: 'warm' (new for this video; round no-sleep face, fringe hair, thin brows).
-export const CHAR_DESIGN = 'warm';
+// Cast. Design: 'breeze' (new for this video; round no-sleep face, tuft hair, thick brows).
+export const CHAR_DESIGN = 'breeze';
 const CAST = {
-  mas: {outfit: 'shirt', jacket: '#e8a83a', tie: '#3a5a8a', lower: '#3a4050', pocket: '#d8982a', hair: '#2b2326', hairStyle: 'fringe', hat: 'none'},
-  anak: {outfit: 'tshirt', jacket: '#3fb06a', print: '#fff3df', print2: '#f2d24a', lower: '#3a4050', tie: '#3fb06a', hair: '#2b2326', hairStyle: 'tuft', hat: 'none'},
-  pln: {outfit: 'shirt', jacket: '#3f7fc8', tie: '#f2d24a', lower: '#2a3448', pocket: '#2f6ab8', hair: '#2b2326', hairStyle: 'side', hat: 'cap', hatColor: '#f2d24a', hatColor2: '#d8a82a'},
+  emak: {hairStyle: 'hijab', hijab: '#e8737a', brooch: '#e8c35a', hat: 'none', hair: '#3a2a26', outfit: 'batik', jacket: '#7a5aa8', print: '#f2d24a', print2: '#3a2a4a', lower: '#7a5aa8', tie: '#7a5aa8', round: true},
+  anak: {outfit: 'tshirt', jacket: '#3f8ad8', print: '#fff3df', print2: '#f2d24a', lower: '#3a3a48', tie: '#3f8ad8', hair: '#2b2326', hairStyle: 'tuft', hat: 'none'},
 };
 
 const studio = {...LOOK_PRESETS.interiorCool, keyI: 1.9, hemiI: 0.95, fog: '#141824', grade: {sat: 1.05, contrast: 1.08, tintAmt: 0, vignette: 0.5}};
+const cabinL = {...LOOK_PRESETS.interiorWarm, keyI: 2.2, hemiI: 1.3};
 export const LOOK = {
-  jalan: {keys: [{at: 0, ...LOOK_PRESETS.day}, {at: 'sayap', ...LOOK_PRESETS.overcast}, {at: 'zzzt', ...LOOK_PRESETS.overcast, ...MOODS.danger}, {at: 'manusia', ...LOOK_PRESETS.day}, {at: 'fatal', ...LOOK_PRESETS.day, ...MOODS.danger}, {at: 'cut9', ...LOOK_PRESETS.day}]},
-  kabel: {...studio},
-  tol: {...LOOK_PRESETS.day, ...MOODS.joyful},
+  kabin: {keys: [{at: 0, ...cabinL, ...MOODS.tense}, {at: 'cut10', ...cabinL, ...MOODS.joyful}]},
+  bandara: {...LOOK_PRESETS.day, near: 60, far: 260},
+  lab: {...studio},
+  rumah: {...LOOK_PRESETS.interiorWarm, keyI: 2.4, hemiI: 1.3},
 };
 
 const under = (g, color, size = 40) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), toon(paintTex(color, {seed: 3}))); m.rotation.x = -Math.PI / 2; m.position.y = -0.05; g.add(m); };
 
 export function storyFx(T, EVt) {
   return {
-    flashes: [{t: EVt.kesetrum, dur: 0.3, color: '#bfe4ff', strength: 0.3}, {t: EVt.persis, dur: 0.3, color: '#ffe9b0', strength: 0.25}, {t: EVt.zzzt, dur: 0.4, color: '#ffffff', strength: 0.6},
-      {t: EVt.fatal, dur: 0.35, color: '#ff8a7a', strength: 0.35}, {t: EVt.mas, dur: 0.3, color: '#ffe9b0', strength: 0.3}],
-    shakes: [{t: EVt.zzzt, dur: 0.45, amp: 0.025}, {t: EVt.fatal, dur: 0.35, amp: 0.015}],
+    flashes: [{t: EVt.besi, dur: 0.3, color: '#ffffff', strength: 0.25}, {t: EVt.ton, dur: 0.3, color: '#ffe9b0', strength: 0.3}, {t: EVt.angkat, dur: 0.35, color: '#bfe4ff', strength: 0.35},
+      {t: EVt.terdorong, dur: 0.35, color: '#bfe4ff', strength: 0.35}, {t: EVt.naik, dur: 0.3, color: '#ffe9b0', strength: 0.3}, {t: EVt.terangkat, dur: 0.35, color: '#ffffff', strength: 0.35}, {t: EVt.komentar, dur: 0.35, color: '#ffe9b0', strength: 0.4}],
+    shakes: [{t: EVt.ampun, dur: 0.6, amp: 0.015}, {t: EVt.ton, dur: 0.35, amp: 0.02}, {t: EVt.landasan, dur: 2.5, amp: 0.008}],
   };
 }
 
@@ -75,91 +76,85 @@ export function buildWorld(lang, T, EVt, L) {
 
 
   const label = (g, txt, x, y, z, t0, t1, o = {}) => popSign(g, sign(txt, o.w || 1.3, o.h || 0.32, {bg: o.bg || '#fff3df', fg: o.fg || '#351f22', frame: o.frame || '#351f22', ...(o.sub ? {sub: o.sub} : {})}), x, y, z, t0, t1, o.vis);
-  const WY = 4.0; // wire height
-  const spark = (s = 1) => { const d = P.droplet(s); d.traverse((m) => { if (m.material && m.material.color && m.material.color.getHexString() === '7fc4e8') { m.material = m.material.clone(); m.material.color.set('#f2d24a'); } }); return d; };
 
-  // ---------- the street: birds on the wire (1), feet (3), the big bird (6), people and kites (7-8), the pole (9-10), the question (11-12) ----------
+  // ---------- the cabin: Emak prays at the window (1), asleep above the clouds (10-12) ----------
   {
-    const g = addLoc('jalan');
-    under(g, '#8fae6a', 120);
-    const grass = box(40, 0.03, 30, toon('#8fae6a', {paint: {seed: 1301, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -8); g.add(grass);
-    const road = box(40, 0.02, 3, toon('#5a5a62', {paint: {seed: 1302}}), {edges: false}); at(road, 0, -0.01, -1.5); g.add(road);
-    for (let i = 0; i < 4; i++) { const h = P.house(3, 2.4, 3, {color: ['#e8c35a', '#7fc4e8', '#e0809a', '#f3efe6'][i], roof: '#b5543c', windows: 1, seed: 130 + i}); at(h, -6 + i * 4, 0, -8); g.add(h); }
-    const poles = [-4.5, 4.5].map((x) => { const p = cyl(0.12, 0.15, WY + 0.6, toon('#9aa0a8', {paint: {seed: 1303}}), {hull: 0.01}); at(p, x, 0, -4); g.add(p); const arm = box(1.6, 0.1, 0.1, '#9aa0a8', {hull: 0.006}); at(arm, x, WY + 0.3, -4); g.add(arm); return p; });
-    const wires = [-0.5, 0.5].map((dz, i) => { const w = cyl(0.025, 0.025, 9, '#2b2b33', {center: true, hull: 0}); at(w, 0, WY - i * 0.45, -4, 0, 0, Math.PI / 2); g.add(w); return w; });
-    const birds = [-2.2, -1.2, -0.3, 0.6, 1.6, 2.6].map((x, i) => { const b = P.bird(['#4f8fc8', '#e8737a', '#f2a93a', '#7a5aa8', '#3fb06a', '#c9a06a'][i]); b.scale.setScalar(0.45); at(b, x, WY + 0.02, -4, i % 2 ? -0.3 : 0.3); g.add(b);
-      updaters.push((t) => { const talk = (i === 1 || i === 2) && inShots(t, 1) ? Math.abs(Math.sin(t * 8)) * 0.06 : 0; b.position.y = WY + 0.02 + talk; const shake = (inShots(t, 10) || (inShots(t, 9) && t > E('kalau') + 0.8)) ? Math.sin(t * 14 + i) * 0.5 : 0; b.rotation.y = (i % 2 ? -0.3 : 0.3) + shake; b.visible = !(inShots(t, 6) && i === 3); }); return b; });
-    const zz = sign('Zzz', 0.3, 0.16, {bg: '#2b2b33', fg: '#fbf6ea', frame: '#fbf6ea'}); popSign(g, zz, 1.75, WY + 0.55, -4, E('tidur') - 0.1, cut(2));
-    const sp = P.phone(); sp.scale.setScalar(1.2); g.add(sp); updaters.push((t) => { sp.visible = inShots(t, 1); at(sp, 2.85, WY + 0.32, -3.9, 0, 0, 0.3); });
-    label(g, L.high, -3.2, WY + 0.9, -4, E('tinggi0') - 0.1, cut(2), {w: 1.4, h: 0.36, bg: '#f2d24a'});
-    const mas = ch('mas', {seed: 1}, g, 0.2, -2.2, 0);
-    mas.act([{t: 0, pose: 'idle', expr: 'neutral'}, {t: E('lihat'), pose: 'pointUp', expr: 'surprised'}, {t: E('kok'), pose: 'headHold', expr: 'shocked'},
-      {t: cut(6), pose: 'idle', expr: 'neutral'}, {t: cut(7), pose: 'give', expr: 'confused'}, {t: E('fatal') - 0.1, pose: 'idle', expr: 'grimace'},
-      {t: cut(9), pose: 'carryBoth', expr: 'determined'}, {t: E('kalau') + 0.05, pose: 'carryBoth', expr: 'smug'}, {t: E('karena') - 0.1, pose: 'idle', expr: 'surprised'}, {t: E('mas') + 0.1, pose: 'facepalm', expr: 'nervous'},
-      {t: cut(11), pose: 'shrug', expr: 'cheesy'}, {t: E('komentar') - 0.1, pose: 'point', expr: 'cheesy'}]);
-    speak(mas, 23, [[0, 'smug', 'carryBoth']]);
-    // the man climbs the pole (9) and stops (10)
-    walkPath(mas, [[0, 0.2, -2.2], [cut(7) - 0.02, 0.2, -2.2], [cut(7), -0.6, -2.6], [cut(9) - 0.02, -0.6, -2.6], [cut(9), -4.25, -3.9], [cut(11) - 0.02, -4.25, -3.9], [cut(11), 0.2, -2.2]]);
-    updaters.push((t) => { if (inShots(t, 9) || inShots(t, 10)) { const up = smooth((t - cut(9)) / 1.5) * (1 - smooth((t - E('mas') - 0.1) / 0.8)); mas.group.position.y = up * 1.4; } else mas.group.position.y = 0; });
-    // feet (3): two voltage tags and "="
-    label(g, L.v1, -0.65, WY + 0.5, -3.9, E('kiri') - 0.05, cut(4), {w: 0.6, h: 0.18, bg: '#f2d24a', vis: (t) => inShots(t, 3)});
-    label(g, L.v2, 0.1, WY + 0.5, -3.9, E('kanan') - 0.05, cut(4), {w: 0.6, h: 0.18, bg: '#f2d24a', vis: (t) => inShots(t, 3)});
-    label(g, L.same, -0.28, WY + 0.5, -3.88, E('persis') - 0.1, cut(4), {w: 0.35, h: 0.35, bg: '#3fb06a', fg: '#fff3df', frame: '#1f6a3a', vis: (t) => inShots(t, 3)});
-    // the big bird (6): wings across two wires, ZZZT
-    const BB = 0.6; const big = P.bird('#7a5aa8'); big.scale.setScalar(1.0); g.add(big);
-    const wingL = ball(0.3, '#6a4a98', {sx: 2.6, sy: 0.25, sz: 0.8, hull: 0.01}), wingR = ball(0.3, '#6a4a98', {sx: 2.6, sy: 0.25, sz: 0.8, hull: 0.01}); g.add(wingL, wingR);
-    updaters.push((t) => { const on = inShots(t, 6); big.visible = wingL.visible = wingR.visible = on; const spread = smooth((t - E('sayap')) / 0.6);
-      at(big, BB, WY - 0.45 + 0.02, -4); at(wingL, BB - 0.2, WY - 0.05 + spread * 0.1, -4, 0, 0, 0.3 + spread * 1.0); at(wingR, BB + 0.6, WY + 0.0, -4, 0, 0, -0.3 - spread * 0.5);
-      const fluff = t > E('zzzt') ? 1.15 + 0.1 * Math.sin(t * 40) : 1; big.scale.set(fluff, fluff, fluff); });
-    const spikes = Array.from({length: 10}, (_, i) => { const s = cone(0.03, 0.22, '#7a5aa8', {hull: 0.004}); g.add(s); updaters.push((t) => { s.visible = inShots(t, 6) && t > E('zzzt'); const a = -1.2 + i * 0.27; at(s, BB + 0.3 + Math.sin(a) * 0.35, WY - 0.05 + Math.cos(a) * 0.35, -4, 0, 0, -a); }); return s; });
-    fx(g, FX.lightning([BB - 0.4, WY + 0.1, -4], [BB + 0.4, WY - 0.45, -4], E('zzzt'), {seed: 6, dur: 0.5}));
-    fx(g, FX.sparks([BB + 0.2, WY - 0.2, -4], E('zzzt'), {n: 40}));
-    fx(g, FX.smoke([BB + 0.2, WY, -4], E('zzzt') + 0.1, {n: 10, every: 0.1, life: 1.2, size: 0.2, grow: 2, rise: 0.4, color: '#6a6a72', opacity: 0.5}));
-    label(g, L.zzzt, BB + 0.3, WY + 1.0, -3.9, E('zzzt') - 0.05, cut(7), {w: 0.9, h: 0.36, bg: '#f2d24a'});
-    // people (7-8): a man reaching up, a kite caught on the wire, a child pulling it
-    const kite = P.kite('#d8413a'); kite.scale.setScalar(0.7); at(kite, 1.5, WY - 0.2, -4, 0, 0, 0.3); g.add(kite); showWhen(kite, (t) => t > cut(7) - 0.1);
-    const str = cyl(0.006, 0.006, 3.4, '#fbfbf8', {center: true, hull: 0}); g.add(str); updaters.push((t) => { str.visible = (inShots(t, 7) || inShots(t, 8)) && t > E('layangan') - 0.1; at(str, 1.35, 2.2, -3.4, 0, -0.15, 0.08); });
-    const anak = ch('anak', {seed: 2, scale: 0.75}, g, 1.2, -2.8, -0.2); showWhen(anak.group, (t) => (inShots(t, 7) || inShots(t, 8)) && t > E('layangan') - 0.2);
-    anak.act([{t: 0, pose: 'pointUp', expr: 'determined'}, {t: E('fatal'), pose: 'idle', expr: 'shocked'}, {t: E('jangan'), pose: 'idle', expr: 'grimace'}]);
-    const X = new THREE.Group(); for (const r of [0.8, -0.8]) { const b = box(1.8, 0.2, 0.05, new THREE.MeshBasicMaterial({color: '#d8312a'}), {hull: 0}); b.rotation.z = r; X.add(b); } g.add(X);
-    updaters.push((t) => { X.visible = inShots(t, 7) && t > E('fatal') - 0.1; X.scale.setScalar(pop(t, E('fatal') - 0.1, 0.3)); at(X, -0.3, 2.0, -2.3); });
-    const pln = ch('pln', {seed: 3}, g, 2.4, -2.8, -0.3); showWhen(pln.group, (t) => inShots(t, 8) && t > E('pln') - 0.3); pln.act([{t: 0, pose: 'wave', expr: 'happy'}]);
-    label(g, L.pln, 2.4, 2.35, -2.7, E('pln') - 0.1, cut(9), {w: 1.4, h: 0.32, bg: '#3f7fc8', fg: '#fff3df', frame: '#1f4a8a'});
-    const broken = cyl(0.025, 0.025, 1.6, '#2b2b33', {center: true, hull: 0}); g.add(broken); updaters.push((t) => { broken.visible = inShots(t, 8) && t > E('putus') - 0.1; at(broken, -2.6, WY - 1.0, -4, 0, 0, 0.5 + Math.sin(t * 3) * 0.05); });
-    fx(g, FX.sparks([-2.2, WY - 1.7, -4], E('putus'), {n: 20}), (t) => inShots(t, 8));
-    label(g, L.question, 0.2, 2.65, -2.1, E('fakta') - 0.1, 1e9, {w: 2.4, h: 0.38, fg: '#8a2a36', frame: '#8a2a36', vis: (t) => t >= cut(11)});
-    label(g, L.comment, 0.2, 2.25, -2.05, E('komentar') - 0.1, 1e9, {w: 1.7, h: 0.32, bg: '#e0626e', fg: '#fff3df', frame: '#8a2a36', vis: (t) => t >= cut(11)});
-    fx(g, FX.confetti([0.2, 3.0, -2.0], E('komentar') + 0.05, {seed: 21}), (t) => t >= cut(12));
+    const g = addLoc('kabin');
+    under(g, '#2a2228');
+    g.add(P.room(5, 2.6, 5, {wall: '#e8e4dc', floor: '#6a6a7a', wain: '#9aa8b4', tiles: true}));
+    const win = sign('', 0.6, 0.85, {bg: '#9cc6e6', frame: '#c9ccd0', wear: false}); at(win, 0.9, 1.3, -3.86); g.add(win);
+    const sky = new THREE.Group(); win.add(sky);
+    const rw = box(0.56, 0.2, 0.01, '#5a5a62', {hull: 0}); at(rw, 0, -0.3, 0.04); win.add(rw);
+    const cl = [0, 1, 2].map((i) => { const c = P.cloud(0.08, 3 + i); at(c, -0.2 + i * 0.2, -0.25, 0.05); win.add(c); return c; });
+    updaters.push((t) => { const up = t > cut(10); rw.visible = !up; rw.position.y = -0.3 - smooth(t / 3.5) * 0.4; cl.forEach((c, i) => { c.visible = up; c.position.x = -0.25 + ((t * 0.08 + i * 0.25) % 0.55); }); });
+    for (const x of [-0.9, 0.2]) { const seat = box(0.8, 0.5, 0.7, toon('#3f5f8a', {paint: {seed: 1411}})); at(seat, x, 0, -3.1); g.add(seat); const back = box(0.8, 1.1, 0.18, toon('#3f5f8a', {paint: {seed: 1412}})); at(back, x, 0.4, -3.5); g.add(back); }
+    const emak = ch('emak', {seed: 1}, g, 0.2, -3.1, 0.15, 0.2);
+    emak.act([{t: 0, pose: 'beg', expr: 'scream'}, {t: E('besi'), pose: 'beg', expr: 'grimace'}, {t: E('terbang0'), pose: 'beg', expr: 'cry'},
+      {t: cut(10), pose: 'beg', expr: 'worried'}, {t: E('sepuluh'), pose: 'hold', expr: 'sleep'}, {t: E('pulas'), pose: 'hold', expr: 'sleep'}, {t: cut(11), pose: 'hold', expr: 'sleep'}]);
+    emak.act([{t: 0, action: 'tremble', dur: 3.8}, {t: cut(10), action: 'tremble', dur: 1.2}]);
+    speak(emak, 0, [[0, 'scream', 'beg'], [0.4, 'grimace', 'beg']]);
+    const bag = P.shopBag('#f2a93a'); bag.scale.setScalar(0.8); held(emak, bag, {y: -0.35, z: 0.2}); showWhen(bag, (t) => t > E('sepuluh') - 0.3);
+    const zz = sign('Zzz', 0.4, 0.2, {bg: '#2b2b33', fg: '#fbf6ea', frame: '#fbf6ea'}); popSign(g, zz, 0.6, 1.95, -2.9, E('pulas') - 0.1, 1e9);
+    label(g, L.question, -0.2, 2.25, -2.8, E('pernah') - 0.1, 1e9, {w: 2.0, h: 0.32, fg: '#8a2a36', frame: '#8a2a36', vis: (t) => t >= cut(11)});
+    label(g, L.comment, -0.2, 1.9, -2.75, E('komentar') - 0.1, 1e9, {w: 1.6, h: 0.3, bg: '#e0626e', fg: '#fff3df', frame: '#8a2a36', vis: (t) => t >= cut(11)});
+    fx(g, FX.confetti([-0.2, 2.4, -2.6], E('komentar') + 0.05, {seed: 21}), (t) => t >= cut(12));
   }
 
-  // ---------- inside the wire: lazy electricity, water flows downhill (2) ----------
+  // ---------- the airport: takeoff (1), the scale and the elephants (2), four forces (4), takeoff run (8-9) ----------
   {
-    const g = addLoc('kabel');
+    const g = addLoc('bandara');
+    under(g, '#8fae6a', 400);
+    const grass = box(300, 0.03, 120, toon('#8fae6a', {paint: {seed: 1421, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -30); g.add(grass);
+    const runway = box(240, 0.04, 8, toon('#4a4a52', {paint: {seed: 1422, stripes: {n: 60, color: '#f3efe6'}}}), {edges: false}); at(runway, 60, 0, -14); g.add(runway);
+    const plane = P.airliner(); g.add(plane);
+    const px = (t) => { if (t < cut(2)) return -6 + 8 * smooth(t / cut(2)); if (inShots(t, 8) || inShots(t, 9)) return -10 + 80 * Math.pow(smooth((t - cut(8)) / (cut(10) - cut(8))), 1.4); return 0; };
+    const py = (t) => { if (t < cut(2)) return 1.0 + 3.0 * smooth((t - 0.8) / 3.0); if (inShots(t, 8) || inShots(t, 9)) return 1.0 + 6 * smooth((t - E('terangkat')) / 3.0); if (inShots(t, 2)) return 1.9; if (inShots(t, 4)) return 2.6; return 1.0; };
+    updaters.push((t) => { plane.visible = !inShots(t, 4) || true; at(plane, px(t), py(t), -14, 0, 0, (t < cut(2) ? 0.12 : 0) + (t > E('terangkat') && (inShots(t, 8) || inShots(t, 9)) ? 0.15 : 0)); });
+    // the scale and elephants (2)
+    const sc = P.bigScale(12); sc.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.geometry.type === 'BoxGeometry' && m.scale.x === 1 && !m.material.side) {} }); const plat = box(12.4, 0.9, 4.4, toon('#f2c23a', {paint: {seed: 1402}}), {hull: 0.02}); sc.add(plat); at(sc, 0, 0, -14); g.add(sc); showWhen(sc, (t) => inShots(t, 2)); updaters.push((t) => { sc.userData.needle.rotation.z = -2.5 * smooth((t - E('ton') + 0.3) / 0.8); });
+    label(g, L.ton, 2, 5.2, -12, E('ton') - 0.1, cut(3), {w: 3.0, h: 0.9, bg: '#f2d24a', vis: (t) => inShots(t, 2)});
+    const herd = []; for (let i = 0; i < 30; i++) { const e = P.elephant(1.3); at(e, 8 + (i % 6) * 2.0, 0, -9 - Math.floor(i / 6) * 2.2, -0.3); g.add(e); herd.push(e); }
+    updaters.push((t) => herd.forEach((e, i) => { const t0 = E('gajah') - 0.3 + i * 0.03; e.visible = inShots(t, 2) && t > t0; e.scale.setScalar(1.3 * pop(t, t0, 0.3)); }));
+    // four forces (4): arrows around the plane
+    const forces = [['angkat', L.lift, 0, 5.5, Math.PI / 2 * 0, '#3fb06a', [0, 1]], ['berat', L.weight, 0, -3.5, Math.PI, '#d8312a', [0, -1]], ['mesin', L.thrust, 7.5, 1.0, -Math.PI / 2, '#3f7fc8', [1, 0]], ['hambatan', L.drag, -7.5, 1.0, Math.PI / 2, '#f2a93a', [-1, 0]]];
+    forces.forEach(([k, lb, x, y, rz, col]) => { const a = P.arrow(x ? 3 : 1.7, col, 0.25); g.add(a); updaters.push((t) => { a.visible = inShots(t, 4) && t > E(k) - 0.1; const tug = Math.sin(t * 6) * 0.15; at(a, x * 0.55 + (x ? Math.sign(x) * tug : 0), (y > 2 ? 3.4 : y < 0 ? 1.8 : 2.6) + (x ? 0 : Math.sign(y) * tug), -12.5, 0, 0, rz); a.scale.setScalar(pop(t, E(k) - 0.1, 0.35)); });
+      label(g, lb, x * 0.75, y > 2 ? 5.6 : y < 0 ? 0.6 : 3.6, -12.4, E(k) - 0.05, cut(5), {w: 2.2, h: 0.7, bg: col, fg: '#fff3df', frame: '#351f22', vis: (t) => inShots(t, 4)}); });
+    // the takeoff run (8-9)
+    const speeds = ['0', '80', '160', '250', '300'];
+    speeds.forEach((v, i) => { const b = P.digitalBoard(v + ' KM/JAM', 3.6, 1.0, {color: '#5aff8a'}); g.add(b); const span = (E('terangkat') - E('landasan')) / speeds.length; const t0 = E('landasan') + i * span;
+      updaters.push((t) => { b.visible = (inShots(t, 8) || inShots(t, 9)) && t >= t0 && (i === speeds.length - 1 || t < t0 + span); at(b, px(t) + 1, 4.8, -10); }); });
+    fx(g, FX.dust([0, 0.1, -14], E('landasan'), {n: 14}), (t) => inShots(t, 8));
+    for (let i = 0; i < 6; i++) { const c = P.cloud(2.0, 10 + i); at(c, -20 + i * 18, 24 + (i % 2) * 4, -60); g.add(c); }
+  }
+
+  // ---------- the lab: the wing cross-section (5-6) ----------
+  {
+    const g = addLoc('lab');
     under(g, '#14161c');
-    const fl0 = box(30, 0.04, 14, toon('#262a36', {paint: {seed: 1311}}), {edges: false}); at(fl0, 0, -0.03, -3); g.add(fl0);
-    const wall = box(30, 9, 0.2, toon('#1e2840', {paint: {seed: 1312}}), {edges: false}); at(wall, 0, 0, -6.2); g.add(wall);
-    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 6, 24, 1, true), new THREE.MeshBasicMaterial({color: '#bfe4ff', transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false})); at(pipe, 0, 2.1, -3.6, 0, 0, Math.PI / 2); g.add(pipe);
-    const sparks = Array.from({length: 9}, (_, i) => { const s = spark(0.9); g.add(s); updaters.push((t) => { const moving = t > E('perbedaan'); const x = moving ? -3 + ((t * 1.2 + i * 0.66) % 6) : -2.6 + i * 0.65; at(s, x, 2.1 + (moving ? 0 : Math.abs(Math.sin(t * 2 + i)) * 0.05), -3.6, moving ? 0 : 0.4); s.rotation.z = moving ? 0 : Math.sin(t + i) * 0.3; }); return s; });
-    const zz = sign('Zzz', 0.5, 0.24, {bg: '#2b2b33', fg: '#fbf6ea', frame: '#fbf6ea'}); popSign(g, zz, -1.2, 3.2, -3.4, E('pemalas') - 0.1, E('perbedaan'));
-    // water analogy: a slope with water flowing down
-    const ramp = box(4, 0.15, 1.2, toon('#8a8a90', {paint: {seed: 1313}})); at(ramp, 0, 0.6, -3.6, 0, 0, -0.25); g.add(ramp);
-    const drops = Array.from({length: 6}, (_, i) => { const d = P.droplet(0.6); g.add(d); updaters.push((t) => { const u = ((t * 0.5 + i / 6) % 1); d.visible = t > E('air') - 0.2; at(d, -1.9 + u * 3.8, 1.18 - u * 0.95, -3.4); }); return d; });
+    const fl0 = box(30, 0.04, 14, toon('#262a36', {paint: {seed: 1431}}), {edges: false}); at(fl0, 0, -0.03, -3); g.add(fl0);
+    const wall = box(30, 9, 0.2, toon('#1e2840', {paint: {seed: 1432}}), {edges: false}); at(wall, 0, 0, -6.2); g.add(wall);
+    const af = P.airfoil(3); at(af, 0, 1.6, -3.6, 0, 0, 0.12); g.add(af);
+    updaters.push((t) => { af.rotation.z = 0.05 + 0.1 * smooth((t - E('miring')) / 0.6); af.position.y = 1.6 + 0.4 * smooth((t - E('terdorong')) / 0.8); });
+    const streams = []; for (let k = 0; k < 7; k++) { const above = k < 4; const m = new THREE.MeshBasicMaterial({color: above ? '#7fc4e8' : '#bfd8f0'}); const s = []; for (let i = 0; i < 5; i++) { const d = ball(0.06, m, {hull: 0}); g.add(d); s.push(d); } streams.push([s, above, k]); }
+    updaters.push((t) => streams.forEach(([s, above, k]) => s.forEach((d, i) => { const sp = above ? 2.2 : 1.1; const u = ((t * sp * 0.25 + i / 5) % 1); const x = -2.6 + u * 5.2; const rel = (x + 1.5) / 3;
+      const bump = rel > 0 && rel < 1 ? 0.45 * 4 * rel * (1 - rel) : 0; const y = above ? 1.75 + (k * 0.22) + bump * (1 - k * 0.2) : 1.35 - ((k - 4) * 0.2) - (x > 1.2 ? (x - 1.2) * 0.35 : 0);
+      d.visible = inShots(t, 5) || inShots(t, 6); d.position.set(x, y + (af.position.y - 1.6), -3.5); })));
+    label(g, L.fast, 0, 3.2, -3.4, E('cepat') - 0.1, cut(6), {w: 2.6, h: 0.42, bg: '#7fc4e8'});
+    label(g, L.slow, 0, 0.55, -3.3, E('tinggi') - 0.1, cut(6), {w: 2.0, h: 0.42, bg: '#bfd8f0'});
+    const dn = P.arrow(1.2, '#3f7fc8', 0.1); g.add(dn); updaters.push((t) => { dn.visible = inShots(t, 5) && t > E('membelokkan') - 0.1; at(dn, 1.9, 1.3, -3.4, 0, 0, Math.PI + 0.5); });
+    const upA = P.arrow(1.6, '#3fb06a', 0.16); g.add(upA); updaters.push((t) => { upA.visible = inShots(t, 6) && t > E('terdorong') - 0.1; upA.scale.setScalar(pop(t, E('terdorong') - 0.1, 0.35)); at(upA, 0, 2.3 + af.position.y - 1.6, -3.4); });
   }
 
-  // ---------- the highway (4-5): the wire is a toll road, the bird a bumpy lane ----------
+  // ---------- the paper test at home (7) ----------
   {
-    const g = addLoc('tol');
-    under(g, '#8fae6a', 120);
-    const grass = box(40, 0.03, 30, toon('#8fae6a', {paint: {seed: 1321, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -8); g.add(grass);
-    const tolR = box(30, 0.04, 2.4, toon('#4a4a52', {paint: {seed: 1322, stripes: {n: 30, color: '#f3efe6'}}}), {edges: false}); at(tolR, 0, 0, -3.6); g.add(tolR);
-    const lane = box(1.0, 0.03, 6, toon('#a8906a', {paint: {seed: 1323, stains: 30}}), {edges: false}); at(lane, 1.2, 0.01, -8); g.add(lane);
-    for (let i = 0; i < 12; i++) { const r = ball(0.15 + (i % 3) * 0.05, '#8a8a90', {sy: 0.6, hull: 0.008}); at(r, 1.0 + (i % 3) * 0.2, 0.05, -5.5 - i * 0.4); g.add(r); }
-    const bb = P.bird('#e8737a'); bb.scale.setScalar(2.2); at(bb, 1.2, 0, -10); g.add(bb);
-    label(g, L.tol, -1.2, 1.5, -3.0, E('tol') - 0.1, cut(6), {w: 1.4, h: 0.4, bg: '#3fb06a', fg: '#fff3df', frame: '#1f6a3a'});
-    label(g, L.kampung, 2.0, 1.5, -5.4, E('kampung') - 0.1, cut(6), {w: 1.6, h: 0.4, bg: '#c9a06a'});
-    const runners = Array.from({length: 6}, (_, i) => { const s = spark(1.0); g.add(s); updaters.push((t) => { at(s, -4 + ((t * 2 + i * 1.3) % 8), 0.03, -3.6 + (i % 2) * 0.5, Math.PI / 2); }); return s; });
-    const lead = spark(1.6); g.add(lead); updaters.push((t) => { at(lead, 0.6, 0.05 + Math.abs(Math.sin(t * 6)) * 0.05, -3.2, -0.6); lead.visible = inShots(t, 5); });
-    label(g, L.permisi, 0.4, 1.1, -3.0, E('permisi') - 0.1, cut(6), {w: 2.0, h: 0.34, bg: '#fbfbf8', vis: (t) => inShots(t, 5)});
+    const g = addLoc('rumah');
+    under(g, '#2a2228');
+    g.add(P.room(7, 3, 6, {wall: '#f0e0c8', floor: '#a8784a', wain: '#7fb0c8'}));
+    const anak = ch('anak', {seed: 2}, g, 0, -3.0, 0);
+    anak.act([{t: 0, pose: 'present', expr: 'happy'}, {t: E('kertas') - 0.1, pose: 'hold', expr: 'thinking'}, {t: E('tiup') - 0.05, pose: 'hold', expr: 'surprised'}, {t: E('naik'), pose: 'hold', expr: 'excited'}]);
+    const paper = box(0.18, 0.005, 0.32, '#fbfbf8', {hull: 0.003}); g.add(paper);
+    updaters.push((t) => { const lift = smooth((t - E('tiup') - 0.2) / 0.6); const flutter = t > E('tiup') ? Math.sin(t * 20) * 0.04 : 0; at(paper, 0.0, 1.43, -2.72 + 0.16, 0, -1.1 + 1.0 * lift + flutter); paper.visible = inShots(t, 7); });
+    const puff = FX.smoke([0, 1.55, -2.65], E('tiup'), {n: 10, every: 0.06, life: 0.6, size: 0.08, grow: 2, rise: 0, drift: 0.6, color: '#dff4ff', opacity: 0.6}); fx(g, puff, (t) => inShots(t, 7));
   }
 
   return {world, chars, locGroups, update(t, camPos) {

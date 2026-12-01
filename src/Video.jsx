@@ -103,11 +103,11 @@ function Scene({lang, thumb}) {
 }
 
 // SFX cue sheet: [file, time, volume, trimSeconds?]
-const DIPS = [2, 3, 4, 6];
+const DIPS = [2, 5, 7, 8, 10];
 
 // Storyboard screen text: [time (EV name or 'cutN'), text]; each stays until the next one ('' hides it).
-const TITLES = [['cut1', 'KOK BURUNG NGGAK | KESETRUM?! ⚡🐦'], ['cut2', 'LISTRIK MENGALIR KALAU | ADA BEDA TEGANGAN ⚡➡️'], ['cut3', 'DUA KAKI DI KABEL YANG SAMA = | TIDAK ADA BEDA TEGANGAN ✅'], ['cut4', 'LISTRIK PILIH JALAN TOL, | BUKAN LEWAT BURUNG 🛣️'],
-  ['cut6', '⚠️ SENTUH 2 KABEL | SEKALIGUS = BAHAYA'], ['cut7', 'MANUSIA MENYENTUH TANAH = | LISTRIK PUNYA JALAN ❌'], ['cut9', 'JANGAN IKUT-IKUTAN | BURUNG! 🙅⚡']];
+const TITLES = [['cut1', 'BESI RATUSAN TON | KOK BISA TERBANG? ✈️😱'], ['cut2', 'PESAWAT TERBESAR: BISA | LEBIH DARI 500 TON 🐘'], ['cut4', '4 GAYA: ANGKAT, BERAT, | DORONG, HAMBAT ⬆️⬇️➡️⬅️'], ['cut5', 'SAYAP MEMBELOKKAN UDARA KE BAWAH → | PESAWAT TERDORONG KE ATAS 🪽'],
+  ['cut7', 'COBA SENDIRI: TIUP | DI ATAS KERTAS 📄💨'], ['cut8', 'HARUS NGEBUT DULU | BARU BISA NAIK 🛫'], ['cut10', 'TADI TAKUT, SEKARANG | MALAH NGOROK 😴😂']];
 const Titles = ({T, E, t}) => {
   const at = (k) => (/^cut\d+$/.test(k) ? T.CUTS[+k.slice(3) - 1] : E[k]);
   let cur = null; for (const [k, txt] of TITLES) { const t0 = at(k) + (k === 'cut1' ? 0.2 : 0.05); if (t >= t0) cur = {txt, t0}; }
@@ -147,14 +147,14 @@ function cues(T, EVt) {
   const W = ['07-smooth-transition-whoosh.mp3', '05-airy-whoosh.mp3', sy('swish'), '08-heavy-whoosh.wav'];
   return [
     ...DIPS.map((k, i) => [W[i % W.length], C[k - 1] - 0.25, 0.16]),
-    [sy('birds'), 0, 0.1, 12.0], [sy('chip_error'), E.tinggi0, 0.06, 1.0], [sy('snore'), E.tidur, 0.08, 1.2], [sy('uh_oh'), E.kok, 0.12],
-    [sy('snore'), E.pemalas, 0.1, 1.4], [sy('swish'), E.perbedaan, 0.14], [sy('pea_tik'), E.air, 0.1],
-    ['04-soft-ui-pop.mp3', E.kiri, 0.16], ['04-soft-ui-pop.mp3', E.kanan, 0.16], ['08-soft-success-chime.mp3', E.persis, 0.18],
-    ['05-airy-whoosh.mp3', E.tol, 0.14], [sy('rumble'), E.kampung, 0.06, 1.2], [sy('heart_pop'), E.permisi, 0.12],
-    [sy('tense_drone'), E.tapi, 0.08, 3.0], [sy('swish'), E.sayap, 0.16], ['06-deep-cinematic-boom.wav', E.zzzt, 0.16], [sy('chip_error'), E.zzzt, 0.14, 0.8], ['06-digital-glitch-tech-blip.mp3', E.zzzt + 0.05, 0.14],
-    ['02-error-denied-buzz.wav', E.fatal, 0.1], [sy('alarm_bell'), E.jangan, 0.06, 0.8], [sy('phone_alarm'), E.pln, 0.06, 1.0],
-    [sy('footsteps_walk'), C[8] + 0.1, 0.12, 1.2], [sy('boing'), E.mas, 0.14],
-    ['pop-bubble-sound-effect.mp3', E.fakta - 0.15, 0.2], [sy('boing'), E.komentar, 0.14], ['08-soft-success-chime.mp3', E.komentar + 0.05, 0.3],
+    ['07-riser-build-up.wav', 0.05, 0.1, 3.0], [sy('rumble'), 0, 0.12, 4.0], [sy('uh_oh'), E.besi, 0.1],
+    ['06-deep-cinematic-boom.wav', E.ton, 0.14], [sy('stamp'), E.ton + 0.2, 0.14], ...Array.from({length: 5}, (_, i) => ['pop-bubble-sound-effect.mp3', E.gajah - 0.2 + i * 0.12, 0.08]),
+    ...['berat', 'hambatan', 'mesin', 'angkat'].map((k) => ['04-soft-ui-pop.mp3', E[k] - 0.05, 0.16]), [sy('swish'), E.tambang, 0.14],
+    ['05-airy-whoosh.mp3', E.cepat, 0.14], ['05-airy-whoosh.mp3', E.membelokkan, 0.12], ['08-soft-success-chime.mp3', E.terdorong, 0.18],
+    [sy('puff'), E.tiup, 0.2], [sy('paper_flutter'), E.tiup + 0.2, 0.12, 0.8], [sy('tada'), E.naik, 0.12],
+    ['07-riser-build-up.wav', E.landasan - 0.2, 0.12, 4.0], [sy('rumble'), E.landasan, 0.12, 5.0], ['06-deep-cinematic-boom.wav', E.terangkat, 0.12],
+    [sy('birds'), C[9] + 0.3, 0.06, 2.0], [sy('snore'), E.pulas - 0.1, 0.12, 2.5],
+    ['pop-bubble-sound-effect.mp3', E.pernah - 0.15, 0.2], [sy('boing'), E.komentar, 0.14], ['08-soft-success-chime.mp3', E.komentar + 0.05, 0.3],
   ];
 }
 
@@ -220,10 +220,10 @@ export const Story = ({lang, captions = true}) => {
 };
 
 const TH = {
-  id: {top: 'KOK BURUNG\nNGGAK KESETRUM? ⚡🐦', mid: 'INI RAHASIANYA!', bot: ''},
-  en: {top: 'KOK BURUNG\nNGGAK KESETRUM? ⚡🐦', mid: 'INI RAHASIANYA!', bot: ''},
+  id: {top: 'BESI 500 TON\nKOK BISA TERBANG? ✈️', mid: 'INI RAHASIA SAYAP!', bot: ''},
+  en: {top: 'BESI 500 TON\nKOK BISA TERBANG? ✈️', mid: 'INI RAHASIA SAYAP!', bot: ''},
 };
-const THUMB = (EVt) => ({t: EVt.zzzt + 0.08, loc: 'jalan', pos: [0.8, 3.7, -1.6], look: [0.8, 3.7, -4.0]});
+const THUMB = (EVt) => ({t: EVt.besi + 0.2, loc: 'kabin', pos: [0.5, 1.4, -1.1], look: [0.5, 1.25, -3.3]});
 const fit = (txt, size) => { const n = Math.max(...txt.split('\n').map((l) => [...l].length)); return n > 15 ? Math.round(size * 15.5 / n) : size; };
 export const Thumb = ({lang}) => {
   const {width, height} = useVideoConfig();

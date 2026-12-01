@@ -10,46 +10,46 @@ const LIFT = headLift(CHAR_DESIGN) - 0.03;
 const ly = (p, k) => (p.lift !== false && k.look[1] > 0.9 ? LIFT : 0);
 
 export const SHOT_PLAN = [
-  // Calm camera: looking up at the wire, close-ups on the feet and the big bird.
-  {shot: 1, loc: 'jalan', lift: false, move: 'birds relaxing on the wire', keys: [
-    {at: 'start', pos: [0.2, 3.6, -1.0], look: [0.2, 4.0, -4.0]},
-    {at: 'end', pos: [0.2, 3.6, -1.3], look: [0.2, 4.0, -4.0]}]},
-  {shot: 1, from: 'kok', loc: 'jalan', lift: false, move: 'the man below gapes', keys: [
-    {at: 'start', pos: [0.2, 2.0, 1.4], look: [0.2, 2.6, -4.0]},
-    {at: 'end', pos: [0.2, 2.0, 1.1], look: [0.2, 2.8, -4.0]}]},
-  {shot: 2, loc: 'kabel', lift: false, move: 'lazy electricity, water flows downhill', keys: [
-    {at: 'start', pos: [0, 1.9, 1.2], look: [0, 1.7, -3.6]},
-    {at: 'end', pos: [0, 1.9, 0.9], look: [0, 1.7, -3.6]}]},
-  {shot: 3, loc: 'jalan', lift: false, move: 'close: two feet on one wire', keys: [
-    {at: 'start', pos: [-0.3, 4.1, -1.9], look: [-0.3, 4.1, -4.0]},
-    {at: 'end', pos: [-0.3, 4.1, -2.05], look: [-0.3, 4.1, -4.0]}]},
-  {shot: 4, loc: 'tol', lift: false, move: 'the toll road and the bumpy lane', keys: [
-    {at: 'start', pos: [0, 1.8, 1.6], look: [0.4, 0.6, -6.0]},
-    {at: 'end', pos: [0, 1.7, 1.2], look: [0.4, 0.6, -6.0]}]},
-  {shot: 5, loc: 'tol', lift: false, move: '"excuse me, Ms Bird"', keys: [
-    {at: 'start', pos: [0.5, 0.8, -1.2], look: [0.5, 0.5, -3.4]},
-    {at: 'end', pos: [0.5, 0.8, -1.35], look: [0.5, 0.5, -3.4]}]},
-  {shot: 6, loc: 'jalan', lift: false, move: 'a big bird touches two wires', keys: [
-    {at: 'start', pos: [0.8, 3.7, -1.8], look: [0.8, 3.7, -4.0]},
-    {at: 'end', pos: [0.8, 3.7, -2.0], look: [0.8, 3.7, -4.0]}]},
-  {shot: 7, loc: 'jalan', lift: false, move: 'people are grounded', keys: [
-    {at: 'start', pos: [0.4, 2.2, 1.8], look: [0.4, 2.4, -4.0]},
-    {at: 'end', pos: [0.4, 2.2, 1.5], look: [0.4, 2.4, -4.0]}]},
-  {shot: 8, loc: 'jalan', lift: false, move: 'do not touch, call PLN', keys: [
-    {at: 'start', pos: [0.2, 2.2, 1.8], look: [0.2, 2.4, -4.0]},
-    {at: 'end', pos: [0.2, 2.2, 1.5], look: [0.2, 2.4, -4.0]}]},
-  {shot: 9, loc: 'jalan', lift: false, move: 'he wants to climb the pole', keys: [
-    {at: 'start', pos: [-3.4, 2.6, 0.8], look: [-4.0, 2.6, -4.0]},
-    {at: 'end', pos: [-3.4, 2.6, 0.5], look: [-4.0, 2.6, -4.0]}]},
-  {shot: 10, loc: 'jalan', lift: false, move: 'the birds shake their heads', keys: [
-    {at: 'start', pos: [-1.0, 3.6, -0.5], look: [-1.6, 3.6, -4.0]},
-    {at: 'end', pos: [-1.0, 3.6, -0.7], look: [-1.6, 3.6, -4.0]}]},
-  {shot: 11, loc: 'jalan', lift: false, move: 'the question', keys: [
-    {at: 'start', pos: [0.2, 2.1, 0.8], look: [0.2, 2.4, -3.0]},
-    {at: 'end', pos: [0.2, 2.1, 0.6], look: [0.2, 2.4, -3.0]}]},
-  {shot: 12, loc: 'jalan', lift: false, move: 'comments', keys: [
-    {at: 'start', pos: [0.2, 2.1, 0.6], look: [0.2, 2.4, -3.0]},
-    {at: 'end', pos: [0.2, 2.1, 0.5], look: [0.2, 2.4, -3.0]}]},
+  // Calm camera: wide airport shots for the big plane, a close cabin, a track along the runway.
+  {shot: 1, loc: 'bandara', lift: false, move: 'a giant plane takes off', keys: [
+    {at: 'start', pos: [-1, 2.0, 2], look: [-2, 2.5, -14]},
+    {at: 'end', pos: [-0.5, 2.5, 1.5], look: [1, 4.0, -14]}]},
+  {shot: 1, from: 'besi', loc: 'kabin', lift: false, move: 'Emak prays at the window', keys: [
+    {at: 'start', pos: [0.5, 1.4, -1.0], look: [0.5, 1.25, -3.3]},
+    {at: 'end', pos: [0.5, 1.4, -1.15], look: [0.5, 1.25, -3.3]}]},
+  {shot: 2, loc: 'bandara', lift: false, move: 'a plane on a giant scale, elephants', keys: [
+    {at: 'start', pos: [3, 3.2, 5], look: [4, 1.6, -14]},
+    {at: 'end', pos: [3.5, 3.4, 4.5], look: [4.5, 1.6, -14]}]},
+  {shot: 3, loc: 'bandara', lift: false, move: 'how can it float', keys: [
+    {at: 'start', pos: [0, 2.2, 3], look: [0, 2.0, -14]},
+    {at: 'end', pos: [0, 2.3, 2], look: [0, 2.0, -14]}]},
+  {shot: 4, loc: 'bandara', lift: false, move: 'the four forces tug of war', keys: [
+    {at: 'start', pos: [0, 1.8, 4], look: [0, 1.6, -13]},
+    {at: 'end', pos: [0, 1.8, 3.5], look: [0, 1.6, -13]}]},
+  {shot: 5, loc: 'lab', lift: false, move: 'the wing cross-section', keys: [
+    {at: 'start', pos: [0, 1.9, 1.2], look: [0, 1.8, -3.6]},
+    {at: 'end', pos: [0, 1.9, 0.9], look: [0, 1.8, -3.6]}]},
+  {shot: 6, loc: 'lab', lift: false, move: 'pushed up', keys: [
+    {at: 'start', pos: [0, 2.1, 0.9], look: [0, 2.0, -3.6]},
+    {at: 'end', pos: [0, 2.1, 0.7], look: [0, 2.0, -3.6]}]},
+  {shot: 7, loc: 'rumah', lift: false, move: 'the paper test', keys: [
+    {at: 'start', pos: [0.25, 1.6, -1.6], look: [0.0, 1.45, -3.0]},
+    {at: 'end', pos: [0.25, 1.6, -1.75], look: [0.0, 1.45, -3.0]}]},
+  {shot: 8, loc: 'bandara', lift: false, move: 'the takeoff run', keys: [
+    {at: 'start', pos: [-6, 2.5, 2], look: [-4, 2, -14]},
+    {at: 'end', pos: [38, 3.5, 3], look: [44, 3, -14]}]},
+  {shot: 9, loc: 'bandara', lift: false, move: 'using the air, not fighting it', keys: [
+    {at: 'start', pos: [52, 5, 4], look: [62, 6, -14]},
+    {at: 'end', pos: [60, 8, 6], look: [70, 8, -14]}]},
+  {shot: 10, loc: 'kabin', lift: false, move: 'asleep above the clouds', keys: [
+    {at: 'start', pos: [0.4, 1.4, -1.0], look: [0.3, 1.2, -3.3]},
+    {at: 'end', pos: [0.4, 1.4, -1.15], look: [0.3, 1.2, -3.3]}]},
+  {shot: 11, loc: 'kabin', lift: false, move: 'the question', keys: [
+    {at: 'start', pos: [0.2, 1.5, -0.6], look: [0.0, 1.5, -3.3]},
+    {at: 'end', pos: [0.2, 1.5, -0.75], look: [0.0, 1.5, -3.3]}]},
+  {shot: 12, loc: 'kabin', lift: false, move: 'comments', keys: [
+    {at: 'start', pos: [0.2, 1.5, -0.75], look: [0.0, 1.5, -3.3]},
+    {at: 'end', pos: [0.2, 1.5, -0.8], look: [0.0, 1.5, -3.3]}]},
 ];
 
 export function warpU(T, t) {

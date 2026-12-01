@@ -64,19 +64,18 @@ export function makeTiming(lang) {
   return {S, total, CUTS, wt, shotOf, frames: Math.ceil(total * FPS)};
 }
 
-// Word events: [sentenceIndex, word, occurrence]. Story: "Kenapa burung nggak kesetrum" (Indonesian only; en mirrors id).
+// Word events: [sentenceIndex, word, occurrence]. Story: "Kenapa pesawat bisa terbang" (Indonesian only; en mirrors id).
 const EV_ID = {
-  kabel: [0, 'kabel'], tinggi0: [0, 'tinggi'], lihat: [1, 'lihat'], ngobrol: [1, 'ngobrol'], tidur: [1, 'tidur'], kok: [2, 'kok'], kesetrum: [2, 'kesetrum'],
-  rahasia: [3, 'rahasianya'], pemalas: [4, 'pemalas'], perbedaan: [5, 'perbedaan'], air: [5, 'air'], rendah: [5, 'rendah'],
-  hinggap: [6, 'hinggap'], kaki: [6, 'kakinya'], sama: [6, 'sama'], kiri: [7, 'kiri'], kanan: [7, 'kanannya'], persis: [7, 'persis'], turunan: [8, 'turunan'], alasan: [9, 'alasan'],
-  logam: [10, 'logam'], tol: [11, 'tol'], kampung: [12, 'kampung'], berbatu: [12, 'berbatu'], pilih: [13, 'pilih'], permisi: [14, 'permisi'],
-  tapi: [15, 'tapi'], bisa: [15, 'bisa'], sayap: [16, 'sayap'], dua: [16, 'dua'], tiang: [16, 'tiang'], mengalir: [16, 'mengalir'], zzzt: [17, 'zzzt'],
-  manusia: [18, 'manusia'], tanah: [19, 'tanah'], tangga: [19, 'tangga'], layangan: [19, 'layangan'], fatal: [20, 'fatal'],
-  jangan: [21, 'jangan'], putus: [21, 'putus'], pln: [22, 'pln'], kalau: [23, 'kalau'], karena: [24, 'karena'], mas: [24, 'mas'],
-  fakta: [25, 'fakta'], komentar: [26, 'komentar'],
+  ampun: [0, 'ampun'], besi: [0, 'besi'], terbang0: [0, 'terbang'], emak: [1, 'emak'], terbesar: [2, 'terbesar'], ton: [2, 'ton'], gajah: [3, 'gajah'],
+  bagaimana: [4, 'bagaimana'], melayang: [4, 'melayang'], empat: [5, 'empat'], tambang: [5, 'tambang'],
+  berat: [6, 'berat'], hambatan: [7, 'hambatan'], mesin: [8, 'mesin'], angkat: [9, 'angkat'], atas9: [9, 'atas'],
+  sayap: [10, 'sayap'], melengkung: [11, 'melengkung'], miring: [11, 'miring'], cepat: [12, 'cepat'], rendah: [12, 'rendah'], tinggi: [13, 'tinggi'], membelokkan: [14, 'membelokkan'], bawah14: [14, 'bawah'],
+  hasilnya: [15, 'hasilnya'], terdorong: [15, 'terdorong'], buktikan: [16, 'membuktikannya'], kertas: [17, 'kertas'], tiup: [17, 'tiup'], naik: [18, 'naik'],
+  kecepatan: [19, 'kecepatan'], landasan: [20, 'landasan'], duaRatus: [20, 'dua'], terangkat: [20, 'terangkat'], memanfaatkan: [21, 'memanfaatkannya'],
+  ketakutan: [22, 'ketakutan'], sepuluh: [23, 'sepuluh'], pulas: [23, 'pulas'], oleh: [23, 'oleh'], pernah: [24, 'pernah'], degdegan: [25, 'deg'], komentar: [26, 'komentar'],
 };
 export const EV = Object.fromEntries(Object.entries(EV_ID).map(([k, v]) => [k, {id: v, en: v}]));
 
-const L_ID = {high: '20.000 VOLT', same: '=', v1: '20.000 V', v2: '20.000 V', zzzt: 'ZZZT!', pln: 'LAPOR PLN 123', question: 'FAKTA LISTRIK YANG DULU KAMU KIRA BENAR?', comment: 'TULIS DI KOMENTAR!',
-  tol: 'JALAN TOL', kampung: 'JALAN KAMPUNG', permisi: '"PERMISI, MBAK BURUNG!"'};
+const L_ID = {ton: '500+ TON', lift: 'ANGKAT', weight: 'BERAT', thrust: 'DORONG', drag: 'HAMBAT', fast: 'CEPAT • TEKANAN RENDAH', slow: 'TEKANAN TINGGI', down: 'UDARA KE BAWAH', up: 'TERDORONG KE ATAS',
+  speed: '±250–300 KM/JAM', question: 'APA YANG BIKIN KAMU DEG-DEGAN?', comment: 'TULIS DI KOMENTAR!'};
 export const LABELS = {id: L_ID, en: L_ID};

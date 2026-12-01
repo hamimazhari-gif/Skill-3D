@@ -2492,3 +2492,36 @@ export function earthCut(R = 12) {
   return {group: g, update(t) { mantle.rotation.z = t * 0.05; outer.rotation.z = -t * 0.2; glow.material.opacity = 0.8 + 0.2 * Math.sin(t * 3); }};
 }
 export function shovel() { const g = new THREE.Group(); const st = cyl(0.025, 0.025, 1.1, '#a8784a', {hull: 0.004}); g.add(st); const bl = box(0.22, 0.28, 0.03, '#9aa8b4', {hull: 0.006}); bl.position.y = -0.1; g.add(bl); const hd = box(0.18, 0.04, 0.04, '#2b2b33', {hull: 0}); hd.position.y = 1.1; g.add(hd); return g; }
+
+// ---------- "Kenapa pesawat bisa terbang" ----------
+// A big cartoon airliner along +x (nose at +x): fuselage, windows, wings, tail, two engines. ~10 m long at scale 1.
+export function airliner(o = {}) {
+  const g = new THREE.Group(); const c = o.color || '#fbfbf8', acc = o.accent || '#3f7fc8';
+  const body = cyl(0.75, 0.75, 8, toon(c, {wear: false}), {center: true, seg: 24, hull: 0.03}); body.rotation.z = Math.PI / 2; g.add(body);
+  const nose = ball(0.75, toon(c, {wear: false}), {sx: 1.5, hull: 0.03}); nose.position.x = 4; g.add(nose);
+  const tailCone = cone(0.75, 1.8, toon(c, {wear: false}), {seg: 24, hull: 0.03}); tailCone.rotation.z = Math.PI / 2; tailCone.position.x = -4; g.add(tailCone);
+  const stripe = cyl(0.76, 0.76, 8, new THREE.MeshBasicMaterial({color: acc}), {center: true, seg: 24, hull: 0}); stripe.rotation.z = Math.PI / 2; stripe.scale.set(1, 1, 0.12); stripe.position.y = -0.15; g.add(stripe);
+  for (let i = 0; i < 14; i++) { const w = ball(0.1, '#3a5a8a', {sy: 1.3, sz: 0.3, hull: 0}); at(w, -3 + i * 0.48, 0.2, 0.72); g.add(w); }
+  const cockpit = box(0.5, 0.25, 1.0, '#3a5a8a', {hull: 0.006}); at(cockpit, 4.3, 0.25, 0); g.add(cockpit);
+  for (const s of [-1, 1]) { const wing = box(2.4, 0.15, 5.0, toon(c, {wear: false}), {hull: 0.02}); at(wing, 0.3, -0.25, s * 2.9, s * 0.35); g.add(wing);
+    const eng = cyl(0.35, 0.35, 1.2, toon('#9aa8b4', {wear: false}), {center: true, hull: 0.01}); eng.rotation.z = Math.PI / 2; at(eng, 0.8, -0.75, s * 2.2, 0, 0, Math.PI / 2); g.add(eng);
+    const st = box(1.2, 0.1, 1.8, toon(c, {wear: false}), {hull: 0.01}); at(st, -4.3, 0.1, s * 1.0, s * 0.3); g.add(st); }
+  const fin = box(1.3, 1.8, 0.12, new THREE.MeshBasicMaterial({color: acc}), {hull: 0.01}); at(fin, -4.4, 0.6, 0, 0, 0, 0.35); g.add(fin);
+  return g;
+}
+// An airfoil cross-section (curved top, flat bottom) facing +z, chord along x.
+export function airfoil(chord = 3, o = {}) {
+  const s = new THREE.Shape(); const h = chord * 0.14; s.moveTo(-chord / 2, 0);
+  for (let i = 0; i <= 30; i++) { const u = i / 30; const x = -chord / 2 + u * chord; const y = h * 4 * u * (1 - u) * (1 - 0.35 * u) + (u < 0.15 ? h * 0.4 * Math.sqrt(u / 0.15) - h * 0.4 * u / 0.15 : 0); s.lineTo(x, y); }
+  for (let i = 30; i >= 0; i--) { const u = i / 30; const x = -chord / 2 + u * chord; s.lineTo(x, -h * 0.25 * Math.sin(u * Math.PI) * (1 - u)); }
+  const geo = new THREE.ExtrudeGeometry(s, {depth: 0.4, bevelEnabled: false}); geo.translate(0, 0, -0.2);
+  return ink(geo, toon(o.color || '#c9ccd0', {wear: false}), {hull: 0.02});
+}
+// A big scale platform with a dial.
+export function bigScale(w = 12) { const g = new THREE.Group(); g.add(box(w, 0.5, 4, toon('#5a6a7a', {paint: {seed: 1401}}))); const dial = cyl(1.1, 1.1, 0.2, '#fbfbf8', {center: true, hull: 0.02}); dial.rotation.x = Math.PI / 2; at(dial, 0, 1.0, 2.1); g.add(dial); const nd = box(0.06, 0.9, 0.04, new THREE.MeshBasicMaterial({color: '#d8312a'}), {hull: 0}); nd.position.set(0, 1.0, 2.25); g.add(nd); g.userData.needle = nd; return g; }
+// A cartoon elephant (grey, big ears, trunk).
+export function elephant(s = 1) { const g = new THREE.Group(); const m = toon('#9aa0a8', {wear: false}); const b = ball(0.5, m, {sx: 1.3, sy: 0.95, hull: 0.02}); at(b, 0, 0.75, 0); g.add(b);
+  const h = ball(0.32, m, {hull: 0.015}); at(h, 0.6, 1.05, 0); g.add(h); const tr = cyl(0.08, 0.06, 0.55, m, {hull: 0.008}); at(tr, 0.85, 0.5, 0, 0, 0, 0.3); g.add(tr);
+  for (const z of [-1, 1]) { const ear = ball(0.25, '#8a9098', {sx: 0.3, sy: 1.1, hull: 0.01}); at(ear, 0.45, 1.1, z * 0.3); g.add(ear); const e = ball(0.03, INK, {hull: 0}); at(e, 0.82, 1.15, z * 0.12); g.add(e); }
+  for (const x of [-0.35, 0.35]) for (const z of [-0.22, 0.22]) { const l = cyl(0.12, 0.12, 0.45, m, {hull: 0.008}); at(l, x, 0, z); g.add(l); }
+  g.scale.setScalar(s); return g; }

@@ -1,0 +1,480 @@
+{
+ "duration": 84.36,
+ "sentences": [
+  {
+   "shot": 1,
+   "text": "\"Ya ampun... ini kan besi. Kok bisa terbang, sih?!\"",
+   "start": 0.0,
+   "end": 3.86,
+   "pred": 2.62,
+   "voiced": [
+    [
+     0.0,
+     0.66
+    ],
+    [
+     0.74,
+     1.26
+    ],
+    [
+     1.72,
+     2.62
+    ],
+    [
+     2.88,
+     3.84
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Pertanyaan emak ini sebenarnya sangat masuk akal.",
+   "start": 4.72,
+   "end": 7.16,
+   "pred": 2.75,
+   "voiced": [
+    [
+     4.72,
+     7.16
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Pesawat penumpang terbesar di dunia bisa seberat lebih dari lima ratus ton saat lepas landas.",
+   "start": 7.6,
+   "end": 12.18,
+   "pred": 5.1,
+   "voiced": [
+    [
+     7.6,
+     7.86
+    ],
+    [
+     7.94,
+     9.2
+    ],
+    [
+     9.32,
+     11.08
+    ],
+    [
+     11.16,
+     12.18
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Itu setara dengan ratusan gajah!",
+   "start": 12.5,
+   "end": 13.98,
+   "pred": 1.77,
+   "voiced": [
+    [
+     12.52,
+     13.98
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Jadi, bagaimana benda seberat itu bisa melayang di udara?",
+   "start": 14.64,
+   "end": 17.14,
+   "pred": 3.47,
+   "voiced": [
+    [
+     14.64,
+     14.94
+    ],
+    [
+     15.06,
+     15.98
+    ],
+    [
+     16.06,
+     17.14
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Saat terbang, ada empat gaya yang saling \"tarik tambang.\"",
+   "start": 17.9,
+   "end": 20.94,
+   "pred": 3.34,
+   "voiced": [
+    [
+     17.92,
+     18.52
+    ],
+    [
+     18.74,
+     20.82
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Berat pesawat menariknya ke bawah.",
+   "start": 21.32,
+   "end": 22.76,
+   "pred": 1.9,
+   "voiced": [
+    [
+     21.32,
+     21.88
+    ],
+    [
+     21.96,
+     22.74
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Hambatan udara menahannya ke belakang.",
+   "start": 23.26,
+   "end": 25.08,
+   "pred": 2.16,
+   "voiced": [
+    [
+     23.26,
+     25.06
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Mesin jet mendorongnya ke depan.",
+   "start": 25.58,
+   "end": 27.04,
+   "pred": 1.77,
+   "voiced": [
+    [
+     25.58,
+     25.94
+    ],
+    [
+     26.02,
+     26.74
+    ],
+    [
+     26.82,
+     27.04
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Dan satu gaya lagi yang paling penting... gaya angkat, yang mendorongnya ke atas.",
+   "start": 27.46,
+   "end": 31.46,
+   "pred": 4.58,
+   "voiced": [
+    [
+     27.46,
+     29.0
+    ],
+    [
+     29.3,
+     29.98
+    ],
+    [
+     30.32,
+     31.46
+    ]
+   ]
+  },
+  {
+   "shot": 5,
+   "text": "Gaya angkat ini datang dari sayap.",
+   "start": 32.18,
+   "end": 33.44,
+   "pred": 1.83,
+   "voiced": [
+    [
+     32.18,
+     33.44
+    ]
+   ]
+  },
+  {
+   "shot": 5,
+   "text": "Bentuk sayap pesawat dibuat melengkung, dan posisinya sedikit miring ke atas.",
+   "start": 33.94,
+   "end": 37.72,
+   "pred": 4.65,
+   "voiced": [
+    [
+     33.94,
+     34.72
+    ],
+    [
+     34.82,
+     35.52
+    ],
+    [
+     35.82,
+     37.7
+    ]
+   ]
+  },
+  {
+   "shot": 5,
+   "text": "Saat pesawat melaju kencang, udara yang lewat di atas sayap bergerak lebih cepat, dan tekanannya jadi lebih rendah.",
+   "start": 38.24,
+   "end": 43.64,
+   "pred": 7.0,
+   "voiced": [
+    [
+     38.24,
+     39.38
+    ],
+    [
+     39.66,
+     40.86
+    ],
+    [
+     40.96,
+     41.68
+    ],
+    [
+     42.06,
+     43.62
+    ]
+   ]
+  },
+  {
+   "shot": 5,
+   "text": "Sementara udara di bawah sayap tekanannya lebih tinggi.",
+   "start": 44.16,
+   "end": 46.2,
+   "pred": 3.08,
+   "voiced": [
+    [
+     44.16,
+     45.26
+    ],
+    [
+     45.4,
+     46.18
+    ]
+   ]
+  },
+  {
+   "shot": 5,
+   "text": "Sayap juga membelokkan banyak sekali udara ke arah bawah.",
+   "start": 46.74,
+   "end": 50.16,
+   "pred": 3.14,
+   "voiced": [
+    [
+     46.76,
+     49.26
+    ],
+    [
+     49.7,
+     50.16
+    ]
+   ]
+  },
+  {
+   "shot": 6,
+   "text": "Hasilnya? Pesawat terdorong... ke atas.",
+   "start": 50.62,
+   "end": 52.3,
+   "pred": 1.96,
+   "voiced": [
+    [
+     50.62,
+     51.24
+    ],
+    [
+     51.74,
+     52.3
+    ]
+   ]
+  },
+  {
+   "shot": 7,
+   "text": "Kamu bisa membuktikannya sendiri.",
+   "start": 52.92,
+   "end": 54.06,
+   "pred": 1.9,
+   "voiced": [
+    [
+     52.92,
+     54.06
+    ]
+   ]
+  },
+  {
+   "shot": 7,
+   "text": "Pegang secarik kertas di bawah bibirmu, lalu tiup bagian atasnya.",
+   "start": 54.56,
+   "end": 57.7,
+   "pred": 3.93,
+   "voiced": [
+    [
+     54.56,
+     56.16
+    ],
+    [
+     56.36,
+     56.66
+    ],
+    [
+     56.76,
+     57.7
+    ]
+   ]
+  },
+  {
+   "shot": 7,
+   "text": "Kertasnya malah naik, kan?",
+   "start": 58.2,
+   "end": 59.02,
+   "pred": 1.77,
+   "voiced": [
+    [
+     58.2,
+     59.02
+    ]
+   ]
+  },
+  {
+   "shot": 8,
+   "text": "Tapi gaya angkat ini butuh kecepatan.",
+   "start": 60.22,
+   "end": 61.7,
+   "pred": 2.03,
+   "voiced": [
+    [
+     60.22,
+     61.7
+    ]
+   ]
+  },
+  {
+   "shot": 8,
+   "text": "Karena itu, pesawat harus berlari kencang di landasan dulu, sekitar dua ratus lima puluh sampai tiga ratus kilometer per jam, sebelum akhirnya bisa terangkat.",
+   "start": 62.0,
+   "end": 69.36,
+   "pred": 9.75,
+   "voiced": [
+    [
+     62.0,
+     64.4
+    ],
+    [
+     64.7,
+     67.52
+    ],
+    [
+     67.88,
+     69.36
+    ]
+   ]
+  },
+  {
+   "shot": 9,
+   "text": "Jadi pesawat bukan melawan udara... tapi justru memanfaatkannya.",
+   "start": 70.04,
+   "end": 73.24,
+   "pred": 3.47,
+   "voiced": [
+    [
+     70.04,
+     71.44
+    ],
+    [
+     71.76,
+     72.84
+    ],
+    [
+     72.92,
+     73.24
+    ]
+   ]
+  },
+  {
+   "shot": 10,
+   "text": "Dan emak yang tadi ketakutan?",
+   "start": 73.98,
+   "end": 75.28,
+   "pred": 1.57,
+   "voiced": [
+    [
+     73.98,
+     74.22
+    ],
+    [
+     74.36,
+     75.28
+    ]
+   ]
+  },
+  {
+   "shot": 10,
+   "text": "Sepuluh menit setelah lepas landas... sudah tidur pulas sambil memeluk oleh-oleh.",
+   "start": 75.8,
+   "end": 79.8,
+   "pred": 4.32,
+   "voiced": [
+    [
+     75.8,
+     77.24
+    ],
+    [
+     77.54,
+     78.56
+    ],
+    [
+     78.7,
+     79.8
+    ]
+   ]
+  },
+  {
+   "shot": 11,
+   "text": "Kamu pernah naik pesawat?",
+   "start": 80.14,
+   "end": 81.46,
+   "pred": 1.37,
+   "voiced": [
+    [
+     80.64,
+     81.46
+    ]
+   ]
+  },
+  {
+   "shot": 11,
+   "text": "Apa yang paling bikin kamu deg-degan?",
+   "start": 81.94,
+   "end": 83.22,
+   "pred": 1.96,
+   "voiced": [
+    [
+     81.96,
+     83.22
+    ]
+   ]
+  },
+  {
+   "shot": 12,
+   "text": "Tulis di komentar!",
+   "start": 83.64,
+   "end": 84.14,
+   "pred": 0.98,
+   "voiced": [
+    [
+     83.64,
+     84.12
+    ]
+   ]
+  }
+ ]
+}
