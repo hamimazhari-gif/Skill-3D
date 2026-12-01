@@ -1,0 +1,5 @@
+# Kenapa burung nggak kesetrum — script
+
+Narasi dan voice-over dari pengguna (103,4 s), tidak diubah. Mengikuti storyboard pengguna (7 adegan dengan teks layar): burung santai di kabel (ngobrol, tidur, selfie) dan pria melongo di bawah; butiran listrik di dalam kabel seperti air di pipa yang baru mengalir saat ada "turunan"; zoom dua kaki di satu kabel dengan 20.000 V = 20.000 V; jalan tol vs jalan kampung berbatu; burung besar membentangkan sayap ke dua kabel, ZZZT dan bulu berdiri; pria di tanah dengan silang merah besar, layangan tersangkut dan anak yang mau menariknya, kabel putus dan petugas PLN; pria batal memanjat tiang dan burung-burung menggeleng.
+
+**Cek fakta:** benar — arus mengalir karena beda potensial; kedua kaki di satu kabel berpotensial sama; burung besar (elang, bangau) sering tersengat saat sayapnya menghubungkan dua penghantar atau penghantar dan tiang (bertanah); manusia yang menyentuh kabel sambil terhubung ke tanah menjadi jalur arus. "20.000 V" di gambar adalah contoh tegangan jaringan distribusi menengah (PLN memakai 20 kV).
