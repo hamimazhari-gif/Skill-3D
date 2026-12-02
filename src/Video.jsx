@@ -103,11 +103,11 @@ function Scene({lang, thumb}) {
 }
 
 // SFX cue sheet: [file, time, volume, trimSeconds?]
-const DIPS = [2, 5, 7, 8, 10];
+const DIPS = [3, 7, 8, 9];
 
 // Storyboard screen text: [time (EV name or 'cutN'), text]; each stays until the next one ('' hides it).
-const TITLES = [['cut1', 'BESI RATUSAN TON | KOK BISA TERBANG? ✈️😱'], ['cut2', 'PESAWAT TERBESAR: BISA | LEBIH DARI 500 TON 🐘'], ['cut4', '4 GAYA: ANGKAT, BERAT, | DORONG, HAMBAT ⬆️⬇️➡️⬅️'], ['cut5', 'SAYAP MEMBELOKKAN UDARA KE BAWAH → | PESAWAT TERDORONG KE ATAS 🪽'],
-  ['cut7', 'COBA SENDIRI: TIUP | DI ATAS KERTAS 📄💨'], ['cut8', 'HARUS NGEBUT DULU | BARU BISA NAIK 🛫'], ['cut10', 'TADI TAKUT, SEKARANG | MALAH NGOROK 😴😂']];
+const TITLES = [['cut1', 'KENAPA CUMA AKU | YANG DIGIGIT?! 🦟😭'], ['cut2', '❌ MITOS: | "DARAHNYA MANIS"'], ['cut3', 'YANG MENGGIGIT CUMA | NYAMUK BETINA 🦟♀️'], ['cut4', 'RADAR #1: KARBON DIOKSIDA | DARI NAPAS 💨'],
+  ['cut5', 'RADAR #2: PANAS TUBUH | & KERINGAT 🔥💦'], ['cut6', 'RADAR #3: BAU KULIT | YANG KHAS 👃'], ['cut7', 'LINDUNGI DIRI DARI DBD: | 3M PLUS ✅']];
 const Titles = ({T, E, t}) => {
   const at = (k) => (/^cut\d+$/.test(k) ? T.CUTS[+k.slice(3) - 1] : E[k]);
   let cur = null; for (const [k, txt] of TITLES) { const t0 = at(k) + (k === 'cut1' ? 0.2 : 0.05); if (t >= t0) cur = {txt, t0}; }
@@ -147,14 +147,16 @@ function cues(T, EVt) {
   const W = ['07-smooth-transition-whoosh.mp3', '05-airy-whoosh.mp3', sy('swish'), '08-heavy-whoosh.wav'];
   return [
     ...DIPS.map((k, i) => [W[i % W.length], C[k - 1] - 0.25, 0.16]),
-    ['07-riser-build-up.wav', 0.05, 0.1, 3.0], [sy('rumble'), 0, 0.12, 4.0], [sy('uh_oh'), E.besi, 0.1],
-    ['06-deep-cinematic-boom.wav', E.ton, 0.14], [sy('stamp'), E.ton + 0.2, 0.14], ...Array.from({length: 5}, (_, i) => ['pop-bubble-sound-effect.mp3', E.gajah - 0.2 + i * 0.12, 0.08]),
-    ...['berat', 'hambatan', 'mesin', 'angkat'].map((k) => ['04-soft-ui-pop.mp3', E[k] - 0.05, 0.16]), [sy('swish'), E.tambang, 0.14],
-    ['05-airy-whoosh.mp3', E.cepat, 0.14], ['05-airy-whoosh.mp3', E.membelokkan, 0.12], ['08-soft-success-chime.mp3', E.terdorong, 0.18],
-    [sy('puff'), E.tiup, 0.2], [sy('paper_flutter'), E.tiup + 0.2, 0.12, 0.8], [sy('tada'), E.naik, 0.12],
-    ['07-riser-build-up.wav', E.landasan - 0.2, 0.12, 4.0], [sy('rumble'), E.landasan, 0.12, 5.0], ['06-deep-cinematic-boom.wav', E.terangkat, 0.12],
-    [sy('birds'), C[9] + 0.3, 0.06, 2.0], [sy('snore'), E.pulas - 0.1, 0.12, 2.5],
-    ['pop-bubble-sound-effect.mp3', E.pernah - 0.15, 0.2], [sy('boing'), E.komentar, 0.14], ['08-soft-success-chime.mp3', E.komentar + 0.05, 0.3],
+    [sy('fly_buzz'), 0.2, 0.1, 8.5], [sy('crowd_murmur'), 0, 0.05, 3.0], [sy('uh_oh'), E.kenapa, 0.12],
+    ['02-error-denied-buzz.wav', E.mitos, 0.12], [sy('stamp'), E.mitos, 0.14],
+    [sy('fly_buzz'), C[2] + 0.2, 0.08, 4.0], ['04-soft-ui-pop.mp3', E.betina, 0.16], [sy('sparkle'), E.bunga, 0.12],
+    [sy('puff'), E.napas, 0.16], [sy('fly_buzz'), E.jejak, 0.1, 3.0],
+    [sy('footsteps_run'), E.olahraga - 0.3, 0.12, 1.0], [sy('ka_ching'), E.iklan, 0.12], [sy('fly_buzz'), E.panas, 0.08, 3.0],
+    [sy('sparkle'), E.bau, 0.12], [sy('page_flips'), E.penelitian, 0.1, 1.0],
+    [sy('chip_hurt'), E.favorit, 0.08],
+    [sy('swish'), E.lotion, 0.14], [sy('velcro'), E.lengan, 0.12], [sy('frying'), E.menguras, 0.06, 1.2], [sy('thud'), E.menutup + 0.3, 0.14], [sy('pea_tik'), E.mendaur, 0.12], ['08-soft-success-chime.mp3', E.demam, 0.14],
+    [sy('fly_buzz'), E.pindah, 0.12, 4.0], ['06-deep-cinematic-boom.wav', E.lho, 0.12], [sy('crowd_cheer'), E.lho + 0.4, 0.05, 1.2],
+    ['pop-bubble-sound-effect.mp3', E.siapa - 0.15, 0.2], [sy('boing'), E.tag, 0.14], ['08-soft-success-chime.mp3', E.tag + 0.05, 0.3],
   ];
 }
 
@@ -220,10 +222,10 @@ export const Story = ({lang, captions = true}) => {
 };
 
 const TH = {
-  id: {top: 'BESI 500 TON\nKOK BISA TERBANG? ✈️', mid: 'INI RAHASIA SAYAP!', bot: ''},
-  en: {top: 'BESI 500 TON\nKOK BISA TERBANG? ✈️', mid: 'INI RAHASIA SAYAP!', bot: ''},
+  id: {top: 'KENAPA CUMA AKU\nYANG DIGIGIT? 🦟', mid: 'BUKAN DARAH MANIS!', bot: ''},
+  en: {top: 'KENAPA CUMA AKU\nYANG DIGIGIT? 🦟', mid: 'BUKAN DARAH MANIS!', bot: ''},
 };
-const THUMB = (EVt) => ({t: 3.0, loc: 'bandara', pos: [-1.5, 2.2, 3.5], look: [0.5, 3.4, -14]});
+const THUMB = (EVt) => ({t: EVt.kenapa + 0.4, loc: 'teras', pos: [-0.2, 1.75, -1.3], look: [-0.2, 1.75, -3.0]});
 const fit = (txt, size) => { const n = Math.max(...txt.split('\n').map((l) => [...l].length)); return n > 15 ? Math.round(size * 15.5 / n) : size; };
 export const Thumb = ({lang}) => {
   const {width, height} = useVideoConfig();

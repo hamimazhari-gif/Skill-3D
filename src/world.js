@@ -1,4 +1,4 @@
-// All locations in one scene at different x offsets. Story: "Kenapa pesawat bisa terbang" (weight, four forces, the wing, the paper test, takeoff speed).
+// All locations in one scene at different x offsets. Story: "Kenapa cuma aku yang digigit nyamuk" (myth, female mosquitoes, three radars, 3M Plus).
 import * as THREE from 'three';
 import {toon, box, cyl, ball, cone, at, sign, paintTex, pop, smooth, canvas, texFrom, INK} from './kit';
 import {makeChar, setCharDesign} from './char';
@@ -6,33 +6,38 @@ import * as P from './props';
 import * as FX from './vfx';
 import {LOOK_PRESETS, MOODS} from './lighting';
 
-export const LOC = {kabin: 0, bandara: 40, lab: 100, rumah: 140};
+export const LOC = {teras: 0, lab: 40, mandi: 80};
 
 export {LOOK_PRESETS, MOODS} from './lighting';
 
-// Cast. Design: 'breeze' (new for this video; round no-sleep face, tuft hair, thick brows).
-export const CHAR_DESIGN = 'breeze';
+// Cast. Design: 'sprout' (new for this video; round no-sleep face, side hair, thin brows).
+export const CHAR_DESIGN = 'sprout';
+const RAKA = {outfit: 'tshirt', jacket: '#f2a93a', print: '#fff3df', print2: '#d8413a', lower: '#3a4050', tie: '#f2a93a', hair: '#2b2326', hairStyle: 'side', hat: 'none'};
 const CAST = {
-  emak: {hairStyle: 'hijab', hijab: '#e8737a', brooch: '#e8c35a', hat: 'none', hair: '#3a2a26', outfit: 'batik', jacket: '#7a5aa8', print: '#f2d24a', print2: '#3a2a4a', lower: '#7a5aa8', tie: '#7a5aa8', round: true},
-  anak: {outfit: 'tshirt', jacket: '#3f8ad8', print: '#fff3df', print2: '#f2d24a', lower: '#3a3a48', tie: '#3f8ad8', hair: '#2b2326', hairStyle: 'tuft', hat: 'none'},
+  raka: RAKA,
+  rakaHot: {...RAKA, jacket: '#ff5a2a', lower: '#ffb02a', print: '#fff06a', print2: '#ff2a2a', tie: '#ff5a2a', hair: '#d8312a'},
+  rakaL: {...RAKA, outfit: 'hoodie', jacket: '#3f8a6a', hood: '#2f7a5a', tie: '#3f8a6a'},
+  dodi: {outfit: 'shirt', jacket: '#7fb0d8', tie: '#3a5a8a', lower: '#3a3a48', pocket: '#6a9ac4', hair: '#2b2326', hairStyle: 'fringe', hat: 'none', glasses: true},
+  sari: {hairStyle: 'hijab', hijab: '#3fb06a', brooch: '#e8c35a', hat: 'none', hair: '#3a2a26', outfit: 'tshirt', jacket: '#e0809a', print: '#fff3df', print2: '#7a5aa8', lower: '#3a4050', tie: '#e0809a'},
+  bimo: {outfit: 'hoodie', jacket: '#7a5aa8', hood: '#6a4a98', lower: '#3a3a48', tie: '#7a5aa8', hair: '#2b2326', hairStyle: 'tuft', hat: 'none'},
+  nenek: {hairStyle: 'bun', hair: '#e8e4dc', hat: 'none', outfit: 'batik', jacket: '#8a4a6a', print: '#f2d24a', print2: '#3a2a3a', lower: '#5a4a5a', tie: '#8a4a6a', round: true, glasses: true},
 };
 
 const studio = {...LOOK_PRESETS.interiorCool, keyI: 1.9, hemiI: 0.95, fog: '#141824', grade: {sat: 1.05, contrast: 1.08, tintAmt: 0, vignette: 0.5}};
-const cabinL = {...LOOK_PRESETS.interiorWarm, keyI: 2.2, hemiI: 1.3};
+const nightL = {...LOOK_PRESETS.night, keyI: 1.6, hemiI: 1.0};
 export const LOOK = {
-  kabin: {keys: [{at: 0, ...cabinL, ...MOODS.tense}, {at: 'cut10', ...cabinL, ...MOODS.joyful}]},
-  bandara: {...LOOK_PRESETS.day, near: 60, far: 260},
+  teras: {...nightL},
   lab: {...studio},
-  rumah: {...LOOK_PRESETS.interiorWarm, keyI: 2.4, hemiI: 1.3},
+  mandi: {...LOOK_PRESETS.interiorCool, keyI: 2.3, hemiI: 1.3},
 };
 
 const under = (g, color, size = 40) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), toon(paintTex(color, {seed: 3}))); m.rotation.x = -Math.PI / 2; m.position.y = -0.05; g.add(m); };
 
 export function storyFx(T, EVt) {
   return {
-    flashes: [{t: EVt.besi, dur: 0.3, color: '#ffffff', strength: 0.25}, {t: EVt.ton, dur: 0.3, color: '#ffe9b0', strength: 0.3}, {t: EVt.angkat, dur: 0.35, color: '#bfe4ff', strength: 0.35},
-      {t: EVt.terdorong, dur: 0.35, color: '#bfe4ff', strength: 0.35}, {t: EVt.naik, dur: 0.3, color: '#ffe9b0', strength: 0.3}, {t: EVt.terangkat, dur: 0.35, color: '#ffffff', strength: 0.35}, {t: EVt.komentar, dur: 0.35, color: '#ffe9b0', strength: 0.4}],
-    shakes: [{t: EVt.ampun, dur: 0.6, amp: 0.015}, {t: EVt.ton, dur: 0.35, amp: 0.02}, {t: EVt.landasan, dur: 2.5, amp: 0.008}],
+    flashes: [{t: EVt.mitos, dur: 0.35, color: '#ff8a7a', strength: 0.35}, {t: EVt.betina, dur: 0.3, color: '#ffe9b0', strength: 0.25}, {t: EVt.iklan, dur: 0.3, color: '#ffe9b0', strength: 0.3},
+      {t: EVt.favorit, dur: 0.3, color: '#ffffff', strength: 0.25}, {t: EVt.lho, dur: 0.35, color: '#ff8a7a', strength: 0.35}, {t: EVt.tag, dur: 0.35, color: '#ffe9b0', strength: 0.4}],
+    shakes: [{t: EVt.kenapa, dur: 0.4, amp: 0.012}, {t: EVt.lho, dur: 0.4, amp: 0.015}],
   };
 }
 
@@ -76,85 +81,96 @@ export function buildWorld(lang, T, EVt, L) {
 
 
   const label = (g, txt, x, y, z, t0, t1, o = {}) => popSign(g, sign(txt, o.w || 1.3, o.h || 0.32, {bg: o.bg || '#fff3df', fg: o.fg || '#351f22', frame: o.frame || '#351f22', ...(o.sub ? {sub: o.sub} : {})}), x, y, z, t0, t1, o.vis);
+  // a swarm of mosquitoes circling a moving target {x, y, z} (target(t) returns [x, y, z] or null to hide)
+  const swarm = (g, n, s, target, seed = 1) => Array.from({length: n}, (_, i) => { const m = P.mosquito(); m.group.scale.setScalar(s); g.add(m.group);
+    const r0 = 0.25 + ((i * 37 + seed) % 10) * 0.035, ph = i * 2.3 + seed, sp = 3 + (i % 4) * 0.7;
+    updaters.push((t) => { const tg = target(t); m.group.visible = !!tg; if (!tg) return; const a = t * sp + ph; m.group.position.set(tg[0] + Math.cos(a) * r0, tg[1] + Math.sin(a * 1.7) * 0.18, tg[2] + Math.sin(a) * r0 * 0.7); m.group.rotation.y = -a; m.flap(t); }); return m; });
 
-  // ---------- the cabin: Emak prays at the window (1), asleep above the clouds (10-12) ----------
+  // ---------- the terrace at night: only Raka gets bitten (1-2), destined (7), the swarm moves to Dodi (9-10), the question (11-12) ----------
   {
-    const g = addLoc('kabin');
+    const g = addLoc('teras');
     under(g, '#2a2228');
-    g.add(P.room(5, 2.6, 5, {wall: '#e8e4dc', floor: '#6a6a7a', wain: '#9aa8b4', tiles: true}));
-    const win = sign('', 0.6, 0.85, {bg: '#9cc6e6', frame: '#c9ccd0', wear: false}); at(win, 0.9, 1.3, -3.86); g.add(win);
-    const sky = new THREE.Group(); win.add(sky);
-    const rw = box(0.56, 0.2, 0.01, '#5a5a62', {hull: 0}); at(rw, 0, -0.3, 0.04); win.add(rw);
-    const cl = [0, 1, 2].map((i) => { const c = P.cloud(0.08, 3 + i); at(c, -0.2 + i * 0.2, -0.25, 0.05); win.add(c); return c; });
-    updaters.push((t) => { const up = t > cut(10); rw.visible = !up; rw.position.y = -0.3 - smooth(t / 3.5) * 0.4; cl.forEach((c, i) => { c.visible = up; c.position.x = -0.25 + ((t * 0.08 + i * 0.25) % 0.55); }); });
-    for (const x of [-0.9, 0.2]) { const seat = box(0.8, 0.5, 0.7, toon('#3f5f8a', {paint: {seed: 1411}})); at(seat, x, 0, -3.1); g.add(seat); const back = box(0.8, 1.1, 0.18, toon('#3f5f8a', {paint: {seed: 1412}})); at(back, x, 0.4, -3.5); g.add(back); }
-    const emak = ch('emak', {seed: 1}, g, 0.25, -2.55, 0.15, 0);
-    emak.act([{t: 0, pose: 'beg', expr: 'scream'}, {t: E('besi'), pose: 'beg', expr: 'grimace'}, {t: E('terbang0'), pose: 'beg', expr: 'cry'},
-      {t: cut(10), pose: 'beg', expr: 'worried'}, {t: E('sepuluh'), pose: 'hold', expr: 'sleep'}, {t: E('pulas'), pose: 'hold', expr: 'sleep'}, {t: cut(11), pose: 'hold', expr: 'sleep'}]);
-    emak.act([{t: 0, action: 'tremble', dur: 3.8}, {t: cut(10), action: 'tremble', dur: 1.2}]);
-    speak(emak, 0, [[0, 'scream', 'beg'], [0.4, 'grimace', 'beg']]);
-    const bag = P.shopBag('#f2a93a'); bag.scale.setScalar(0.8); held(emak, bag, {y: -0.35, z: 0.2}); showWhen(bag, (t) => t > E('sepuluh') - 0.3);
-    const zz = sign('Zzz', 0.4, 0.2, {bg: '#2b2b33', fg: '#fbf6ea', frame: '#fbf6ea'}); popSign(g, zz, 0.6, 1.95, -2.9, E('pulas') - 0.1, 1e9);
-    label(g, L.question, -0.2, 2.25, -2.8, E('pernah') - 0.1, 1e9, {w: 2.0, h: 0.32, fg: '#8a2a36', frame: '#8a2a36', vis: (t) => t >= cut(11)});
-    label(g, L.comment, -0.2, 1.9, -2.75, E('komentar') - 0.1, 1e9, {w: 1.6, h: 0.3, bg: '#e0626e', fg: '#fff3df', frame: '#8a2a36', vis: (t) => t >= cut(11)});
-    fx(g, FX.confetti([-0.2, 2.4, -2.6], E('komentar') + 0.05, {seed: 21}), (t) => t >= cut(12));
+    const floor = box(10, 0.1, 6, toon('#a8784a', {paint: {planks: 10, seed: 1501}}), {edges: false}); at(floor, 0, -0.1, -3); g.add(floor);
+    const wall = box(10, 3.2, 0.2, toon('#e8d8b8', {paint: {seed: 1502}})); at(wall, 0, 0, -5.4); g.add(wall);
+    const lamp = P.glowSprite('#ffe2a0', 1.4); at(lamp, 0, 2.7, -5.0); g.add(lamp); const bulb = ball(0.08, new THREE.MeshBasicMaterial({color: '#fff6c8'}), {hull: 0}); at(bulb, 0, 2.7, -5.1); g.add(bulb);
+    const fl = FX.fireLight([0, 2.4, -3.8], {intensity: 2.0, dist: 6}); g.add(fl.obj); updaters.push((t) => fl.update(t));
+    const tbl = box(1.6, 0.45, 0.8, toon('#7a5236', {paint: {planks: 3, seed: 1503}})); at(tbl, 0, 0, -3.6); g.add(tbl);
+    const raka = ch('raka', {seed: 1}, g, -0.2, -3.0, 0);
+    const pals = [['dodi', 1.0, -3.0, -0.2], ['sari', -1.4, -3.1, 0.25], ['bimo', 2.0, -3.3, -0.35]].map(([k, x, z, y], i) => { const c = ch(k, {seed: 2 + i}, g, x, z, y); return c; });
+    const [dodi, sari, bimo] = pals;
+    const nenek = ch('nenek', {seed: 6}, g, -2.4, -3.5, 0.4); showWhen(nenek.group, (t) => inShots(t, 2) || inShots(t, 1));
+    nenek.act([{t: 0, pose: 'idle', expr: 'happy'}, {t: E('darahmu') - 0.1, pose: 'point', expr: 'smug'}, {t: E('mitos'), pose: 'idle', expr: 'confused'}]); speak(nenek, 3, [[0, 'smug', 'point']]);
+    const rakaVis = (t) => !inShots(t, 8);
+    showWhen(raka.group, rakaVis);
+    raka.act([{t: 0, pose: 'idle', expr: 'happy'}, {t: E('digigit') - 0.1, pose: 'headHold', expr: 'grimace'}, {t: E('kenapa') - 0.05, pose: 'armsUp', expr: 'cry'}, {t: E('darahmu'), pose: 'headHold', expr: 'confused'},
+      {t: cut(7), pose: 'shrug', expr: 'sad'}, {t: E('favorit'), pose: 'facepalm', expr: 'cry'}, {t: cut(9), pose: 'cheer', expr: 'cheesy'}, {t: E('lho'), pose: 'hips', expr: 'smug'}, {t: cut(11), pose: 'point', expr: 'cheesy'}]);
+    raka.act([{t: E('digigit'), action: 'tremble', dur: 8}, {t: cut(7), action: 'tremble', dur: 3}]);
+    speak(raka, 2, [[0, 'cry', 'armsUp']]); speak(raka, 22, [[0, 'sad', 'shrug'], [0.5, 'cry', 'facepalm']]);
+    const lotion = cyl(0.05, 0.05, 0.18, '#7fd0a0', {hull: 0.006}); held(raka, lotion, {hand: 0, y: 0.0, z: 0.08}); showWhen(lotion, (t) => t > cut(9));
+    dodi.act([{t: 0, pose: 'idle', expr: 'happy'}, {t: E('digigit'), pose: 'drink', expr: 'smug'}, {t: E('pindah'), pose: 'idle', expr: 'surprised'}, {t: E('lho') - 0.1, pose: 'headHold', expr: 'scream'}, {t: cut(11), pose: 'headHold', expr: 'grimace'}]);
+    dodi.act([{t: E('lho'), action: 'tremble', dur: 6}]); speak(dodi, 27, [[0, 'scream', 'headHold']]);
+    sari.act([{t: 0, pose: 'idle', expr: 'laugh'}, {t: E('lho'), pose: 'facepalm', expr: 'laugh'}]); bimo.act([{t: 0, pose: 'hips', expr: 'happy'}, {t: E('lho'), pose: 'point', expr: 'toothy'}]);
+    const mv = (t) => smooth((t - E('pindah') + 0.3) / 1.4);
+    swarm(g, 10, 0.18, (t) => (inShots(t, 8) ? null : [-0.2 + 1.2 * mv(t), 1.9, -2.9]));
+    const X = new THREE.Group(); for (const r of [0.8, -0.8]) { const b = box(1.4, 0.18, 0.05, new THREE.MeshBasicMaterial({color: '#d8312a'}), {hull: 0}); b.rotation.z = r; X.add(b); } g.add(X);
+    updaters.push((t) => { X.visible = inShots(t, 2) && t > E('mitos') - 0.1; X.scale.setScalar(pop(t, E('mitos') - 0.1, 0.3)); at(X, -2.4, 2.5, -3.2); });
+    label(g, L.question, 0.2, 2.75, -2.7, E('siapa') - 0.1, 1e9, {w: 2.4, h: 0.38, fg: '#8a2a36', frame: '#8a2a36', vis: (t) => t >= cut(11)});
+    label(g, L.comment, 0.2, 2.33, -2.65, E('tag') - 0.1, 1e9, {w: 1.5, h: 0.32, bg: '#e0626e', fg: '#fff3df', frame: '#8a2a36', vis: (t) => t >= cut(11)});
+    fx(g, FX.confetti([0.2, 3.0, -2.6], E('tag'), {seed: 21}), (t) => t >= cut(12));
   }
 
-  // ---------- the airport: takeoff (1), the scale and the elephants (2), four forces (4), takeoff run (8-9) ----------
-  {
-    const g = addLoc('bandara');
-    under(g, '#8fae6a', 400);
-    const grass = box(300, 0.03, 120, toon('#8fae6a', {paint: {seed: 1421, stains: 20}}), {edges: false}); at(grass, 0, -0.03, -30); g.add(grass);
-    const runway = box(240, 0.04, 8, toon('#4a4a52', {paint: {seed: 1422, stripes: {n: 60, color: '#f3efe6'}}}), {edges: false}); at(runway, 60, 0, -14); g.add(runway);
-    const plane = P.airliner(); g.add(plane);
-    const px = (t) => { if (t < cut(2)) return -6 + 8 * smooth(t / cut(2)); if (inShots(t, 8) || inShots(t, 9)) return -10 + 80 * Math.pow(smooth((t - cut(8)) / (cut(10) - cut(8))), 1.4); return 0; };
-    const py = (t) => { if (t < cut(2)) return 1.0 + 3.0 * smooth((t - 0.8) / 3.0); if (inShots(t, 8) || inShots(t, 9)) return 1.0 + 6 * smooth((t - E('terangkat')) / 3.0); if (inShots(t, 2)) return 1.9; if (inShots(t, 4)) return 2.6; return 1.0; };
-    updaters.push((t) => { plane.visible = !inShots(t, 4) || true; at(plane, px(t), py(t), -14, 0, 0, (t < cut(2) ? 0.12 : 0) + (t > E('terangkat') && (inShots(t, 8) || inShots(t, 9)) ? 0.15 : 0)); });
-    // the scale and elephants (2)
-    const sc = P.bigScale(12); sc.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.geometry.type === 'BoxGeometry' && m.scale.x === 1 && !m.material.side) {} }); const plat = box(12.4, 0.9, 4.4, toon('#f2c23a', {paint: {seed: 1402}}), {hull: 0.02}); sc.add(plat); at(sc, 0, 0, -14); g.add(sc); showWhen(sc, (t) => inShots(t, 2)); updaters.push((t) => { sc.userData.needle.rotation.z = -2.5 * smooth((t - E('ton') + 0.3) / 0.8); });
-    label(g, L.ton, 2, 5.2, -12, E('ton') - 0.1, cut(3), {w: 3.0, h: 0.9, bg: '#f2d24a', vis: (t) => inShots(t, 2)});
-    const herd = []; for (let i = 0; i < 30; i++) { const e = P.elephant(1.3); at(e, 8 + (i % 6) * 2.0, 0, -9 - Math.floor(i / 6) * 2.2, -0.3); g.add(e); herd.push(e); }
-    updaters.push((t) => herd.forEach((e, i) => { const t0 = E('gajah') - 0.3 + i * 0.03; e.visible = inShots(t, 2) && t > t0; e.scale.setScalar(1.3 * pop(t, t0, 0.3)); }));
-    // four forces (4): arrows around the plane
-    const forces = [['angkat', L.lift, 0, 5.5, Math.PI / 2 * 0, '#3fb06a', [0, 1]], ['berat', L.weight, 0, -3.5, Math.PI, '#d8312a', [0, -1]], ['mesin', L.thrust, 7.5, 1.0, -Math.PI / 2, '#3f7fc8', [1, 0]], ['hambatan', L.drag, -7.5, 1.0, Math.PI / 2, '#f2a93a', [-1, 0]]];
-    forces.forEach(([k, lb, x, y, rz, col]) => { const a = P.arrow(x ? 3 : 1.7, col, 0.25); g.add(a); updaters.push((t) => { a.visible = inShots(t, 4) && t > E(k) - 0.1; const tug = Math.sin(t * 6) * 0.15; at(a, x * 0.55 + (x ? Math.sign(x) * tug : 0), (y > 2 ? 3.4 : y < 0 ? 1.8 : 2.6) + (x ? 0 : Math.sign(y) * tug), -12.5, 0, 0, rz); a.scale.setScalar(pop(t, E(k) - 0.1, 0.35)); });
-      label(g, lb, x * 0.75, y > 2 ? 5.6 : y < 0 ? 0.6 : 3.6, -12.4, E(k) - 0.05, cut(5), {w: 2.2, h: 0.7, bg: col, fg: '#fff3df', frame: '#351f22', vis: (t) => inShots(t, 4)}); });
-    // the takeoff run (8-9)
-    const speeds = ['0', '80', '160', '250', '300'];
-    speeds.forEach((v, i) => { const b = P.digitalBoard(v + ' KM/JAM', 3.6, 1.0, {color: '#5aff8a'}); g.add(b); const span = (E('terangkat') - E('landasan')) / speeds.length; const t0 = E('landasan') + i * span;
-      updaters.push((t) => { b.visible = (inShots(t, 8) || inShots(t, 9)) && t >= t0 && (i === speeds.length - 1 || t < t0 + span); at(b, px(t) + 1, 4.8, -10); }); });
-    fx(g, FX.dust([0, 0.1, -14], E('landasan'), {n: 14}), (t) => inShots(t, 8));
-    for (let i = 0; i < 6; i++) { const c = P.cloud(2.0, 10 + i); at(c, -20 + i * 18, 24 + (i % 2) * 4, -60); g.add(c); }
-  }
-
-  // ---------- the lab: the wing cross-section (5-6) ----------
+  // ---------- the lab: female vs male (3), the CO2 trail (4), the thermal camera (5), skin smell (6) ----------
   {
     const g = addLoc('lab');
     under(g, '#14161c');
-    const fl0 = box(30, 0.04, 14, toon('#262a36', {paint: {seed: 1431}}), {edges: false}); at(fl0, 0, -0.03, -3); g.add(fl0);
-    const wall = box(30, 9, 0.2, toon('#1e2840', {paint: {seed: 1432}}), {edges: false}); at(wall, 0, 0, -6.2); g.add(wall);
-    const af = P.airfoil(3); at(af, 0, 1.6, -3.6, 0, 0, 0.12); g.add(af);
-    updaters.push((t) => { af.rotation.z = 0.05 + 0.1 * smooth((t - E('miring')) / 0.6); af.position.y = 1.6 + 0.4 * smooth((t - E('terdorong')) / 0.8); });
-    const streams = []; for (let k = 0; k < 7; k++) { const above = k < 4; const m = new THREE.MeshBasicMaterial({color: above ? '#7fc4e8' : '#bfd8f0'}); const s = []; for (let i = 0; i < 5; i++) { const d = ball(0.06, m, {hull: 0}); g.add(d); s.push(d); } streams.push([s, above, k]); }
-    updaters.push((t) => streams.forEach(([s, above, k]) => s.forEach((d, i) => { const sp = above ? 2.2 : 1.1; const u = ((t * sp * 0.25 + i / 5) % 1); const x = -2.6 + u * 5.2; const rel = (x + 1.5) / 3;
-      const bump = rel > 0 && rel < 1 ? 0.45 * 4 * rel * (1 - rel) : 0; const y = above ? 1.75 + (k * 0.22) + bump * (1 - k * 0.2) : 1.35 - ((k - 4) * 0.2) - (x > 1.2 ? (x - 1.2) * 0.35 : 0);
-      d.visible = inShots(t, 5) || inShots(t, 6); d.position.set(x, y + (af.position.y - 1.6), -3.5); })));
-    label(g, L.fast, 0, 3.2, -3.4, E('cepat') - 0.1, cut(6), {w: 2.6, h: 0.42, bg: '#7fc4e8'});
-    label(g, L.slow, 0, 0.55, -3.3, E('tinggi') - 0.1, cut(6), {w: 2.0, h: 0.42, bg: '#bfd8f0'});
-    const dn = P.arrow(1.2, '#3f7fc8', 0.1); g.add(dn); updaters.push((t) => { dn.visible = inShots(t, 5) && t > E('membelokkan') - 0.1; at(dn, 1.9, 1.3, -3.4, 0, 0, Math.PI + 0.5); });
-    const upA = P.arrow(1.6, '#3fb06a', 0.16); g.add(upA); updaters.push((t) => { upA.visible = inShots(t, 6) && t > E('terdorong') - 0.1; upA.scale.setScalar(pop(t, E('terdorong') - 0.1, 0.35)); at(upA, 0, 2.3 + af.position.y - 1.6, -3.4); });
+    const fl0 = box(70, 0.04, 14, toon('#262a36', {paint: {seed: 1511}}), {edges: false}); at(fl0, 15, -0.03, -3); g.add(fl0);
+    const wall = box(70, 9, 0.2, toon('#1e2840', {paint: {seed: 1512}}), {edges: false}); at(wall, 15, 0, -6.2); g.add(wall);
+    // 3: a flower and a relaxed male mosquito, a female in commando gear
+    const st = cyl(0.04, 0.04, 1.2, '#4f8a4a', {hull: 0.006}); at(st, 1.3, 0, -3.4); g.add(st);
+    for (let i = 0; i < 6; i++) { const p = ball(0.16, '#e8737a', {sy: 0.4, hull: 0.008}); at(p, 1.3 + Math.cos(i) * 0.18, 1.22, -3.4 + Math.sin(i) * 0.18); g.add(p); } const ctr = ball(0.1, '#f2d24a', {hull: 0.006}); at(ctr, 1.3, 1.27, -3.4); g.add(ctr);
+    const male = P.mosquito(); male.group.scale.setScalar(1.1); g.add(male.group); updaters.push((t) => { at(male.group, 1.3, 1.5 + Math.sin(t * 2) * 0.03, -3.2, -0.6); male.flap(t); });
+    const fem = P.mosquito(); fem.group.scale.setScalar(1.5); g.add(fem.group); const band = cyl(0.075, 0.075, 0.05, '#d8312a', {hull: 0}); band.rotation.x = Math.PI / 2; band.position.set(0, 0.05, 0.38); fem.group.add(band);
+    updaters.push((t) => { at(fem.group, -1.0, 1.6 + Math.sin(t * 3) * 0.05, -3.2, 0.5); fem.flap(t); });
+    label(g, L.betina, -1.0, 2.5, -3.2, E('betina') - 0.1, cut(4), {w: 1.2, h: 0.36, bg: '#e8737a', fg: '#fff3df', frame: '#8a2a36'});
+    label(g, L.jantan, 1.3, 2.5, -3.2, E('jantan') - 0.1, cut(4), {w: 1.2, h: 0.36, bg: '#7fc4e8'});
+    const egg = [0, 1, 2].map((i) => { const e = ball(0.06, '#fbf6ea', {sy: 1.3, hull: 0.004}); g.add(e); updaters.push((t) => { e.visible = t > E('telur') - 0.1 && inShots(t, 3); at(e, -1.2 + i * 0.15, 0.9, -3.1); }); return e; });
+    // 4: Raka breathes out a coloured trail; mosquitoes from far away follow it
+    const BX = 10;
+    const r4 = ch('raka', {seed: 7}, g, BX - 1.2, -3.0, 0.4); r4.act([{t: 0, pose: 'idle', expr: 'neutral'}, {t: E('karbon'), pose: 'idle', expr: 'surprised'}]);
+    fx(g, FX.smoke([BX - 0.9, 1.95, -2.8], E('napas'), {n: 40, every: 0.1, life: 3.0, size: 0.25, grow: 2.2, rise: 0.1, drift: 0.8, color: '#9ad0ff', opacity: 0.6}), (t) => inShots(t, 4));
+    label(g, L.co2, BX + 0.2, 2.5, -3.0, E('karbon') - 0.1, cut(5), {w: 0.8, h: 0.4, bg: '#9ad0ff'});
+    const far = (t) => smooth((t - E('jejak')) / 2.5);
+    swarm(g, 6, 0.2, (t) => (inShots(t, 4) ? [BX + 3.0 - 3.4 * far(t), 1.9, -3.0] : null), 5);
+    // 5: thermal camera — dark room, Raka glows red after exercise; the billboard
+    const TX = 20;
+    const r5 = ch('rakaHot', {seed: 8}, g, TX, -3.0, 0); r5.act([{t: 0, pose: 'cheer', expr: 'happy'}, {t: E('iklan'), pose: 'hips', expr: 'nervous'}]); r5.act([{t: E('olahraga'), action: 'jump', dur: 0.5}]);
+    const hg = P.glowSprite('#ff5a2a', 2.6); at(hg, TX, 1.4, -3.2); g.add(hg);
+    fx(g, FX.fall([TX, -3.0, 0.8, 0.4], {n: 30, h: 1.4, speed: 0.6, color: '#bfe4ff', size: 0.05, from: E('olahraga'), to: cut(6)}));
+    const bb = sign(L.makan, 1.8, 0.5, {bg: '#d8312a', fg: '#fff3df', frame: '#f2d24a'}); popSign(g, bb, TX, 2.55, -3.0, E('iklan') - 0.1, cut(6));
+    swarm(g, 8, 0.2, (t) => (inShots(t, 5) && t > E('panas') ? [TX + 2.5 * (1 - smooth((t - E('panas')) / 2)), 1.9, -2.8] : null), 9);
+    // 6: skin smell — green wavy aroma, a mosquito holds a menu
+    const SX = 30;
+    const r6 = ch('raka', {seed: 9}, g, SX - 0.6, -3.0, 0.3); r6.act([{t: 0, pose: 'idle', expr: 'confused'}, {t: E('menarik'), pose: 'shrug', expr: 'nervous'}]);
+    fx(g, FX.smoke([SX - 0.6, 1.2, -2.9], E('bau'), {n: 40, every: 0.1, life: 2.5, size: 0.18, grow: 2, rise: 0.6, drift: 0.5, color: '#9ad04a', opacity: 0.45}), (t) => inShots(t, 6));
+    const chef = P.mosquito(); chef.group.scale.setScalar(1.2); g.add(chef.group); updaters.push((t) => { at(chef.group, SX + 0.7, 1.8 + Math.sin(t * 3) * 0.05, -3.0, -0.6); chef.flap(t); });
+    const menu = sign(L.menu, 1.3, 0.5, {bg: '#fbf6ea', fg: '#351f22', frame: '#8a5a3a'}); popSign(g, menu, SX + 0.1, 2.5, -2.9, E('penelitian') - 0.1, cut(7));
+    const bac = Array.from({length: 8}, (_, i) => { const b = ball(0.05, ['#7fd0a0', '#9ad04a'][i % 2], {sx: 1.6, hull: 0.004}); g.add(b); updaters.push((t) => { b.visible = inShots(t, 6) && t > E('bakteri') - 0.2; at(b, SX - 0.9 + (i % 4) * 0.2, 1.0 + Math.floor(i / 4) * 0.3 + Math.sin(t * 2 + i) * 0.03, -2.7, t + i); }); return b; });
   }
 
-  // ---------- the paper test at home (7) ----------
+  // ---------- the bathroom: lotion, long sleeves, 3M Plus (8) ----------
   {
-    const g = addLoc('rumah');
+    const g = addLoc('mandi');
     under(g, '#2a2228');
-    g.add(P.room(7, 3, 6, {wall: '#f0e0c8', floor: '#a8784a', wain: '#7fb0c8'}));
-    const anak = ch('anak', {seed: 2}, g, 0, -3.0, 0);
-    anak.act([{t: 0, pose: 'present', expr: 'happy'}, {t: E('kertas') - 0.1, pose: 'hold', expr: 'thinking'}, {t: E('tiup') - 0.05, pose: 'hold', expr: 'surprised'}, {t: E('naik'), pose: 'hold', expr: 'excited'}]);
-    const paper = box(0.18, 0.005, 0.32, '#fbfbf8', {hull: 0.003}); g.add(paper);
-    updaters.push((t) => { const lift = smooth((t - E('tiup') - 0.2) / 0.6); const flutter = t > E('tiup') ? Math.sin(t * 20) * 0.04 : 0; at(paper, 0.0, 1.43, -2.72 + 0.16, 0, -1.1 + 1.0 * lift + flutter); paper.visible = inShots(t, 7); });
-    const puff = FX.smoke([0, 1.55, -2.65], E('tiup'), {n: 10, every: 0.06, life: 0.6, size: 0.08, grow: 2, rise: 0, drift: 0.6, color: '#dff4ff', opacity: 0.6}); fx(g, puff, (t) => inShots(t, 7));
+    g.add(P.room(6, 3, 5, {wall: '#cfe4ee', floor: '#9ab0bc', wain: '#7fb0c8', tiles: true}));
+    const tub = box(1.6, 0.9, 0.9, toon('#e8eef4', {paint: {seed: 1521}})); at(tub, 1.5, 0, -3.6); g.add(tub);
+    const water = box(1.45, 0.02, 0.75, new THREE.MeshBasicMaterial({color: '#7fc4e8'}), {hull: 0}); g.add(water); updaters.push((t) => { const u = smooth((t - E('menguras')) / 1.0); water.visible = u < 0.98; at(water, 1.5, 0.85 - u * 0.7, -3.6); });
+    const lid = box(1.7, 0.06, 1.0, '#3f7fc8', {hull: 0.006}); g.add(lid); updaters.push((t) => { const u = smooth((t - E('menutup')) / 0.6); at(lid, 1.5 + (1 - u) * 1.5, 0.92 + (1 - u) * 0.6, -3.6, 0, 0, (1 - u) * 1.2); });
+    const bottles = [0, 1, 2].map((i) => { const b = cyl(0.07, 0.07, 0.3, '#9ad04a', {hull: 0.005}); g.add(b); updaters.push((t) => { const u = smooth((t - E('mendaur') - i * 0.15) / 0.6); at(b, -1.9 + i * 0.18, 0.4 * (1 - u) + 0.0, -3.4 + u * 0.1); }); return b; });
+    const bin = cyl(0.25, 0.22, 0.5, '#3fb06a', {hull: 0.008}); at(bin, -1.7, 0, -3.5); g.add(bin);
+    const rl = ch('rakaL', {seed: 10}, g, -0.2, -2.9, 0.1);
+    rl.act([{t: 0, pose: 'idle', expr: 'happy'}, {t: E('lotion'), pose: 'drink', expr: 'proud'}, {t: E('lengan'), pose: 'flex', expr: 'determined'}, {t: E('menguras'), pose: 'point', expr: 'happy'}, {t: E('demam'), pose: 'cheer', expr: 'cheesy'}]);
+    const lo = cyl(0.05, 0.05, 0.18, '#7fd0a0', {hull: 0.006}); held(rl, lo, {y: 0.0, z: 0.08});
+    [[L.guras, 'menguras'], [L.tutup, 'menutup'], [L.daur, 'mendaur']].forEach(([tx, k], i) => label(g, '✓ ' + tx, 0.25, 2.65 - i * 0.36, -2.8, E(k) - 0.1, cut(9), {w: 1.5, bg: '#fbfbf8', fg: '#1f6a3a'}));
   }
 
   return {world, chars, locGroups, update(t, camPos) {

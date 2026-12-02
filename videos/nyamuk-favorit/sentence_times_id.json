@@ -1,0 +1,571 @@
+{
+ "duration": 107.72,
+ "sentences": [
+  {
+   "shot": 1,
+   "text": "Kamu pasti pernah mengalaminya.",
+   "start": 0.0,
+   "end": 1.28,
+   "pred": 1.99,
+   "voiced": [
+    [
+     0.0,
+     1.26
+    ]
+   ]
+  },
+  {
+   "shot": 1,
+   "text": "Duduk ramai-ramai bareng teman... tapi cuma kamu yang digigit nyamuk.",
+   "start": 1.94,
+   "end": 5.3,
+   "pred": 4.05,
+   "voiced": [
+    [
+     1.94,
+     3.34
+    ],
+    [
+     3.66,
+     4.14
+    ],
+    [
+     4.26,
+     5.28
+    ]
+   ]
+  },
+  {
+   "shot": 1,
+   "text": "\"Kenapa sih, cuma aku?!\"",
+   "start": 6.16,
+   "end": 7.94,
+   "pred": 1.62,
+   "voiced": [
+    [
+     6.16,
+     6.76
+    ],
+    [
+     7.18,
+     7.54
+    ],
+    [
+     7.7,
+     7.94
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "\"Darahmu manis, Nak.\"",
+   "start": 9.24,
+   "end": 10.32,
+   "pred": 1.55,
+   "voiced": [
+    [
+     9.24,
+     10.3
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Tapi itu mitos.",
+   "start": 11.42,
+   "end": 12.0,
+   "pred": 0.88,
+   "voiced": [
+    [
+     11.42,
+     12.0
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Nyamuk nggak bisa merasakan darah yang manis atau tawar.",
+   "start": 12.26,
+   "end": 16.04,
+   "pred": 3.46,
+   "voiced": [
+    [
+     12.26,
+     12.44
+    ],
+    [
+     12.54,
+     13.04
+    ],
+    [
+     13.4,
+     16.02
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Jadi, apa alasan sebenarnya?",
+   "start": 16.5,
+   "end": 17.88,
+   "pred": 2.14,
+   "voiced": [
+    [
+     16.5,
+     16.9
+    ],
+    [
+     17.04,
+     17.88
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Pertama, kamu perlu tahu... yang menggigit itu cuma nyamuk betina.",
+   "start": 19.06,
+   "end": 23.18,
+   "pred": 4.27,
+   "voiced": [
+    [
+     19.06,
+     19.4
+    ],
+    [
+     20.0,
+     20.62
+    ],
+    [
+     21.06,
+     22.04
+    ],
+    [
+     22.16,
+     23.16
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Mereka butuh protein dari darah untuk menghasilkan telur.",
+   "start": 23.74,
+   "end": 26.2,
+   "pred": 3.61,
+   "voiced": [
+    [
+     23.74,
+     26.2
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Sedangkan nyamuk jantan? Cuma minum sari bunga.",
+   "start": 26.64,
+   "end": 29.38,
+   "pred": 2.87,
+   "voiced": [
+    [
+     26.64,
+     27.26
+    ],
+    [
+     27.34,
+     28.0
+    ],
+    [
+     28.34,
+     29.38
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Santai banget hidupnya.",
+   "start": 29.72,
+   "end": 30.88,
+   "pred": 1.47,
+   "voiced": [
+    [
+     29.72,
+     30.88
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Untuk mencari mangsa, nyamuk betina punya tiga radar.",
+   "start": 31.94,
+   "end": 34.6,
+   "pred": 3.68,
+   "voiced": [
+    [
+     31.94,
+     32.9
+    ],
+    [
+     33.08,
+     33.9
+    ],
+    [
+     33.98,
+     34.6
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Radar pertama: napas.",
+   "start": 35.5,
+   "end": 36.26,
+   "pred": 1.25,
+   "voiced": [
+    [
+     35.5,
+     36.24
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Setiap kita bernapas, kita mengeluarkan karbon dioksida.",
+   "start": 36.88,
+   "end": 40.58,
+   "pred": 3.98,
+   "voiced": [
+    [
+     36.88,
+     37.42
+    ],
+    [
+     37.92,
+     38.96
+    ],
+    [
+     39.16,
+     40.58
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Nyamuk bisa mencium jejaknya dari jarak puluhan meter.",
+   "start": 41.14,
+   "end": 43.54,
+   "pred": 3.39,
+   "voiced": [
+    [
+     41.14,
+     41.5
+    ],
+    [
+     41.58,
+     43.54
+    ]
+   ]
+  },
+  {
+   "shot": 4,
+   "text": "Semakin banyak kamu bernapas, misalnya orang bertubuh besar atau ibu hamil, semakin mudah kamu ditemukan.",
+   "start": 44.0,
+   "end": 49.7,
+   "pred": 7.36,
+   "voiced": [
+    [
+     44.02,
+     45.0
+    ],
+    [
+     45.1,
+     45.44
+    ],
+    [
+     45.68,
+     48.0
+    ],
+    [
+     48.3,
+     49.7
+    ]
+   ]
+  },
+  {
+   "shot": 5,
+   "text": "Radar kedua: panas tubuh dan keringat.",
+   "start": 50.92,
+   "end": 53.28,
+   "pred": 2.28,
+   "voiced": [
+    [
+     50.94,
+     51.58
+    ],
+    [
+     52.12,
+     53.28
+    ]
+   ]
+  },
+  {
+   "shot": 5,
+   "text": "Habis olahraga, badanmu hangat dan berkeringat.",
+   "start": 54.18,
+   "end": 56.22,
+   "pred": 3.39,
+   "voiced": [
+    [
+     54.18,
+     55.02
+    ],
+    [
+     55.1,
+     56.22
+    ]
+   ]
+  },
+  {
+   "shot": 5,
+   "text": "Bagi nyamuk, kamu seperti papan iklan bertuliskan \"Makan di sini!\"",
+   "start": 56.66,
+   "end": 60.48,
+   "pred": 4.34,
+   "voiced": [
+    [
+     56.66,
+     57.26
+    ],
+    [
+     57.58,
+     59.14
+    ],
+    [
+     59.52,
+     60.48
+    ]
+   ]
+  },
+  {
+   "shot": 6,
+   "text": "Radar ketiga: bau kulit.",
+   "start": 61.44,
+   "end": 63.06,
+   "pred": 1.4,
+   "voiced": [
+    [
+     61.46,
+     62.16
+    ],
+    [
+     62.56,
+     63.04
+    ]
+   ]
+  },
+  {
+   "shot": 6,
+   "text": "Setiap orang punya aroma kulit yang berbeda, dipengaruhi oleh bakteri baik yang hidup di kulit kita.",
+   "start": 63.8,
+   "end": 68.2,
+   "pred": 6.55,
+   "voiced": [
+    [
+     63.8,
+     65.6
+    ],
+    [
+     66.0,
+     68.18
+    ]
+   ]
+  },
+  {
+   "shot": 6,
+   "text": "Penelitian menemukan, orang dengan zat tertentu di kulitnya bisa jauh lebih menarik bagi nyamuk... dan itu bisa bertahan selama bertahun-tahun.",
+   "start": 68.88,
+   "end": 75.7,
+   "pred": 9.13,
+   "voiced": [
+    [
+     68.88,
+     69.9
+    ],
+    [
+     70.08,
+     71.8
+    ],
+    [
+     71.9,
+     73.2
+    ],
+    [
+     73.66,
+     75.7
+    ]
+   ]
+  },
+  {
+   "shot": 7,
+   "text": "\"Jadi... aku memang ditakdirkan jadi favorit nyamuk?\"",
+   "start": 76.68,
+   "end": 79.46,
+   "pred": 3.02,
+   "voiced": [
+    [
+     76.7,
+     77.0
+    ],
+    [
+     77.58,
+     79.46
+    ]
+   ]
+  },
+  {
+   "shot": 8,
+   "text": "Kabar buruknya, iya.",
+   "start": 80.54,
+   "end": 82.02,
+   "pred": 1.62,
+   "voiced": [
+    [
+     80.54,
+     81.24
+    ],
+    [
+     81.82,
+     82.02
+    ]
+   ]
+  },
+  {
+   "shot": 8,
+   "text": "Kabar baiknya, kamu tetap bisa melindungi diri.",
+   "start": 82.8,
+   "end": 85.24,
+   "pred": 3.31,
+   "voiced": [
+    [
+     82.92,
+     83.6
+    ],
+    [
+     84.08,
+     85.24
+    ]
+   ]
+  },
+  {
+   "shot": 8,
+   "text": "Pakai lotion antinyamuk, pakai baju lengan panjang, dan lakukan 3M Plus: menguras, menutup, dan mendaur ulang tempat air, supaya nyamuk demam berdarah nggak berkembang biak di rumahmu.",
+   "start": 85.9,
+   "end": 96.12,
+   "pred": 13.33,
+   "voiced": [
+    [
+     85.9,
+     86.88
+    ],
+    [
+     87.26,
+     88.4
+    ],
+    [
+     88.78,
+     89.26
+    ],
+    [
+     89.34,
+     90.18
+    ],
+    [
+     90.52,
+     91.18
+    ],
+    [
+     91.38,
+     91.8
+    ],
+    [
+     92.0,
+     93.44
+    ],
+    [
+     93.8,
+     96.1
+    ]
+   ]
+  },
+  {
+   "shot": 9,
+   "text": "Dan begitu kamu terlindungi, nyamuk-nyamuk itu pun pindah...",
+   "start": 96.78,
+   "end": 99.9,
+   "pred": 3.98,
+   "voiced": [
+    [
+     96.78,
+     98.12
+    ],
+    [
+     98.48,
+     99.46
+    ],
+    [
+     99.62,
+     99.9
+    ]
+   ]
+  },
+  {
+   "shot": 10,
+   "text": "\"Lho?! Kok sekarang aku yang digigit?!\"",
+   "start": 100.76,
+   "end": 102.64,
+   "pred": 2.06,
+   "voiced": [
+    [
+     100.76,
+     100.94
+    ],
+    [
+     101.44,
+     101.58
+    ],
+    [
+     101.7,
+     102.52
+    ]
+   ]
+  },
+  {
+   "shot": 11,
+   "text": "Di antara teman-temanmu, siapa yang paling sering jadi korban nyamuk?",
+   "start": 103.68,
+   "end": 106.24,
+   "pred": 4.64,
+   "voiced": [
+    [
+     103.68,
+     104.64
+    ],
+    [
+     104.78,
+     106.24
+    ]
+   ]
+  },
+  {
+   "shot": 12,
+   "text": "Tag orangnya!",
+   "start": 106.94,
+   "end": 107.42,
+   "pred": 0.81,
+   "voiced": [
+    [
+     106.94,
+     107.4
+    ]
+   ]
+  }
+ ]
+}

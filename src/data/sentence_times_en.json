@@ -1,478 +1,569 @@
 {
- "duration": 84.36,
+ "duration": 107.72,
  "sentences": [
   {
    "shot": 1,
-   "text": "\"Ya ampun... ini kan besi. Kok bisa terbang, sih?!\"",
+   "text": "Kamu pasti pernah mengalaminya.",
    "start": 0.0,
-   "end": 3.86,
-   "pred": 2.62,
+   "end": 1.28,
+   "pred": 1.99,
    "voiced": [
     [
      0.0,
-     0.66
-    ],
-    [
-     0.74,
      1.26
+    ]
+   ]
+  },
+  {
+   "shot": 1,
+   "text": "Duduk ramai-ramai bareng teman... tapi cuma kamu yang digigit nyamuk.",
+   "start": 1.94,
+   "end": 5.3,
+   "pred": 4.05,
+   "voiced": [
+    [
+     1.94,
+     3.34
     ],
     [
-     1.72,
-     2.62
+     3.66,
+     4.14
     ],
     [
-     2.88,
-     3.84
+     4.26,
+     5.28
+    ]
+   ]
+  },
+  {
+   "shot": 1,
+   "text": "\"Kenapa sih, cuma aku?!\"",
+   "start": 6.16,
+   "end": 7.94,
+   "pred": 1.62,
+   "voiced": [
+    [
+     6.16,
+     6.76
+    ],
+    [
+     7.18,
+     7.54
+    ],
+    [
+     7.7,
+     7.94
     ]
    ]
   },
   {
    "shot": 2,
-   "text": "Pertanyaan emak ini sebenarnya sangat masuk akal.",
-   "start": 4.72,
-   "end": 7.16,
-   "pred": 2.75,
+   "text": "\"Darahmu manis, Nak.\"",
+   "start": 9.24,
+   "end": 10.32,
+   "pred": 1.55,
    "voiced": [
     [
-     4.72,
-     7.16
+     9.24,
+     10.3
     ]
    ]
   },
   {
    "shot": 2,
-   "text": "Pesawat penumpang terbesar di dunia bisa seberat lebih dari lima ratus ton saat lepas landas.",
-   "start": 7.6,
-   "end": 12.18,
-   "pred": 5.1,
+   "text": "Tapi itu mitos.",
+   "start": 11.42,
+   "end": 12.0,
+   "pred": 0.88,
    "voiced": [
     [
-     7.6,
-     7.86
-    ],
-    [
-     7.94,
-     9.2
-    ],
-    [
-     9.32,
-     11.08
-    ],
-    [
-     11.16,
-     12.18
+     11.42,
+     12.0
     ]
    ]
   },
   {
    "shot": 2,
-   "text": "Itu setara dengan ratusan gajah!",
-   "start": 12.5,
-   "end": 13.98,
-   "pred": 1.77,
+   "text": "Nyamuk nggak bisa merasakan darah yang manis atau tawar.",
+   "start": 12.26,
+   "end": 16.04,
+   "pred": 3.46,
    "voiced": [
     [
-     12.52,
-     13.98
+     12.26,
+     12.44
+    ],
+    [
+     12.54,
+     13.04
+    ],
+    [
+     13.4,
+     16.02
+    ]
+   ]
+  },
+  {
+   "shot": 2,
+   "text": "Jadi, apa alasan sebenarnya?",
+   "start": 16.5,
+   "end": 17.88,
+   "pred": 2.14,
+   "voiced": [
+    [
+     16.5,
+     16.9
+    ],
+    [
+     17.04,
+     17.88
     ]
    ]
   },
   {
    "shot": 3,
-   "text": "Jadi, bagaimana benda seberat itu bisa melayang di udara?",
-   "start": 14.64,
-   "end": 17.14,
-   "pred": 3.47,
+   "text": "Pertama, kamu perlu tahu... yang menggigit itu cuma nyamuk betina.",
+   "start": 19.06,
+   "end": 23.18,
+   "pred": 4.27,
    "voiced": [
     [
-     14.64,
-     14.94
+     19.06,
+     19.4
     ],
     [
-     15.06,
-     15.98
+     20.0,
+     20.62
     ],
     [
-     16.06,
-     17.14
+     21.06,
+     22.04
+    ],
+    [
+     22.16,
+     23.16
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Mereka butuh protein dari darah untuk menghasilkan telur.",
+   "start": 23.74,
+   "end": 26.2,
+   "pred": 3.61,
+   "voiced": [
+    [
+     23.74,
+     26.2
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Sedangkan nyamuk jantan? Cuma minum sari bunga.",
+   "start": 26.64,
+   "end": 29.38,
+   "pred": 2.87,
+   "voiced": [
+    [
+     26.64,
+     27.26
+    ],
+    [
+     27.34,
+     28.0
+    ],
+    [
+     28.34,
+     29.38
+    ]
+   ]
+  },
+  {
+   "shot": 3,
+   "text": "Santai banget hidupnya.",
+   "start": 29.72,
+   "end": 30.88,
+   "pred": 1.47,
+   "voiced": [
+    [
+     29.72,
+     30.88
     ]
    ]
   },
   {
    "shot": 4,
-   "text": "Saat terbang, ada empat gaya yang saling \"tarik tambang.\"",
-   "start": 17.9,
-   "end": 20.94,
-   "pred": 3.34,
+   "text": "Untuk mencari mangsa, nyamuk betina punya tiga radar.",
+   "start": 31.94,
+   "end": 34.6,
+   "pred": 3.68,
    "voiced": [
     [
-     17.92,
-     18.52
+     31.94,
+     32.9
     ],
     [
-     18.74,
-     20.82
+     33.08,
+     33.9
+    ],
+    [
+     33.98,
+     34.6
     ]
    ]
   },
   {
    "shot": 4,
-   "text": "Berat pesawat menariknya ke bawah.",
-   "start": 21.32,
-   "end": 22.76,
-   "pred": 1.9,
+   "text": "Radar pertama: napas.",
+   "start": 35.5,
+   "end": 36.26,
+   "pred": 1.25,
    "voiced": [
     [
-     21.32,
-     21.88
-    ],
-    [
-     21.96,
-     22.74
+     35.5,
+     36.24
     ]
    ]
   },
   {
    "shot": 4,
-   "text": "Hambatan udara menahannya ke belakang.",
-   "start": 23.26,
-   "end": 25.08,
-   "pred": 2.16,
+   "text": "Setiap kita bernapas, kita mengeluarkan karbon dioksida.",
+   "start": 36.88,
+   "end": 40.58,
+   "pred": 3.98,
    "voiced": [
     [
-     23.26,
-     25.06
+     36.88,
+     37.42
+    ],
+    [
+     37.92,
+     38.96
+    ],
+    [
+     39.16,
+     40.58
     ]
    ]
   },
   {
    "shot": 4,
-   "text": "Mesin jet mendorongnya ke depan.",
-   "start": 25.58,
-   "end": 27.04,
-   "pred": 1.77,
+   "text": "Nyamuk bisa mencium jejaknya dari jarak puluhan meter.",
+   "start": 41.14,
+   "end": 43.54,
+   "pred": 3.39,
    "voiced": [
     [
-     25.58,
-     25.94
+     41.14,
+     41.5
     ],
     [
-     26.02,
-     26.74
-    ],
-    [
-     26.82,
-     27.04
+     41.58,
+     43.54
     ]
    ]
   },
   {
    "shot": 4,
-   "text": "Dan satu gaya lagi yang paling penting... gaya angkat, yang mendorongnya ke atas.",
-   "start": 27.46,
-   "end": 31.46,
-   "pred": 4.58,
+   "text": "Semakin banyak kamu bernapas, misalnya orang bertubuh besar atau ibu hamil, semakin mudah kamu ditemukan.",
+   "start": 44.0,
+   "end": 49.7,
+   "pred": 7.36,
    "voiced": [
     [
-     27.46,
-     29.0
+     44.02,
+     45.0
     ],
     [
-     29.3,
-     29.98
+     45.1,
+     45.44
     ],
     [
-     30.32,
-     31.46
+     45.68,
+     48.0
+    ],
+    [
+     48.3,
+     49.7
     ]
    ]
   },
   {
    "shot": 5,
-   "text": "Gaya angkat ini datang dari sayap.",
-   "start": 32.18,
-   "end": 33.44,
-   "pred": 1.83,
+   "text": "Radar kedua: panas tubuh dan keringat.",
+   "start": 50.92,
+   "end": 53.28,
+   "pred": 2.28,
    "voiced": [
     [
-     32.18,
-     33.44
+     50.94,
+     51.58
+    ],
+    [
+     52.12,
+     53.28
     ]
    ]
   },
   {
    "shot": 5,
-   "text": "Bentuk sayap pesawat dibuat melengkung, dan posisinya sedikit miring ke atas.",
-   "start": 33.94,
-   "end": 37.72,
-   "pred": 4.65,
+   "text": "Habis olahraga, badanmu hangat dan berkeringat.",
+   "start": 54.18,
+   "end": 56.22,
+   "pred": 3.39,
    "voiced": [
     [
-     33.94,
-     34.72
+     54.18,
+     55.02
     ],
     [
-     34.82,
-     35.52
-    ],
-    [
-     35.82,
-     37.7
+     55.1,
+     56.22
     ]
    ]
   },
   {
    "shot": 5,
-   "text": "Saat pesawat melaju kencang, udara yang lewat di atas sayap bergerak lebih cepat, dan tekanannya jadi lebih rendah.",
-   "start": 38.24,
-   "end": 43.64,
-   "pred": 7.0,
+   "text": "Bagi nyamuk, kamu seperti papan iklan bertuliskan \"Makan di sini!\"",
+   "start": 56.66,
+   "end": 60.48,
+   "pred": 4.34,
    "voiced": [
     [
-     38.24,
-     39.38
+     56.66,
+     57.26
     ],
     [
-     39.66,
-     40.86
+     57.58,
+     59.14
     ],
     [
-     40.96,
-     41.68
-    ],
-    [
-     42.06,
-     43.62
-    ]
-   ]
-  },
-  {
-   "shot": 5,
-   "text": "Sementara udara di bawah sayap tekanannya lebih tinggi.",
-   "start": 44.16,
-   "end": 46.2,
-   "pred": 3.08,
-   "voiced": [
-    [
-     44.16,
-     45.26
-    ],
-    [
-     45.4,
-     46.18
-    ]
-   ]
-  },
-  {
-   "shot": 5,
-   "text": "Sayap juga membelokkan banyak sekali udara ke arah bawah.",
-   "start": 46.74,
-   "end": 50.16,
-   "pred": 3.14,
-   "voiced": [
-    [
-     46.76,
-     49.26
-    ],
-    [
-     49.7,
-     50.16
+     59.52,
+     60.48
     ]
    ]
   },
   {
    "shot": 6,
-   "text": "Hasilnya? Pesawat terdorong... ke atas.",
-   "start": 50.62,
-   "end": 52.3,
-   "pred": 1.96,
+   "text": "Radar ketiga: bau kulit.",
+   "start": 61.44,
+   "end": 63.06,
+   "pred": 1.4,
    "voiced": [
     [
-     50.62,
-     51.24
+     61.46,
+     62.16
     ],
     [
-     51.74,
-     52.3
+     62.56,
+     63.04
+    ]
+   ]
+  },
+  {
+   "shot": 6,
+   "text": "Setiap orang punya aroma kulit yang berbeda, dipengaruhi oleh bakteri baik yang hidup di kulit kita.",
+   "start": 63.8,
+   "end": 68.2,
+   "pred": 6.55,
+   "voiced": [
+    [
+     63.8,
+     65.6
+    ],
+    [
+     66.0,
+     68.18
+    ]
+   ]
+  },
+  {
+   "shot": 6,
+   "text": "Penelitian menemukan, orang dengan zat tertentu di kulitnya bisa jauh lebih menarik bagi nyamuk... dan itu bisa bertahan selama bertahun-tahun.",
+   "start": 68.88,
+   "end": 75.7,
+   "pred": 9.13,
+   "voiced": [
+    [
+     68.88,
+     69.9
+    ],
+    [
+     70.08,
+     71.8
+    ],
+    [
+     71.9,
+     73.2
+    ],
+    [
+     73.66,
+     75.7
     ]
    ]
   },
   {
    "shot": 7,
-   "text": "Kamu bisa membuktikannya sendiri.",
-   "start": 52.92,
-   "end": 54.06,
-   "pred": 1.9,
+   "text": "\"Jadi... aku memang ditakdirkan jadi favorit nyamuk?\"",
+   "start": 76.68,
+   "end": 79.46,
+   "pred": 3.02,
    "voiced": [
     [
-     52.92,
-     54.06
-    ]
-   ]
-  },
-  {
-   "shot": 7,
-   "text": "Pegang secarik kertas di bawah bibirmu, lalu tiup bagian atasnya.",
-   "start": 54.56,
-   "end": 57.7,
-   "pred": 3.93,
-   "voiced": [
-    [
-     54.56,
-     56.16
+     76.7,
+     77.0
     ],
     [
-     56.36,
-     56.66
-    ],
-    [
-     56.76,
-     57.7
-    ]
-   ]
-  },
-  {
-   "shot": 7,
-   "text": "Kertasnya malah naik, kan?",
-   "start": 58.2,
-   "end": 59.02,
-   "pred": 1.77,
-   "voiced": [
-    [
-     58.2,
-     59.02
+     77.58,
+     79.46
     ]
    ]
   },
   {
    "shot": 8,
-   "text": "Tapi gaya angkat ini butuh kecepatan.",
-   "start": 60.22,
-   "end": 61.7,
-   "pred": 2.03,
+   "text": "Kabar buruknya, iya.",
+   "start": 80.54,
+   "end": 82.02,
+   "pred": 1.62,
    "voiced": [
     [
-     60.22,
-     61.7
+     80.54,
+     81.24
+    ],
+    [
+     81.82,
+     82.02
     ]
    ]
   },
   {
    "shot": 8,
-   "text": "Karena itu, pesawat harus berlari kencang di landasan dulu, sekitar dua ratus lima puluh sampai tiga ratus kilometer per jam, sebelum akhirnya bisa terangkat.",
-   "start": 62.0,
-   "end": 69.36,
-   "pred": 9.75,
+   "text": "Kabar baiknya, kamu tetap bisa melindungi diri.",
+   "start": 82.8,
+   "end": 85.24,
+   "pred": 3.31,
    "voiced": [
     [
-     62.0,
-     64.4
+     82.92,
+     83.6
     ],
     [
-     64.7,
-     67.52
+     84.08,
+     85.24
+    ]
+   ]
+  },
+  {
+   "shot": 8,
+   "text": "Pakai lotion antinyamuk, pakai baju lengan panjang, dan lakukan 3M Plus: menguras, menutup, dan mendaur ulang tempat air, supaya nyamuk demam berdarah nggak berkembang biak di rumahmu.",
+   "start": 85.9,
+   "end": 96.12,
+   "pred": 13.33,
+   "voiced": [
+    [
+     85.9,
+     86.88
     ],
     [
-     67.88,
-     69.36
+     87.26,
+     88.4
+    ],
+    [
+     88.78,
+     89.26
+    ],
+    [
+     89.34,
+     90.18
+    ],
+    [
+     90.52,
+     91.18
+    ],
+    [
+     91.38,
+     91.8
+    ],
+    [
+     92.0,
+     93.44
+    ],
+    [
+     93.8,
+     96.1
     ]
    ]
   },
   {
    "shot": 9,
-   "text": "Jadi pesawat bukan melawan udara... tapi justru memanfaatkannya.",
-   "start": 70.04,
-   "end": 73.24,
-   "pred": 3.47,
+   "text": "Dan begitu kamu terlindungi, nyamuk-nyamuk itu pun pindah...",
+   "start": 96.78,
+   "end": 99.9,
+   "pred": 3.98,
    "voiced": [
     [
-     70.04,
-     71.44
+     96.78,
+     98.12
     ],
     [
-     71.76,
-     72.84
+     98.48,
+     99.46
     ],
     [
-     72.92,
-     73.24
+     99.62,
+     99.9
     ]
    ]
   },
   {
    "shot": 10,
-   "text": "Dan emak yang tadi ketakutan?",
-   "start": 73.98,
-   "end": 75.28,
-   "pred": 1.57,
+   "text": "\"Lho?! Kok sekarang aku yang digigit?!\"",
+   "start": 100.76,
+   "end": 102.64,
+   "pred": 2.06,
    "voiced": [
     [
-     73.98,
-     74.22
+     100.76,
+     100.94
     ],
     [
-     74.36,
-     75.28
-    ]
-   ]
-  },
-  {
-   "shot": 10,
-   "text": "Sepuluh menit setelah lepas landas... sudah tidur pulas sambil memeluk oleh-oleh.",
-   "start": 75.8,
-   "end": 79.8,
-   "pred": 4.32,
-   "voiced": [
-    [
-     75.8,
-     77.24
+     101.44,
+     101.58
     ],
     [
-     77.54,
-     78.56
-    ],
-    [
-     78.7,
-     79.8
+     101.7,
+     102.52
     ]
    ]
   },
   {
    "shot": 11,
-   "text": "Kamu pernah naik pesawat?",
-   "start": 80.14,
-   "end": 81.46,
-   "pred": 1.37,
+   "text": "Di antara teman-temanmu, siapa yang paling sering jadi korban nyamuk?",
+   "start": 103.68,
+   "end": 106.24,
+   "pred": 4.64,
    "voiced": [
     [
-     80.64,
-     81.46
-    ]
-   ]
-  },
-  {
-   "shot": 11,
-   "text": "Apa yang paling bikin kamu deg-degan?",
-   "start": 81.94,
-   "end": 83.22,
-   "pred": 1.96,
-   "voiced": [
+     103.68,
+     104.64
+    ],
     [
-     81.96,
-     83.22
+     104.78,
+     106.24
     ]
    ]
   },
   {
    "shot": 12,
-   "text": "Tulis di komentar!",
-   "start": 83.64,
-   "end": 84.14,
-   "pred": 0.98,
+   "text": "Tag orangnya!",
+   "start": 106.94,
+   "end": 107.42,
+   "pred": 0.81,
    "voiced": [
     [
-     83.64,
-     84.12
+     106.94,
+     107.4
     ]
    ]
   }

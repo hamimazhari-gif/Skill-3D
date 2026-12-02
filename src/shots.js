@@ -10,46 +10,46 @@ const LIFT = headLift(CHAR_DESIGN) - 0.03;
 const ly = (p, k) => (p.lift !== false && k.look[1] > 0.9 ? LIFT : 0);
 
 export const SHOT_PLAN = [
-  // Calm camera: wide airport shots for the big plane, a close cabin, a track along the runway.
-  {shot: 1, loc: 'bandara', lift: false, move: 'a giant plane takes off', keys: [
-    {at: 'start', pos: [-1, 2.0, 2], look: [-2, 2.5, -14]},
-    {at: 'end', pos: [-0.5, 2.5, 1.5], look: [1, 4.0, -14]}]},
-  {shot: 1, from: 'besi', loc: 'kabin', lift: false, move: 'Emak prays at the window', keys: [
-    {at: 'start', pos: [0.5, 1.4, -1.0], look: [0.5, 1.25, -3.3]},
-    {at: 'end', pos: [0.5, 1.4, -1.15], look: [0.5, 1.25, -3.3]}]},
-  {shot: 2, loc: 'bandara', lift: false, move: 'a plane on a giant scale, elephants', keys: [
-    {at: 'start', pos: [3, 3.2, 5], look: [4, 1.6, -14]},
-    {at: 'end', pos: [3.5, 3.4, 4.5], look: [4.5, 1.6, -14]}]},
-  {shot: 3, loc: 'bandara', lift: false, move: 'how can it float', keys: [
-    {at: 'start', pos: [0, 2.2, 3], look: [0, 2.0, -14]},
-    {at: 'end', pos: [0, 2.3, 2], look: [0, 2.0, -14]}]},
-  {shot: 4, loc: 'bandara', lift: false, move: 'the four forces tug of war', keys: [
-    {at: 'start', pos: [0, 1.8, 4], look: [0, 1.6, -13]},
-    {at: 'end', pos: [0, 1.8, 3.5], look: [0, 1.6, -13]}]},
-  {shot: 5, loc: 'lab', lift: false, move: 'the wing cross-section', keys: [
-    {at: 'start', pos: [0, 1.9, 1.2], look: [0, 1.8, -3.6]},
-    {at: 'end', pos: [0, 1.9, 0.9], look: [0, 1.8, -3.6]}]},
-  {shot: 6, loc: 'lab', lift: false, move: 'pushed up', keys: [
-    {at: 'start', pos: [0, 2.1, 0.9], look: [0, 2.0, -3.6]},
-    {at: 'end', pos: [0, 2.1, 0.7], look: [0, 2.0, -3.6]}]},
-  {shot: 7, loc: 'rumah', lift: false, move: 'the paper test', keys: [
-    {at: 'start', pos: [0.25, 1.6, -1.6], look: [0.0, 1.45, -3.0]},
-    {at: 'end', pos: [0.25, 1.6, -1.75], look: [0.0, 1.45, -3.0]}]},
-  {shot: 8, loc: 'bandara', lift: false, move: 'the takeoff run', keys: [
-    {at: 'start', pos: [-6, 2.5, 2], look: [-4, 2, -14]},
-    {at: 'end', pos: [38, 3.5, 3], look: [44, 3, -14]}]},
-  {shot: 9, loc: 'bandara', lift: false, move: 'using the air, not fighting it', keys: [
-    {at: 'start', pos: [52, 5, 4], look: [62, 6, -14]},
-    {at: 'end', pos: [60, 8, 6], look: [70, 8, -14]}]},
-  {shot: 10, loc: 'kabin', lift: false, move: 'asleep above the clouds', keys: [
-    {at: 'start', pos: [0.4, 1.4, -1.0], look: [0.3, 1.2, -3.3]},
-    {at: 'end', pos: [0.4, 1.4, -1.15], look: [0.3, 1.2, -3.3]}]},
-  {shot: 11, loc: 'kabin', lift: false, move: 'the question', keys: [
-    {at: 'start', pos: [0.2, 1.5, -0.6], look: [0.0, 1.5, -3.3]},
-    {at: 'end', pos: [0.2, 1.5, -0.75], look: [0.0, 1.5, -3.3]}]},
-  {shot: 12, loc: 'kabin', lift: false, move: 'comments', keys: [
-    {at: 'start', pos: [0.2, 1.5, -0.75], look: [0.0, 1.5, -3.3]},
-    {at: 'end', pos: [0.2, 1.5, -0.8], look: [0.0, 1.5, -3.3]}]},
+  // Calm camera: the terrace group, close-ups for the complaints, a dark lab for the radars.
+  {shot: 1, loc: 'teras', lift: false, move: 'friends on the terrace, one gets bitten', keys: [
+    {at: 'start', pos: [0.1, 1.8, 1.4], look: [0.1, 1.5, -3.2]},
+    {at: 'end', pos: [0.1, 1.8, 1.1], look: [0.1, 1.5, -3.2]}]},
+  {shot: 1, from: 'kenapa', loc: 'teras', lift: false, move: 'close: "why only me?!"', keys: [
+    {at: 'start', pos: [-0.2, 1.75, -1.4], look: [-0.2, 1.75, -3.0]},
+    {at: 'end', pos: [-0.2, 1.75, -1.55], look: [-0.2, 1.75, -3.0]}]},
+  {shot: 2, loc: 'teras', lift: false, move: 'grandma: sweet blood — myth', keys: [
+    {at: 'start', pos: [-1.2, 1.75, 0.4], look: [-1.3, 1.6, -3.2]},
+    {at: 'end', pos: [-1.2, 1.75, 0.15], look: [-1.3, 1.6, -3.2]}]},
+  {shot: 3, loc: 'lab', lift: false, move: 'only females bite', keys: [
+    {at: 'start', pos: [0.15, 1.75, 1.0], look: [0.15, 1.65, -3.2]},
+    {at: 'end', pos: [0.15, 1.75, 0.7], look: [0.15, 1.65, -3.2]}]},
+  {shot: 4, loc: 'lab', lift: false, move: 'radar 1: breath', keys: [
+    {at: 'start', pos: [9.9, 1.8, 1.0], look: [9.9, 1.7, -3.0]},
+    {at: 'end', pos: [9.9, 1.8, 0.7], look: [9.9, 1.7, -3.0]}]},
+  {shot: 5, loc: 'lab', lift: false, move: 'radar 2: heat and sweat', keys: [
+    {at: 'start', pos: [20.6, 1.7, 0.8], look: [20.6, 1.7, -3.0]},
+    {at: 'end', pos: [20.6, 1.7, 0.5], look: [20.6, 1.7, -3.0]}]},
+  {shot: 6, loc: 'lab', lift: false, move: 'radar 3: skin smell', keys: [
+    {at: 'start', pos: [30.1, 1.75, 0.8], look: [30.1, 1.75, -3.0]},
+    {at: 'end', pos: [30.1, 1.75, 0.5], look: [30.1, 1.75, -3.0]}]},
+  {shot: 7, loc: 'teras', lift: false, move: 'close: destined to be a favourite', keys: [
+    {at: 'start', pos: [-0.2, 1.75, -1.4], look: [-0.2, 1.75, -3.0]},
+    {at: 'end', pos: [-0.2, 1.75, -1.55], look: [-0.2, 1.75, -3.0]}]},
+  {shot: 8, loc: 'mandi', lift: false, move: 'lotion, sleeves, 3M Plus', keys: [
+    {at: 'start', pos: [0.5, 1.75, 1.0], look: [0.5, 1.4, -3.3]},
+    {at: 'end', pos: [0.5, 1.75, 0.7], look: [0.5, 1.4, -3.3]}]},
+  {shot: 9, loc: 'teras', lift: false, move: 'the swarm moves on', keys: [
+    {at: 'start', pos: [0.4, 1.8, 0.9], look: [0.4, 1.6, -3.1]},
+    {at: 'end', pos: [0.4, 1.8, 0.6], look: [0.4, 1.6, -3.1]}]},
+  {shot: 10, loc: 'teras', lift: false, move: 'close: "why me now?!"', keys: [
+    {at: 'start', pos: [1.0, 1.75, -1.4], look: [1.0, 1.75, -3.0]},
+    {at: 'end', pos: [1.0, 1.75, -1.55], look: [1.0, 1.75, -3.0]}]},
+  {shot: 11, loc: 'teras', lift: false, move: 'the question', keys: [
+    {at: 'start', pos: [0.2, 1.85, 1.0], look: [0.2, 1.75, -3.0]},
+    {at: 'end', pos: [0.2, 1.85, 0.7], look: [0.2, 1.75, -3.0]}]},
+  {shot: 12, loc: 'teras', lift: false, move: 'tag them', keys: [
+    {at: 'start', pos: [0.2, 1.85, 0.7], look: [0.2, 1.75, -3.0]},
+    {at: 'end', pos: [0.2, 1.85, 0.6], look: [0.2, 1.75, -3.0]}]},
 ];
 
 export function warpU(T, t) {

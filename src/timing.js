@@ -64,18 +64,19 @@ export function makeTiming(lang) {
   return {S, total, CUTS, wt, shotOf, frames: Math.ceil(total * FPS)};
 }
 
-// Word events: [sentenceIndex, word, occurrence]. Story: "Kenapa pesawat bisa terbang" (Indonesian only; en mirrors id).
+// Word events: [sentenceIndex, word, occurrence]. Story: "Kenapa cuma aku yang digigit nyamuk" (Indonesian only; en mirrors id).
 const EV_ID = {
-  ampun: [0, 'ampun'], besi: [0, 'besi'], terbang0: [0, 'terbang'], emak: [1, 'emak'], terbesar: [2, 'terbesar'], ton: [2, 'ton'], gajah: [3, 'gajah'],
-  bagaimana: [4, 'bagaimana'], melayang: [4, 'melayang'], empat: [5, 'empat'], tambang: [5, 'tambang'],
-  berat: [6, 'berat'], hambatan: [7, 'hambatan'], mesin: [8, 'mesin'], angkat: [9, 'angkat'], atas9: [9, 'atas'],
-  sayap: [10, 'sayap'], melengkung: [11, 'melengkung'], miring: [11, 'miring'], cepat: [12, 'cepat'], rendah: [12, 'rendah'], tinggi: [13, 'tinggi'], membelokkan: [14, 'membelokkan'], bawah14: [14, 'bawah'],
-  hasilnya: [15, 'hasilnya'], terdorong: [15, 'terdorong'], buktikan: [16, 'membuktikannya'], kertas: [17, 'kertas'], tiup: [17, 'tiup'], naik: [18, 'naik'],
-  kecepatan: [19, 'kecepatan'], landasan: [20, 'landasan'], duaRatus: [20, 'dua'], terangkat: [20, 'terangkat'], memanfaatkan: [21, 'memanfaatkannya'],
-  ketakutan: [22, 'ketakutan'], sepuluh: [23, 'sepuluh'], pulas: [23, 'pulas'], oleh: [23, 'oleh'], pernah: [24, 'pernah'], degdegan: [25, 'deg'], komentar: [26, 'komentar'],
+  pasti: [0, 'pasti'], duduk: [1, 'duduk'], digigit: [1, 'digigit'], kenapa: [2, 'kenapa'], aku2: [2, 'aku'],
+  darahmu: [3, 'darahmu'], manis: [3, 'manis'], mitos: [4, 'mitos'], merasakan: [5, 'merasakan'], alasan: [6, 'alasan'],
+  betina: [7, 'betina'], protein: [8, 'protein'], telur: [8, 'telur'], jantan: [9, 'jantan'], bunga: [9, 'bunga'], santai: [10, 'santai'],
+  tiga: [11, 'tiga'], radar: [11, 'radar'], napas: [12, 'napas'], karbon: [13, 'karbon'], jejak: [14, 'jejaknya'], puluhan: [14, 'puluhan'], besar: [15, 'besar'], hamil: [15, 'hamil'],
+  panas: [16, 'panas'], olahraga: [17, 'olahraga'], iklan: [18, 'iklan'], makan: [18, 'makan'],
+  bau: [19, 'bau'], bakteri: [20, 'bakteri'], penelitian: [21, 'penelitian'], menarik: [21, 'menarik'], bertahun: [21, 'bertahun'],
+  ditakdirkan: [22, 'ditakdirkan'], favorit: [22, 'favorit'], buruk: [23, 'buruknya'], baik: [24, 'baiknya'], lotion: [25, 'lotion'], lengan: [25, 'lengan'], menguras: [25, 'menguras'], menutup: [25, 'menutup'], mendaur: [25, 'mendaur'], demam: [25, 'demam'],
+  terlindungi: [26, 'terlindungi'], pindah: [26, 'pindah'], lho: [27, 'lho'], sekarang: [27, 'sekarang'], siapa: [28, 'siapa'], tag: [29, 'tag'],
 };
 export const EV = Object.fromEntries(Object.entries(EV_ID).map(([k, v]) => [k, {id: v, en: v}]));
 
-const L_ID = {ton: '500+ TON', lift: 'ANGKAT', weight: 'BERAT', thrust: 'DORONG', drag: 'HAMBAT', fast: 'CEPAT • TEKANAN RENDAH', slow: 'TEKANAN TINGGI', down: 'UDARA KE BAWAH', up: 'TERDORONG KE ATAS',
-  speed: '±250–300 KM/JAM', question: 'APA YANG BIKIN KAMU DEG-DEGAN?', comment: 'TULIS DI KOMENTAR!'};
+const L_ID = {betina: 'BETINA ♀', jantan: 'JANTAN ♂', co2: 'CO₂', makan: 'MAKAN DI SINI!', menu: 'ORANG INI WANGINYA ENAK!', guras: 'MENGURAS', tutup: 'MENUTUP', daur: 'MENDAUR ULANG',
+  question: 'SIAPA KORBAN NYAMUK DI GENGMU?', comment: 'TAG ORANGNYA!'};
 export const LABELS = {id: L_ID, en: L_ID};
