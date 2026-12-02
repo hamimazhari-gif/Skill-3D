@@ -338,3 +338,8 @@ Available primitives (all frame-driven and seeded; add `obj` to the location gro
 - **Four forces:** short vertical arrows (≤1.7 m) so the down arrow stays above the ground; horizontal arrows 3 m; wobble each a little like a tug of war; raise the plane (~2.6 m) for that shot.
 - **Airflow over a wing:** rows of small balls moving left to right, faster and arched above the airfoil, slower below, turning down behind it.
 - **Portrait framing:** horizontal view ≈ 50° at fov 80 — a 10 m object needs the camera ~15 m away.
+
+### Notes: "Kenapa cuma aku yang digigit nyamuk" (nyamuk-favorit)
+- Design `sprout` (round head, side hair, long torso). Mosquito swarm: `swarm(g, n, s, target(t), seed)` with `P.mosquito()` — a cloud of mosquitoes orbiting a moving target; switch the target on a word (swarm moves from Raka to Dodi on "pindah" for the closing gag).
+- Science "radar" beats in one dark lab location with stations every 10 m (breath CO2 smoke, thermal glow person, aroma + menu sign); keep the wall/floor wide enough for the outermost station.
+- 3M Plus checklist: ✓ labels stacked beside the subject, each popping on its word.
