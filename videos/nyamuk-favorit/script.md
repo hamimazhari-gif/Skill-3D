@@ -1,0 +1,5 @@
+# Kenapa cuma aku yang digigit nyamuk — script
+
+Narasi dan voice-over dari pengguna (107,7 s), tidak diubah. Mengikuti storyboard pengguna (7 adegan dengan teks layar): teras malam dengan empat teman santai dan Raka dikerubuti nyamuk; nenek "Darahmu manis, Nak" lalu tanda ❌ besar; nyamuk jantan santai di bunga dan nyamuk betina berikat kepala merah; napas berwarna biru yang diikuti nyamuk; Raka merah menyala seperti kamera termal habis olahraga dengan papan "MAKAN DI SINI!"; aroma hijau dari kulit, bakteri baik, dan nyamuk memegang menu "ORANG INI WANGINYA ENAK!"; kamar mandi: lotion, lengan panjang, menguras, menutup, mendaur ulang; kawanan nyamuk pindah ke Dodi: "Lho?! Kok sekarang aku?!"
+
+**Cek fakta:** hanya nyamuk betina yang menghisap darah (untuk protein telur); nyamuk mendeteksi CO₂ dari puluhan meter, panas tubuh dan bau kulit; penelitian (De Obaldia dkk., Cell 2022) menemukan asam karboksilat di kulit membuat sebagian orang jauh lebih menarik bagi nyamuk dan sifat ini stabil bertahun-tahun; 3M Plus adalah program Kemenkes. Sesuai naskah.
