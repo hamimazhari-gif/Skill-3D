@@ -1,0 +1,362 @@
+{
+ "title": "Kisah Juraij - Part 2",
+ "duration": 65.8,
+ "shots": [
+  {
+   "id": "p01",
+   "start": 0.0,
+   "end": 3.55,
+   "line": "Part dua. Fitnah yang Mengguncang Negeri.",
+   "scene": "p01",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "stinger",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "p02",
+   "start": 3.55,
+   "end": 8.5,
+   "line": "Kesalehan Juraij menjadi buah bibir di mana-mana.",
+   "scene": "p02",
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "amb": {
+    "name": "murmur",
+    "gain": -20
+   }
+  },
+  {
+   "id": "p03",
+   "start": 8.5,
+   "end": 17.15,
+   "line": "Lalu, ada seorang wanita cantik yang terkenal buruk perangainya. Ia berkata dengan sombong, Kalau kalian mau\u2026 akan kugoda dia!",
+   "scene": "p03",
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 7.7,
+     "name": "stinger",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -24
+   }
+  },
+  {
+   "id": "p04",
+   "start": 17.15,
+   "end": 24.35,
+   "line": "Wanita itu pun mendatangi Juraij. Ia merayu\u2026 menggoda\u2026 Tapi Juraij sama sekali tidak menoleh.",
+   "scene": "p04",
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "footstep",
+     "gain": -16
+    },
+    {
+     "at": 1.1,
+     "name": "footstep",
+     "gain": -16
+    },
+    {
+     "at": 4.6,
+     "name": "shimmer",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "p05",
+   "start": 24.35,
+   "end": 28.2,
+   "line": "Gagal menggoda Juraij\u2026 wanita itu menyimpan dendam.",
+   "scene": "p05",
+   "bars": "scope",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "heartbeat",
+     "gain": -10
+    },
+    {
+     "at": 3.3,
+     "name": "hit",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -20
+   }
+  },
+  {
+   "id": "p06",
+   "start": 28.2,
+   "end": 35.25,
+   "line": "Ia mendatangi seorang penggembala yang biasa berteduh di dekat tempat ibadah Juraij\u2026 dan berbuat dosa dengannya.",
+   "scene": "p06",
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 5.2,
+     "name": "stinger",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "p07",
+   "start": 35.25,
+   "end": 40.4,
+   "line": "Waktu berlalu. Wanita itu hamil\u2026 lalu melahirkan seorang bayi.",
+   "scene": "p07",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "tick",
+     "gain": -14
+    },
+    {
+     "at": 0.9,
+     "name": "tick",
+     "gain": -14
+    },
+    {
+     "at": 1.5,
+     "name": "tick",
+     "gain": -14
+    },
+    {
+     "at": 3.4,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   }
+  },
+  {
+   "id": "p08",
+   "start": 40.4,
+   "end": 47.8,
+   "line": "Saat orang-orang bertanya siapa ayahnya\u2026 ia menjawab dengan lantang: Ini anak\u2026 Juraij!",
+   "scene": "p08",
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 4.0,
+     "name": "heartbeat",
+     "gain": -10
+    },
+    {
+     "at": 6.0,
+     "name": "stinger",
+     "gain": -4
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -22
+   }
+  },
+  {
+   "id": "p09",
+   "start": 47.8,
+   "end": 51.1,
+   "line": "Seluruh negeri gempar! Orang-orang marah besar.",
+   "scene": "p09",
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.8,
+     "name": "impact",
+     "gain": -6
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -10
+   }
+  },
+  {
+   "id": "p10",
+   "start": 51.1,
+   "end": 56.15,
+   "line": "Mereka datang membawa kapak dan palu\u2026 dan menghancurkan tempat ibadah Juraij!",
+   "scene": "p10",
+   "sfx": [
+    {
+     "at": 1.5,
+     "name": "hit",
+     "gain": -8
+    },
+    {
+     "at": 2.0,
+     "name": "hit",
+     "gain": -8
+    },
+    {
+     "at": 2.5,
+     "name": "hit",
+     "gain": -8
+    },
+    {
+     "at": 4.6,
+     "name": "impact",
+     "gain": -2
+    },
+    {
+     "at": 4.7,
+     "name": "thunder",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -12
+   }
+  },
+  {
+   "id": "p11",
+   "start": 56.15,
+   "end": 61.05,
+   "line": "Juraij diseret turun\u2026 dipukuli\u2026 dan dipermalukan di depan semua orang.",
+   "scene": "p11",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "whoosh",
+     "gain": -10
+    },
+    {
+     "at": 1.6,
+     "name": "hit",
+     "gain": -8
+    },
+    {
+     "at": 2.0,
+     "name": "hit",
+     "gain": -8
+    },
+    {
+     "at": 2.4,
+     "name": "hit",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -14
+   }
+  },
+  {
+   "id": "p12",
+   "start": 61.05,
+   "end": 65.8,
+   "line": "Bagaimana ia bisa membuktikan bahwa dirinya tidak bersalah?",
+   "scene": "p12",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "heartbeat",
+     "gain": -8
+    },
+    {
+     "at": 0.4,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -22
+   }
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 8.5,
+   "mood": "calm",
+   "intensity": 0.4
+  },
+  {
+   "start": 8.5,
+   "end": 35.25,
+   "mood": "mystery",
+   "intensity": 0.5
+  },
+  {
+   "start": 35.25,
+   "end": 47.8,
+   "mood": "tension",
+   "intensity": 0.6
+  },
+  {
+   "start": 47.8,
+   "end": 61.05,
+   "mood": "action",
+   "intensity": 0.8
+  },
+  {
+   "start": 61.05,
+   "end": 65.8,
+   "mood": "sad",
+   "intensity": 0.5
+  }
+ ],
+ "sfx": []
+}
