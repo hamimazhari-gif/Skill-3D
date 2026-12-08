@@ -1,0 +1,383 @@
+{
+ "title": "Pembunuh 100 Orang - Part 1",
+ "duration": 61.5,
+ "music": [
+  {
+   "start": 0,
+   "end": 11.75,
+   "mood": "mystery",
+   "intensity": 0.5
+  },
+  {
+   "start": 11.75,
+   "end": 20,
+   "mood": "dark",
+   "intensity": 0.55
+  },
+  {
+   "start": 20,
+   "end": 32.05,
+   "mood": "sad",
+   "intensity": 0.45
+  },
+  {
+   "start": 32.05,
+   "end": 46,
+   "mood": "tension",
+   "intensity": 0.5
+  },
+  {
+   "start": 46,
+   "end": 53.15,
+   "mood": "dark",
+   "intensity": 0.7
+  },
+  {
+   "start": 53.15,
+   "end": 61.5,
+   "mood": "mystery",
+   "intensity": 0.5
+  }
+ ],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "a01",
+   "start": 0,
+   "end": 3.35,
+   "line": "Lelaki ini membunuh seratus orang",
+   "scene": "a01",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "impact",
+     "gain": -6
+    },
+    {
+     "at": 0.3,
+     "name": "counter",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "a02",
+   "start": 3.35,
+   "end": 6.55,
+   "line": "malaikat rahmat",
+   "scene": "a02",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 1.9,
+     "name": "stinger",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -30
+   }
+  },
+  {
+   "id": "a03",
+   "start": 6.55,
+   "end": 8.05,
+   "line": "Ini bukan dongeng",
+   "scene": "a03",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "a04",
+   "start": 8.05,
+   "end": 11.75,
+   "line": "diceritakan oleh Rasulullah SAW",
+   "scene": "a04",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   }
+  },
+  {
+   "id": "a05",
+   "start": 11.75,
+   "end": 16.55,
+   "line": "Bani Israil\u2026 tangan berlumur darah",
+   "scene": "a05",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.6,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "a06",
+   "start": 16.55,
+   "end": 19.9,
+   "line": "99 nyawa",
+   "scene": "a06",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "counter",
+     "gain": -8
+    },
+    {
+     "at": 1.3,
+     "name": "stinger",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "a07",
+   "start": 19.9,
+   "end": 24.95,
+   "line": "tak bisa tidur",
+   "scene": "a07",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.8,
+     "name": "riser",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "a08",
+   "start": 24.95,
+   "end": 32.05,
+   "line": "takut kepada Allah",
+   "scene": "a08",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.0,
+     "name": "heartbeat",
+     "gain": -8
+    },
+    {
+     "at": 4.7,
+     "name": "shimmer",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -30
+   }
+  },
+  {
+   "id": "a09",
+   "start": 32.05,
+   "end": 36.75,
+   "line": "mencari orang paling saleh",
+   "scene": "a09",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "footstep",
+     "gain": -14
+    },
+    {
+     "at": 1.0,
+     "name": "footstep",
+     "gain": -14
+    },
+    {
+     "at": 1.7,
+     "name": "footstep",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "a10",
+   "start": 36.75,
+   "end": 41.5,
+   "line": "apakah Allah menerima tobatku",
+   "scene": "a10",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "a11",
+   "start": 41.5,
+   "end": 46.0,
+   "line": "Tidak",
+   "scene": "a11",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.75,
+     "name": "impact",
+     "gain": -4
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "a12",
+   "start": 46.0,
+   "end": 53.15,
+   "line": "korban keseratus jatuh",
+   "scene": "a12",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "freeze",
+     "gain": -8
+    },
+    {
+     "at": 4.3,
+     "name": "heartbeat",
+     "gain": -6
+    },
+    {
+     "at": 6.5,
+     "name": "hit",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "a13",
+   "start": 53.15,
+   "end": 59.2,
+   "line": "pintu tobat tertutup",
+   "scene": "a13",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.8,
+     "name": "impact",
+     "gain": -10
+    },
+    {
+     "at": 5.2,
+     "name": "shimmer",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  },
+  {
+   "id": "a14",
+   "start": 59.2,
+   "end": 61.5,
+   "line": "ada di part dua",
+   "scene": "a14",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.3,
+     "name": "stinger",
+     "gain": -8
+    }
+   ]
+  }
+ ]
+}
