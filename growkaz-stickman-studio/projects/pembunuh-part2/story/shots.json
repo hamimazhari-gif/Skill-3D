@@ -1,0 +1,401 @@
+{
+ "title": "Pembunuh 100 Orang - Part 2",
+ "duration": 60.8,
+ "music": [
+  {
+   "start": 0,
+   "end": 7,
+   "mood": "sad",
+   "intensity": 0.45
+  },
+  {
+   "start": 7,
+   "end": 20.2,
+   "mood": "mystery",
+   "intensity": 0.45
+  },
+  {
+   "start": 20.2,
+   "end": 26.1,
+   "mood": "tension",
+   "intensity": 0.6
+  },
+  {
+   "start": 26.1,
+   "end": 39.75,
+   "mood": "wonder",
+   "intensity": 0.5
+  },
+  {
+   "start": 39.75,
+   "end": 52.2,
+   "mood": "hopeful",
+   "intensity": 0.55
+  },
+  {
+   "start": 52.2,
+   "end": 60.8,
+   "mood": "dark",
+   "intensity": 0.6
+  }
+ ],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "b01",
+   "start": 0,
+   "end": 3.7,
+   "line": "Seratus nyawa",
+   "scene": "b01",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "impact",
+     "gain": -6
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  },
+  {
+   "id": "b02",
+   "start": 3.7,
+   "end": 7.0,
+   "line": "masih ingin bertobat",
+   "scene": "b02",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "whoosh",
+     "gain": -10
+    },
+    {
+     "at": 1.5,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "b03",
+   "start": 7.0,
+   "end": 10.35,
+   "line": "Ia kembali mencari",
+   "scene": "b03",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "footstep",
+     "gain": -14
+    },
+    {
+     "at": 0.9,
+     "name": "footstep",
+     "gain": -14
+    },
+    {
+     "at": 1.6,
+     "name": "footstep",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "b04",
+   "start": 10.35,
+   "end": 14.45,
+   "line": "seorang alim",
+   "scene": "b04",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "b05",
+   "start": 14.45,
+   "end": 20.2,
+   "line": "masih adakah tobat",
+   "scene": "b05",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "b06",
+   "start": 20.2,
+   "end": 26.1,
+   "line": "korban ke-101?",
+   "scene": "b06",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "heartbeat",
+     "gain": -8
+    },
+    {
+     "at": 2.5,
+     "name": "heartbeat",
+     "gain": -8
+    },
+    {
+     "at": 4.3,
+     "name": "stinger",
+     "gain": -6
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "b07",
+   "start": 26.1,
+   "end": 32.35,
+   "line": "alim tersenyum",
+   "scene": "b07",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.9,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "b08",
+   "start": 32.35,
+   "end": 36.65,
+   "line": "Siapa yang bisa menghalangi",
+   "scene": "b08",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "riser",
+     "gain": -12
+    },
+    {
+     "at": 3.1,
+     "name": "shimmer",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -30
+   }
+  },
+  {
+   "id": "b09",
+   "start": 36.65,
+   "end": 39.75,
+   "line": "ada harapan",
+   "scene": "b09",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.6,
+     "name": "shimmer",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "start": 39.75,
+   "end": 48.35,
+   "line": "Tinggalkan negerimu",
+   "scene": "b10",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.8,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "b11",
+   "start": 48.35,
+   "end": 52.2,
+   "line": "Tanpa bekal tanpa menoleh",
+   "scene": "b11",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "footstep",
+     "gain": -14
+    },
+    {
+     "at": 0.8,
+     "name": "footstep",
+     "gain": -14
+    },
+    {
+     "at": 1.3,
+     "name": "footstep",
+     "gain": -14
+    },
+    {
+     "at": 1.8,
+     "name": "footstep",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -24
+   }
+  },
+  {
+   "id": "b12",
+   "start": 52.2,
+   "end": 54.95,
+   "line": "tidak pernah sampai",
+   "scene": "b12",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.2,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "b13",
+   "start": 54.95,
+   "end": 57.5,
+   "line": "sesuatu terjadi",
+   "scene": "b13",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.2,
+     "name": "hit",
+     "gain": -8
+    },
+    {
+     "at": 1.6,
+     "name": "heartbeat",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "b14",
+   "start": 57.5,
+   "end": 60.8,
+   "line": "dua golongan malaikat",
+   "scene": "b14",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "riser",
+     "gain": -10
+    },
+    {
+     "at": 2.1,
+     "name": "stinger",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -30
+   }
+  }
+ ]
+}
