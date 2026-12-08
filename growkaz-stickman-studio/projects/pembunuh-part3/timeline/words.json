@@ -1,0 +1,720 @@
+{
+ "source": "silence-align",
+ "words": [
+  {
+   "word": "Ia",
+   "start": 0.0,
+   "end": 0.12
+  },
+  {
+   "word": "tidak",
+   "start": 0.14,
+   "end": 0.381
+  },
+  {
+   "word": "pernah",
+   "start": 0.401,
+   "end": 0.682
+  },
+  {
+   "word": "sampai",
+   "start": 0.702,
+   "end": 0.983
+  },
+  {
+   "word": "ke",
+   "start": 1.003,
+   "end": 1.124
+  },
+  {
+   "word": "negeri",
+   "start": 1.144,
+   "end": 1.425
+  },
+  {
+   "word": "itu.",
+   "start": 1.445,
+   "end": 1.605
+  },
+  {
+   "word": "Di",
+   "start": 2.386,
+   "end": 2.526
+  },
+  {
+   "word": "tengah",
+   "start": 2.546,
+   "end": 2.869
+  },
+  {
+   "word": "perjalanan…",
+   "start": 2.889,
+   "end": 3.395
+  },
+  {
+   "word": "ajalnya",
+   "start": 3.964,
+   "end": 4.348
+  },
+  {
+   "word": "tiba.",
+   "start": 4.368,
+   "end": 4.609
+  },
+  {
+   "word": "Tapi",
+   "start": 5.626,
+   "end": 5.905
+  },
+  {
+   "word": "perhatikan",
+   "start": 5.925,
+   "end": 7.324
+  },
+  {
+   "word": "apa",
+   "start": 7.344,
+   "end": 7.569
+  },
+  {
+   "word": "yang",
+   "start": 7.589,
+   "end": 7.869
+  },
+  {
+   "word": "ia",
+   "start": 7.889,
+   "end": 8.06
+  },
+  {
+   "word": "lakukan",
+   "start": 8.08,
+   "end": 8.523
+  },
+  {
+   "word": "di",
+   "start": 8.543,
+   "end": 8.713
+  },
+  {
+   "word": "detik",
+   "start": 8.733,
+   "end": 9.067
+  },
+  {
+   "word": "terakhirnya.",
+   "start": 9.087,
+   "end": 9.748
+  },
+  {
+   "word": "Dengan",
+   "start": 10.549,
+   "end": 10.844
+  },
+  {
+   "word": "sisa",
+   "start": 10.864,
+   "end": 11.076
+  },
+  {
+   "word": "tenaga…",
+   "start": 11.096,
+   "end": 11.392
+  },
+  {
+   "word": "ia",
+   "start": 12.03,
+   "end": 12.233
+  },
+  {
+   "word": "menyeret",
+   "start": 12.253,
+   "end": 12.838
+  },
+  {
+   "word": "dadanya",
+   "start": 12.858,
+   "end": 13.379
+  },
+  {
+   "word": "ke",
+   "start": 13.399,
+   "end": 13.602
+  },
+  {
+   "word": "depan…",
+   "start": 13.622,
+   "end": 14.016
+  },
+  {
+   "word": "mendekat…",
+   "start": 14.645,
+   "end": 15.341
+  },
+  {
+   "word": "ke",
+   "start": 16.13,
+   "end": 16.297
+  },
+  {
+   "word": "arah",
+   "start": 16.317,
+   "end": 16.59
+  },
+  {
+   "word": "negeri",
+   "start": 16.61,
+   "end": 16.99
+  },
+  {
+   "word": "tujuannya.",
+   "start": 17.01,
+   "end": 18.095
+  },
+  {
+   "word": "Lalu",
+   "start": 18.384,
+   "end": 18.728
+  },
+  {
+   "word": "langit",
+   "start": 18.748,
+   "end": 19.225
+  },
+  {
+   "word": "terbuka.",
+   "start": 19.245,
+   "end": 19.788
+  },
+  {
+   "word": "Turunlah",
+   "start": 20.502,
+   "end": 20.991
+  },
+  {
+   "word": "malaikat",
+   "start": 21.011,
+   "end": 21.501
+  },
+  {
+   "word": "rahmat…",
+   "start": 21.521,
+   "end": 21.903
+  },
+  {
+   "word": "dan",
+   "start": 21.923,
+   "end": 22.144
+  },
+  {
+   "word": "malaikat",
+   "start": 22.164,
+   "end": 22.654
+  },
+  {
+   "word": "azab.",
+   "start": 22.674,
+   "end": 22.948
+  },
+  {
+   "word": "Malaikat",
+   "start": 24.031,
+   "end": 24.478
+  },
+  {
+   "word": "azab",
+   "start": 24.498,
+   "end": 24.749
+  },
+  {
+   "word": "berkata:",
+   "start": 24.769,
+   "end": 25.544
+  },
+  {
+   "word": "\"Dia",
+   "start": 25.853,
+   "end": 26.06
+  },
+  {
+   "word": "milik",
+   "start": 26.08,
+   "end": 26.388
+  },
+  {
+   "word": "kami!",
+   "start": 26.408,
+   "end": 26.665
+  },
+  {
+   "word": "Seumur",
+   "start": 27.089,
+   "end": 27.486
+  },
+  {
+   "word": "hidupnya,",
+   "start": 27.506,
+   "end": 28.015
+  },
+  {
+   "word": "ia",
+   "start": 28.321,
+   "end": 28.486
+  },
+  {
+   "word": "tak",
+   "start": 28.506,
+   "end": 28.724
+  },
+  {
+   "word": "pernah",
+   "start": 28.744,
+   "end": 29.122
+  },
+  {
+   "word": "berbuat",
+   "start": 29.142,
+   "end": 29.572
+  },
+  {
+   "word": "baik!\"",
+   "start": 29.592,
+   "end": 29.863
+  },
+  {
+   "word": "Malaikat",
+   "start": 30.773,
+   "end": 31.194
+  },
+  {
+   "word": "rahmat",
+   "start": 31.214,
+   "end": 31.542
+  },
+  {
+   "word": "membalas:",
+   "start": 31.562,
+   "end": 31.983
+  },
+  {
+   "word": "\"Tidak!",
+   "start": 32.647,
+   "end": 33.056
+  },
+  {
+   "word": "Dia",
+   "start": 33.633,
+   "end": 33.855
+  },
+  {
+   "word": "datang",
+   "start": 33.875,
+   "end": 34.26
+  },
+  {
+   "word": "dengan",
+   "start": 34.28,
+   "end": 34.664
+  },
+  {
+   "word": "hati",
+   "start": 34.684,
+   "end": 34.961
+  },
+  {
+   "word": "yang",
+   "start": 34.981,
+   "end": 35.257
+  },
+  {
+   "word": "bertobat!\"",
+   "start": 35.277,
+   "end": 35.77
+  },
+  {
+   "word": "Siapa",
+   "start": 36.774,
+   "end": 36.987
+  },
+  {
+   "word": "yang",
+   "start": 37.007,
+   "end": 37.185
+  },
+  {
+   "word": "benar?",
+   "start": 37.205,
+   "end": 37.418
+  },
+  {
+   "word": "Datanglah",
+   "start": 38.65,
+   "end": 39.081
+  },
+  {
+   "word": "malaikat",
+   "start": 39.101,
+   "end": 39.489
+  },
+  {
+   "word": "lain",
+   "start": 39.509,
+   "end": 39.725
+  },
+  {
+   "word": "dalam",
+   "start": 39.745,
+   "end": 40.004
+  },
+  {
+   "word": "wujud",
+   "start": 40.024,
+   "end": 40.283
+  },
+  {
+   "word": "manusia.",
+   "start": 40.303,
+   "end": 40.647
+  },
+  {
+   "word": "\"Ukurlah",
+   "start": 41.58,
+   "end": 41.78
+  },
+  {
+   "word": "jarak",
+   "start": 41.98,
+   "end": 42.18
+  },
+  {
+   "word": "kedua",
+   "start": 42.2,
+   "end": 42.400000000000006
+  },
+  {
+   "word": "negeri",
+   "start": 42.42,
+   "end": 42.620000000000005
+  },
+  {
+   "word": "itu.",
+   "start": 42.66,
+   "end": 42.86
+  },
+  {
+   "word": "Ke",
+   "start": 43.785,
+   "end": 43.924
+  },
+  {
+   "word": "mana",
+   "start": 43.944,
+   "end": 44.174
+  },
+  {
+   "word": "ia",
+   "start": 44.194,
+   "end": 44.334
+  },
+  {
+   "word": "lebih",
+   "start": 44.354,
+   "end": 44.63
+  },
+  {
+   "word": "dekat…",
+   "start": 44.65,
+   "end": 44.925
+  },
+  {
+   "word": "dialah",
+   "start": 45.477,
+   "end": 45.806
+  },
+  {
+   "word": "milik",
+   "start": 45.826,
+   "end": 46.109
+  },
+  {
+   "word": "golongan",
+   "start": 46.129,
+   "end": 46.551
+  },
+  {
+   "word": "itu.\"",
+   "start": 46.571,
+   "end": 46.76
+  },
+  {
+   "word": "Tapi",
+   "start": 47.768,
+   "end": 47.976
+  },
+  {
+   "word": "sebelum",
+   "start": 47.996,
+   "end": 48.328
+  },
+  {
+   "word": "diukur…",
+   "start": 48.348,
+   "end": 48.639
+  },
+  {
+   "word": "Allah",
+   "start": 49.422,
+   "end": 49.715
+  },
+  {
+   "word": "memerintahkan",
+   "start": 49.735,
+   "end": 50.413
+  },
+  {
+   "word": "bumi:",
+   "start": 50.433,
+   "end": 50.677
+  },
+  {
+   "word": "negeri",
+   "start": 51.508,
+   "end": 51.786
+  },
+  {
+   "word": "yang",
+   "start": 51.806,
+   "end": 52.005
+  },
+  {
+   "word": "buruk…",
+   "start": 52.025,
+   "end": 52.263
+  },
+  {
+   "word": "menjauhlah.",
+   "start": 52.708,
+   "end": 53.327
+  },
+  {
+   "word": "Negeri",
+   "start": 54.029,
+   "end": 54.318
+  },
+  {
+   "word": "yang",
+   "start": 54.338,
+   "end": 54.546
+  },
+  {
+   "word": "baik…",
+   "start": 54.566,
+   "end": 54.773
+  },
+  {
+   "word": "mendekatlah.",
+   "start": 55.236,
+   "end": 56.104
+  },
+  {
+   "word": "Jarak",
+   "start": 57.297,
+   "end": 57.575
+  },
+  {
+   "word": "pun",
+   "start": 57.595,
+   "end": 57.781
+  },
+  {
+   "word": "diukur…",
+   "start": 57.801,
+   "end": 58.125
+  },
+  {
+   "word": "Dan",
+   "start": 59.186,
+   "end": 59.425
+  },
+  {
+   "word": "hasilnya…",
+   "start": 59.445,
+   "end": 59.97
+  },
+  {
+   "word": "ia",
+   "start": 60.84,
+   "end": 60.995
+  },
+  {
+   "word": "lebih",
+   "start": 61.015,
+   "end": 61.322
+  },
+  {
+   "word": "dekat",
+   "start": 61.342,
+   "end": 61.648
+  },
+  {
+   "word": "ke",
+   "start": 61.668,
+   "end": 61.823
+  },
+  {
+   "word": "negeri",
+   "start": 61.843,
+   "end": 62.2
+  },
+  {
+   "word": "yang",
+   "start": 62.22,
+   "end": 62.475
+  },
+  {
+   "word": "baik.",
+   "start": 62.495,
+   "end": 62.751
+  },
+  {
+   "word": "Hanya…",
+   "start": 63.546,
+   "end": 64.18
+  },
+  {
+   "word": "sejengkal.",
+   "start": 65.005,
+   "end": 65.614
+  },
+  {
+   "word": "Seratus",
+   "start": 66.953,
+   "end": 67.494
+  },
+  {
+   "word": "nyawa.",
+   "start": 67.514,
+   "end": 67.923
+  },
+  {
+   "word": "Dan",
+   "start": 69.033,
+   "end": 69.265
+  },
+  {
+   "word": "satu",
+   "start": 69.285,
+   "end": 69.573
+  },
+  {
+   "word": "langkah",
+   "start": 69.593,
+   "end": 70.049
+  },
+  {
+   "word": "tobat",
+   "start": 70.069,
+   "end": 70.413
+  },
+  {
+   "word": "yang",
+   "start": 70.433,
+   "end": 70.721
+  },
+  {
+   "word": "tulus…",
+   "start": 70.741,
+   "end": 71.085
+  },
+  {
+   "word": "mengalahkan",
+   "start": 71.648,
+   "end": 72.273
+  },
+  {
+   "word": "semuanya.",
+   "start": 72.293,
+   "end": 72.764
+  },
+  {
+   "word": "Jadi…",
+   "start": 73.959,
+   "end": 74.193
+  },
+  {
+   "word": "kalau",
+   "start": 74.213,
+   "end": 74.493
+  },
+  {
+   "word": "dia",
+   "start": 74.513,
+   "end": 74.701
+  },
+  {
+   "word": "saja",
+   "start": 74.721,
+   "end": 75.256
+  },
+  {
+   "word": "masih",
+   "start": 75.276,
+   "end": 75.556
+  },
+  {
+   "word": "diterima",
+   "start": 75.576,
+   "end": 75.995
+  },
+  {
+   "word": "tobatnya…",
+   "start": 76.015,
+   "end": 76.434
+  },
+  {
+   "word": "bagaimana",
+   "start": 76.454,
+   "end": 76.919
+  },
+  {
+   "word": "dengan",
+   "start": 76.939,
+   "end": 77.266
+  },
+  {
+   "word": "kamu?",
+   "start": 77.286,
+   "end": 77.52
+  },
+  {
+   "word": "Belum",
+   "start": 78.327,
+   "end": 78.609
+  },
+  {
+   "word": "terlambat.",
+   "start": 78.629,
+   "end": 79.098
+  },
+  {
+   "word": "Mulailah",
+   "start": 80.382,
+   "end": 82.013
+  },
+  {
+   "word": "melangkah…",
+   "start": 82.033,
+   "end": 82.788
+  },
+  {
+   "word": "hari",
+   "start": 83.915,
+   "end": 84.119
+  },
+  {
+   "word": "ini.",
+   "start": 84.139,
+   "end": 84.303
+  }
+ ]
+}

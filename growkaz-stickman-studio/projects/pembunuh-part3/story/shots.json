@@ -1,0 +1,415 @@
+{
+ "title": "Pembunuh 100 Orang - Part 3",
+ "duration": 84.7,
+ "music": [
+  {
+   "start": 0,
+   "end": 10.45,
+   "mood": "sad",
+   "intensity": 0.45
+  },
+  {
+   "start": 10.45,
+   "end": 18.3,
+   "mood": "tension",
+   "intensity": 0.5
+  },
+  {
+   "start": 18.3,
+   "end": 38.55,
+   "mood": "epic",
+   "intensity": 0.55
+  },
+  {
+   "start": 38.55,
+   "end": 57.2,
+   "mood": "wonder",
+   "intensity": 0.55
+  },
+  {
+   "start": 57.2,
+   "end": 73.85,
+   "mood": "triumph",
+   "intensity": 0.6
+  },
+  {
+   "start": 73.85,
+   "end": 84.7,
+   "mood": "hopeful",
+   "intensity": 0.5
+  }
+ ],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "c01",
+   "start": 0,
+   "end": 2.3,
+   "line": "Ia tidak pernah sampai",
+   "scene": "c01",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "stinger",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "c02",
+   "start": 2.3,
+   "end": 5.55,
+   "line": "ajalnya tiba",
+   "scene": "c02",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "whoosh",
+     "gain": -10
+    },
+    {
+     "at": 1.7,
+     "name": "heartbeat",
+     "gain": -6
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "c03",
+   "start": 5.55,
+   "end": 10.45,
+   "line": "detik terakhirnya",
+   "scene": "c03",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "freeze",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  },
+  {
+   "id": "c04",
+   "start": 10.45,
+   "end": 18.3,
+   "line": "menyeret dadanya ke depan",
+   "scene": "c04",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.8,
+     "name": "swish",
+     "gain": -14
+    },
+    {
+     "at": 3.5,
+     "name": "swish",
+     "gain": -14
+    },
+    {
+     "at": 5.0,
+     "name": "swish",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "c05",
+   "start": 18.3,
+   "end": 23.95,
+   "line": "langit terbuka",
+   "scene": "c05",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "riser",
+     "gain": -8
+    },
+    {
+     "at": 2.4,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 3.9,
+     "name": "stinger",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   }
+  },
+  {
+   "id": "c06",
+   "start": 23.95,
+   "end": 30.7,
+   "line": "Dia milik kami",
+   "scene": "c06",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.9,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   }
+  },
+  {
+   "id": "c07",
+   "start": 30.7,
+   "end": 36.7,
+   "line": "Dia datang dengan hati yang bertobat",
+   "scene": "c07",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.9,
+     "name": "shimmer",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -30
+   }
+  },
+  {
+   "id": "c08",
+   "start": 36.7,
+   "end": 38.55,
+   "line": "Siapa yang benar?",
+   "scene": "c08",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "stinger",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -30
+   }
+  },
+  {
+   "id": "c09",
+   "start": 38.55,
+   "end": 47.7,
+   "line": "Ukurlah jarak kedua negeri",
+   "scene": "c09",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   }
+  },
+  {
+   "id": "c10",
+   "start": 47.7,
+   "end": 57.2,
+   "line": "negeri yang buruk menjauhlah",
+   "scene": "c10",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.6,
+     "name": "riser",
+     "gain": -10
+    },
+    {
+     "at": 4.6,
+     "name": "impact",
+     "gain": -8
+    },
+    {
+     "at": 7.1,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "c11",
+   "start": 57.2,
+   "end": 63.5,
+   "line": "lebih dekat ke negeri yang baik",
+   "scene": "c11",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "tick",
+     "gain": -12
+    },
+    {
+     "at": 0.8,
+     "name": "tick",
+     "gain": -12
+    },
+    {
+     "at": 1.3,
+     "name": "tick",
+     "gain": -12
+    },
+    {
+     "at": 3.7,
+     "name": "ding",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  },
+  {
+   "id": "c12",
+   "start": 63.5,
+   "end": 66.9,
+   "line": "Hanya sejengkal",
+   "scene": "c12",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.4,
+     "name": "stinger",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "start": 66.9,
+   "end": 73.85,
+   "line": "satu langkah tobat",
+   "scene": "c13",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 4.7,
+     "name": "impact",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "start": 73.85,
+   "end": 78.2,
+   "line": "bagaimana dengan kamu?",
+   "scene": "c14",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.6,
+     "name": "heartbeat",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "start": 78.2,
+   "end": 84.7,
+   "line": "Mulailah melangkah hari ini",
+   "scene": "c15",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 5.8,
+     "name": "shimmer",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  }
+ ]
+}
